@@ -1,0 +1,145 @@
+/* 표지: 어둠 속 사진첩이 다가오고, 표지가 젖혀지며 첫 장이 드러난다. 기본 상태 = 펼쳐진 모습. */
+.sc-opener {
+  --bg: #17120d;
+  --fg: #2b2016;
+  --muted: #6d5a42;
+  /* 목판: 바랜 세피아 별색판이 2px 어긋나게 찍힌 사진첩 첫 장 */
+  --plate-spot: #8a6e4b;
+  --mis: 2;
+  display: grid;
+  place-items: center;
+}
+.sc-opener .glow {
+  inset: 0;
+  background: radial-gradient(ellipse 50% 55% at 50% 50%, rgba(214, 170, 110, 0.22), transparent 70%);
+}
+.sc-opener .album {
+  position: relative;
+  z-index: 2;
+  width: min(68vw, 500px, 60svh);
+  aspect-ratio: 4 / 5;
+  perspective: 1800px;
+}
+.sc-opener .page,
+.sc-opener .cover {
+  position: absolute;
+  inset: 0;
+}
+.sc-opener .page {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 7% 9%;
+  text-align: center;
+  --paper: #ddd0b4;
+  color: var(--fg);
+  box-shadow: 0 40px 90px rgba(0, 0, 0, 0.55);
+}
+.sc-opener .photo {
+  position: relative;
+  width: 82%;
+  aspect-ratio: 8 / 5;
+  margin-bottom: 4%;
+  --paper: #ece2cc;
+  border: 6px solid #efe5d0;
+  box-shadow: 0 2px 2px rgba(60, 40, 20, 0.3);
+}
+.sc-opener .plate.ink {
+  -webkit-mask-image: url('./img/village-ink.webp');
+  mask-image: url('./img/village-ink.webp');
+}
+.sc-opener .plate.spot {
+  -webkit-mask-image: url('./img/village-spot.webp');
+  mask-image: url('./img/village-spot.webp');
+}
+.sc-opener .photo::before {
+  content: '';
+  position: absolute;
+  inset: -13px;
+  background:
+    linear-gradient(135deg, #2a2017 0 15px, transparent 15px) top left / 24px 24px no-repeat,
+    linear-gradient(225deg, #2a2017 0 15px, transparent 15px) top right / 24px 24px no-repeat,
+    linear-gradient(45deg, #2a2017 0 15px, transparent 15px) bottom left / 24px 24px no-repeat,
+    linear-gradient(-45deg, #2a2017 0 15px, transparent 15px) bottom right / 24px 24px no-repeat;
+}
+.sc-opener .eyebrow {
+  color: var(--muted);
+}
+.sc-opener h2 {
+  margin: 0;
+  font: 300 clamp(40px, 7.4vw, 76px) / 1 var(--font-display);
+  letter-spacing: -0.035em;
+}
+.sc-opener .years {
+  margin: 0;
+  font: 500 14px/1 var(--font-mono);
+  letter-spacing: 0.24em;
+  color: #4a3a28;
+}
+.sc-opener .lead {
+  max-width: 26em;
+  margin: 8px 0 0;
+  font: 400 clamp(13.5px, 1.2vw, 15.5px) / 1.7 var(--font-body);
+  color: #4a3a28;
+  text-wrap: balance;
+}
+.sc-opener .cover {
+  z-index: 3;
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: 18px;
+  transform-origin: 0% 50%;
+  transform: rotateY(-168deg);
+  backface-visibility: hidden;
+  color: #e5d3b3;
+  background: #3b2d22 url('./img/cover.webp') center / cover;
+  box-shadow: inset 0 0 0 14px rgba(0, 0, 0, 0.14), inset 0 0 0 15px rgba(229, 211, 179, 0.2), 0 40px 90px rgba(0, 0, 0, 0.55);
+}
+/* 표지 창: 첫 장 판화를 작게 붙여 둔 이름판 */
+.sc-opener .cover-window {
+  --paper: #cbbb98;
+  position: relative;
+  width: 46%;
+  aspect-ratio: 3 / 2;
+  border: 3px solid #d6c6a3;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.5), 0 2px 3px rgba(0, 0, 0, 0.5);
+}
+/* 寫眞帖: 천에 눌러 찍은 금박. 그라데이션 없이 평평한 금색 + 눌린 자국 그림자 */
+.sc-opener .cover b {
+  color: #c9a75e;
+  text-shadow: 0 -1px 0 rgba(0, 0, 0, 0.6), 0 1px 0 rgba(255, 226, 160, 0.18);
+  font: 700 clamp(24px, 3.6vw, 40px) / 1 var(--font-hanja);
+  letter-spacing: 0.4em;
+  margin-right: -0.4em;
+}
+.sc-opener .cover small {
+  font: 500 12px/1 var(--font-mono);
+  letter-spacing: 0.24em;
+  opacity: 0.8;
+}
+.sc-opener .hint {
+  position: absolute;
+  left: 50%;
+  bottom: calc(env(safe-area-inset-bottom, 0px) + 7vh);
+  transform: translateX(-50%);
+  margin: 0;
+  font: 500 12px/1 var(--font-mono);
+  letter-spacing: 0.12em;
+  color: rgba(234, 220, 194, 0.7);
+  opacity: 0;
+}
+.is-flat .sc-opener {
+  display: grid;
+  padding: 14svh var(--gutter-r) 10svh var(--gutter);
+}
+.is-flat .sc-opener .art {
+  position: absolute;
+  height: auto;
+  inset: 0;
+}
+.is-flat .sc-opener .album {
+  width: min(88vw, 460px);
+}

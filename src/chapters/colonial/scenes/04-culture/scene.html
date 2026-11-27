@@ -1,0 +1,62 @@
+<section class="scene sc-culture" data-scene="culture" aria-labelledby="t-culture">
+  <div class="art" aria-hidden="true">
+    <div class="ground hanji"></div>
+    <!-- 아래 띠: 낮은 지평선의 논·철길·부두·바다(목판 판). 열차·배·산미증식계획 표는 띠와 같은 상자에 있어서 철길·바다에 맞는다 -->
+    <div class="land">
+      <div class="band"><i class="plate spot"></i><i class="plate ink"></i></div>
+      <div class="train"><i class="plate fill"></i><i class="plate spot"></i><i class="plate ink"></i></div>
+      <p class="rice">산미증식계획</p>
+      <div class="ship"><div class="bob"><i class="plate fill"></i><i class="plate spot"></i><i class="plate ink"></i></div></div>
+    </div>
+    <!-- 사람 줄: 오려 붙인 경찰 일곱과 흰옷 마을 사람 여덟(한 장). 마을 사람 조각은 둘째·셋째 사이가 찢겨 두 조각이 된다 -->
+    <div class="folk">
+      <div class="police">
+        <i class="cop c1"></i><i class="cop c2"></i><i class="cop c3"></i><i class="cop c1 flip"></i><i class="cop c2"></i><i class="cop c3 flip"></i><i class="cop c1"></i>
+      </div>
+      <div class="crowd"><i class="half l"><i></i></i><i class="half r"><i></i></i></div>
+    </div>
+    <!-- 신문 한 면: 제호 新聞과 날짜 1920, 세로쓰기 기사 단(회색 줄), 검열로 지운 검은 막대와 삭제 도장, 물산장려 포스터.
+         머리기사 자리는 비워 둔다(고정 무대에서는 장면 제목이 그 자리에 찍힌다) -->
+    <div class="news">
+      <div class="mast"><b>新聞</b><span>1920</span></div>
+      <i class="hl" style="--y: 14%; --w: 64%"></i>
+      <i class="hl" style="--y: 25%; --w: 48%"></i>
+      <i class="rule"></i>
+      <i class="tier" style="--y: 46%; --h: 21%"><b style="--x: 76%"></b><b style="--x: 31%"></b></i>
+      <i class="tier" style="--y: 70%; --h: 23%"><b style="--x: 58%"></b><b style="--x: 12%"></b></i>
+      <i class="ban" style="--x: 48%; --y: 47.5%; --w: 21%; --h: 18%"></i>
+      <i class="ban" style="--x: 70%; --y: 71.5%; --w: 15%; --h: 20%"></i>
+      <i class="ban" style="--x: 36%; --y: 71.5%; --w: 9%; --h: 20%"></i>
+      <span class="stamp" data-r="-8" style="--r: -8deg; left: 57%; top: 50%">삭제</span>
+      <span class="stamp" data-r="6" style="--r: 6deg; left: 80%; top: 76%">삭제</span>
+      <div class="poster">
+        <p class="p-big"><span class="pw">내 살림</span><span class="pw">내 것으로</span></p>
+        <p class="p-small">물산장려</p>
+        <i class="tape" style="--r: -30deg; left: -9%; top: -2%"></i>
+        <i class="tape" style="--r: 28deg; right: -9%; top: -2%"></i>
+      </div>
+    </div>
+  </div>
+
+  <!-- 글: 문장 하나씩 그림 동작과 짝지어 나온다(index.js의 story). 글은 명세 그대로, 문장 단위로만 나눴다.
+       고정 무대에서 계기 문장과 장면 제목은 신문 위에 찍히고, 쪽지는 신문 왼쪽 빈자리에 붙는다 -->
+  <div class="txt story">
+    <p class="cause"><span class="ph">힘만으로는</span> <span class="ph">다스릴 수 없다는 걸</span> <span class="ph">깨닫자,</span></p>
+    <div class="head">
+      <p class="sc-label">장면 4 · 문화통치</p>
+      <p class="yr"><span class="yr-n" data-from="1919" data-to="1920">1920</span><small>년대</small></p>
+      <h3 class="event" id="t-culture"><span class="ph">조선총독부가</span> <span class="ph">헌병 대신 보통경찰을 두고</span> <span class="ph">한글 신문 발행을 허가한</span> <span class="ph">'문화통치'를 폈다.</span></h3>
+    </div>
+    <div class="pair p-police">
+      <p class="exp cap c-police"><span class="ph">실제로는</span> <span class="ph">경찰 수를 늘리고</span></p>
+      <p class="exp cap c-split"><span class="ph">친일파를 키워</span> <span class="ph">민족을 갈라놓으려 했다.</span></p>
+    </div>
+    <p class="exp cap c-post"><span class="ph">면마다</span> <span class="ph">순사가 머무는 주재소를</span> <span class="ph">하나씩 두려 했다.</span></p>
+    <p class="exp cap c-press"><span class="ph">1920년</span> <span class="ph">조선일보·동아일보 같은</span> <span class="ph">한글 신문이 나왔지만,</span> <span class="ph">총독부는 기사를 미리 보고 지우거나,</span> <span class="ph">신문을 빼앗고</span> <span class="ph">한동안 못 내게 했다.</span></p>
+    <div class="pair p-rice">
+      <p class="exp cap c-rice"><span class="ph">쌀을 더 거두겠다는</span> <span class="ph">계획(산미증식계획)으로</span> <span class="ph">쌀이 일본으로 빠져나가자,</span></p>
+      <p class="exp hook"><span class="ph">한국인들은</span> <span class="ph">국산품을 쓰자는</span> <span class="ph">물산장려운동으로 맞섰다.</span></p>
+    </div>
+    <aside class="memo"><p class="note-label">숨은 이야기</p><p><span class="ph">물산장려운동의 구호는</span> <span class="ph">'내 살림 내 것으로'였다.</span></p></aside>
+  </div>
+</section>

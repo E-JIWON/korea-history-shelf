@@ -1,0 +1,12 @@
+/* 卷七 일제강점기: 빛바랜 사진첩. 장 전체에 세피아 바탕, 가장자리 비네트, 필름 질감이 깔린다. */
+#colonial {
+  background: #1d1712;
+}
+#colonial.is-pinned .stage::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 30;
+  pointer-events: none;
+  background: radial-gradient(ellipse 120% 95% at 50% 50%, transparent 60%, rgba(10, 7, 4, 0.55));
+}

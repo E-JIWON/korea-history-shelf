@@ -1,0 +1,495 @@
+/* 한국사 서가 공통 토큰과 무대 레이아웃.
+   장면 CSS는 .sc-<id> 범위 안에서 --bg/--fg/--muted/--accent/--box를 바꾸고, 기본 상태 = 장면이 끝난 모습으로 둔다. */
+:root {
+  --ink: #16120f;
+  --hanji: #eee5d1;
+  --sepia: #2a2119;
+  --sepia-fg: #eadcc2;
+  --ju: #9a3a24;
+  --grain: 0.13;
+  --font-display: 'Hahmlet', 'Noto Serif KR', 'AppleMyungjo', serif;
+  --font-body: 'IBM Plex Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, Menlo, monospace;
+  --font-hanja: 'Noto Serif KR', 'AppleMyungjo', serif;
+  --gutter: max(20px, env(safe-area-inset-left, 0px));
+  --gutter-r: max(20px, env(safe-area-inset-right, 0px));
+  --noise: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .7 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+  color-scheme: dark;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+html,
+body {
+  margin: 0;
+}
+body {
+  background: var(--sepia);
+  color: var(--sepia-fg);
+  font: 16px/1.75 var(--font-body);
+  -webkit-font-smoothing: antialiased;
+}
+svg {
+  display: block;
+  overflow: visible;
+}
+:focus-visible {
+  outline: 2px solid #e0a35a;
+  outline-offset: 3px;
+}
+.eyebrow {
+  margin: 0;
+  font: 500 12px/1.4 var(--font-mono);
+  letter-spacing: 0.14em;
+  color: var(--muted, #a8967a);
+}
+
+/* 위쪽 머리말: 어떤 배경 위에서도 보이도록 반전 합성 */
+.topbar {
+  position: fixed;
+  z-index: 60;
+  top: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: calc(env(safe-area-inset-top, 0px) + 16px) var(--gutter-r) 0 var(--gutter);
+  font: 500 11.5px/1 var(--font-mono);
+  letter-spacing: 0.12em;
+  color: #fff;
+  mix-blend-mode: difference;
+  pointer-events: none;
+}
+
+/* ───────── 무대 ───────── */
+.stage-wrap {
+  position: relative;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+}
+.stage {
+  position: absolute;
+  inset: 0;
+  perspective: 2200px;
+}
+.scene {
+  --bg: #2a2119;
+  --fg: #eadcc2;
+  --muted: #a8967a;
+  --accent: #d2a35f;
+  --box: rgba(28, 22, 16, 0.84);
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  color: var(--fg);
+  background: var(--bg);
+  backface-visibility: hidden;
+}
+.scene .art {
+  position: absolute;
+  inset: 0;
+}
+.scene .art > * {
+  position: absolute;
+}
+
+/* ───────── 목판 판 층 (docs/art-concept.md) ─────────
+   .hanji       한지 바탕. --paper 색으로 물들인다(곱하기).
+   .plate       판 한 장. 모양은 장면 CSS의 mask-image(가림 그림)로, 색은 --plate-ink / --plate-spot으로 정한다.
+   .plate.spot  별색판. --mis(px)만큼 어긋나게 찍힌다. 식민지 장면은 2~4, 1945년에 0. */
+.hanji {
+  background: var(--paper, var(--hanji)) url('../assets/woodblock/hanji.webp') center / cover;
+  background-blend-mode: multiply;
+}
+.plate {
+  position: absolute;
+  inset: 0;
+  background-color: var(--plate-ink, var(--ink));
+  -webkit-mask-position: center;
+  mask-position: center;
+  -webkit-mask-size: cover;
+  mask-size: cover;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+}
+/* 속 채움판: 판 속 사람·물건 안쪽을 종이색으로 막는다(흰옷 사이로 뒤 층이 비치지 않게) */
+.plate.fill {
+  background: var(--paper, var(--hanji)) url('../assets/woodblock/hanji.webp') center / cover;
+  background-blend-mode: multiply;
+}
+.plate.spot {
+  background-color: var(--plate-spot, #9a8f7c);
+  translate: calc(var(--mis, 0) * 1px) calc(var(--mis, 0) * -0.5px);
+}
+
+/* 진행 표시: 오른쪽 아래 */
+.hud {
+  position: absolute;
+  z-index: 40;
+  right: var(--gutter-r);
+  bottom: calc(env(safe-area-inset-bottom, 0px) + 22px);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font: 500 11.5px/1 var(--font-mono);
+  letter-spacing: 0.06em;
+  color: #fff;
+  mix-blend-mode: difference;
+}
+.hud-bar {
+  width: 120px;
+  height: 2px;
+  background: rgba(255, 255, 255, 0.3);
+}
+.hud-bar i {
+  display: block;
+  height: 100%;
+  background: #fff;
+  transform-origin: left;
+  transform: scaleX(0);
+}
+
+/* ───────── 글 상자 ───────── */
+.txt {
+  position: absolute;
+  z-index: 10;
+  left: max(7vw, var(--gutter));
+  top: 50%;
+  transform: translateY(-50%);
+  width: min(34rem, 40vw);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  /* 한글은 어절(띄어쓰기) 단위로만 줄을 바꾼다: '헌병경찰/을'처럼 조사가 떨어지지 않게 */
+  word-break: keep-all;
+}
+/* 뜻 덩어리: 장면 글은 <span class="ph">로 구를 묶어 그 안에서는 줄을 바꾸지 않는다.
+   ('민족의 운명은 그 / 민족이'처럼 뜻 중간에서 끊기지 않게. 덩어리가 한 줄보다 길면 그 안에서만 어절로 접힌다)
+   줄 길이는 balance로 고르게 맞춘다 */
+.ph {
+  display: inline-block;
+}
+.txt :is(.cause, .exp, .memo p) {
+  text-wrap: balance;
+}
+.txt.boxed {
+  padding: 3.2vh 2.2vw;
+  background: var(--box);
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.28);
+}
+.txt .cause {
+  margin: 0;
+  font: 400 clamp(18px, 1.65vw, 23px) / 1.55 var(--font-display);
+  text-wrap: pretty;
+}
+.txt .sc-label {
+  margin: 1.4vh 0 0;
+  font: 500 11.5px/1 var(--font-mono);
+  letter-spacing: 0.14em;
+  color: var(--accent);
+}
+.txt .yr {
+  margin: 0;
+  font: 300 clamp(64px, 8vw, 118px) / 0.9 var(--font-display);
+  letter-spacing: -0.045em;
+  font-variant-numeric: tabular-nums;
+}
+.txt .yr small {
+  margin-left: 0.12em;
+  font-size: 0.32em;
+  letter-spacing: 0;
+}
+.txt .event {
+  margin: 0;
+  font: 500 clamp(21px, 2.15vw, 31px) / 1.36 var(--font-display);
+  text-wrap: balance;
+}
+.txt .exp {
+  margin: 2px 0 0;
+  font-size: 15.5px;
+  line-height: 1.8;
+  text-wrap: pretty;
+}
+.txt .hook {
+  color: var(--accent);
+}
+.txt .memo {
+  margin-top: 6px;
+  padding: 11px 14px;
+  font-size: 13.5px;
+  line-height: 1.7;
+  background: color-mix(in oklab, var(--fg) 8%, transparent);
+  border-top: 2px solid var(--accent);
+}
+.txt .memo p {
+  margin: 0;
+}
+.txt .note-label {
+  margin: 0 0 4px !important;
+  font: 500 10.5px/1 var(--font-mono);
+  letter-spacing: 0.14em;
+  color: var(--accent);
+}
+
+/* ───────── 문장 쪽지 방식(.txt.story, docs/SCENE-CONTRACT.md) ─────────
+   고정 무대에서는 큰 글 상자 없이 글 조각마다 화면 속 자리에 붙는다. 자리와 색은 장면 CSS가 정한다.
+   아래 규칙은 특이도가 0,3,0이라, 뒤에 불러오는 장면의 `.is-pinned .sc-<id> …` 규칙이 같은 특이도로 이긴다.
+   쌓아 보기에서는 이 규칙들이 빠지고 공통 .txt 규칙대로 그림 아래에 읽는 순서대로 쌓인다. */
+.txt.story {
+  inset: 0;
+  width: auto;
+  transform: none;
+}
+.is-pinned .txt.story {
+  pointer-events: none;
+}
+.is-pinned .txt.story > * {
+  position: absolute;
+  margin: 0;
+}
+/* 그림 위에 바로 놓는 글(계기·제목·잇는 말). 기본은 어두운 그림 위: 글자 그림자 + 뒤에 흐린 먹 번짐 */
+.is-pinned .txt.story :where(.cause, .head, .hook) {
+  isolation: isolate;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.75), 0 0 22px rgba(0, 0, 0, 0.6);
+}
+.is-pinned .txt.story :where(.cause, .head, .hook)::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: -45% -18%;
+  background: radial-gradient(closest-side, rgba(12, 10, 8, 0.72), rgba(12, 10, 8, 0.4) 60%, transparent);
+}
+/* 계기 문장: 위쪽 가운데에 크게 */
+.is-pinned .txt.story :where(.cause) {
+  left: 0;
+  right: 0;
+  top: 24%;
+  width: fit-content;
+  /* 한 줄에 20자 안팎(이 글꼴 한글 폭은 약 0.8em): 뜻 덩어리가 한 줄씩 떨어져 읽힌다(1차 세계대전 뒤 / '민족의 운명은…'는 / …) */
+  max-width: min(17em, 80vw);
+  margin: 0 auto;
+  font-size: clamp(22px, 2.3vw, 34px);
+  text-align: center;
+  text-wrap: balance;
+}
+/* 연도·사건: 왼쪽 위 */
+.is-pinned .txt.story :where(.head) {
+  left: max(6vw, var(--gutter));
+  top: calc(env(safe-area-inset-top, 0px) + 72px);
+  width: min(34rem, 44vw);
+}
+.is-pinned .txt.story :where(.head .sc-label) {
+  margin: 0 0 1vh;
+}
+.is-pinned .txt.story :where(.head .yr) {
+  font-size: clamp(56px, 6.4vw, 96px);
+}
+.is-pinned .txt.story :where(.head .event) {
+  margin-top: 0.6vh;
+}
+/* 문장 쪽지: 한지 조각 위 먹 글씨(밝은 종이 + 어두운 글자라 판화 위에서도 또렷하다).
+   기울기는 rotate 속성이 아니라 transform으로 준다(GSAP가 rotate 속성을 transform에 옮겨 둔 채 되돌려서,
+   쌓아 보기로 바뀐 뒤에도 쪽지가 비뚤게 남는다) */
+.is-pinned .txt.story :where(.cap, .memo) {
+  padding: 0.75em 1em;
+  font: 400 clamp(16.5px, 1.35vw, 20px) / 1.62 var(--font-body);
+  color: #1e1914;
+  word-break: keep-all;
+  background: #e6dcc4 url('../assets/woodblock/hanji.webp') center / cover;
+  background-blend-mode: multiply;
+  border: 0;
+  box-shadow: 0 1px 1px rgba(0, 0, 0, 0.4), 0 12px 26px rgba(0, 0, 0, 0.32);
+}
+.is-pinned .txt.story :where(.memo) {
+  padding: 0.6em 0.85em;
+  font-size: clamp(14.5px, 1.12vw, 17px);
+  background-color: #efe7d4;
+}
+.is-pinned .txt.story :where(.memo .note-label) {
+  color: #7e211b;
+}
+/* 한 문장을 나눈 쪽지 묶음: 위아래로 흘러서 화면 높이가 달라도 서로 겹치지 않는다 */
+.is-pinned .txt.story :where(.pair) {
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+}
+.is-pinned .txt.story :where(.pair > *) {
+  margin: 0;
+}
+/* 잇는 말: 아래 가운데 */
+.is-pinned .txt.story > :where(.hook) {
+  left: 0;
+  right: 0;
+  bottom: calc(env(safe-area-inset-bottom, 0px) + 13vh);
+  width: fit-content;
+  max-width: min(36rem, 80vw);
+  margin: 0 auto;
+  font: 400 clamp(20px, 2vw, 30px) / 1.45 var(--font-display);
+  color: #f0e6d2;
+  text-align: center;
+}
+
+/* 체험 카드(.txt 맨 끝 .extra.play). 읽는 쪽지와 같은 한지라서, 눌러야 하는 것임을 표지로 밝힌다(SCENE-CONTRACT 체험 규칙).
+   ① 위 모서리의 붉은 띠지 .play-tag '체험' ② 붉은 쌍선 테두리(목판의 광곽)를 두른 밝은 종이 판 .play-btn = 버튼
+   ③ 먹판이 4px 어긋나 비친 그림자: 누르면 판이 내려앉아 맞는다(--press 0 → 1, 손을 뗀 뒤 되돌림은 장면 index.js).
+   표지는 마스크 그림 없이 그린다(그림 파일이 빠져도 남게). 버튼 안의 배치는 장면 CSS가 정한다 */
+.txt .play {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-width: 21rem;
+  padding: 18px 18px 12px 14px;
+  background: #e9dec5 url('../assets/woodblock/hanji.webp') center / cover;
+  background-blend-mode: multiply;
+  box-shadow: 0 1px 1px rgba(60, 40, 20, 0.35), 0 10px 22px rgba(40, 25, 10, 0.25);
+}
+/* 고정 모드는 글 층을 누를 수 없게 막아 두었으니 카드만 연다 */
+.is-pinned .txt .play {
+  pointer-events: auto;
+}
+/* 띠지 기준점. 고정 모드는 .is-pinned .txt.story > *가 이미 absolute로 둔다. 띠지가 앞 글에 닿지 않게 위를 띄운다 */
+.is-flat .txt .play {
+  position: relative;
+  margin-top: 14px;
+}
+.play-tag {
+  position: absolute;
+  top: -10px;
+  left: 10px;
+  margin: 0;
+  padding: 5px 8px 4px 11px;
+  font: 700 12px/1 var(--font-body);
+  letter-spacing: 0.24em;
+  color: #f6eedc;
+  background: #a62720 url('../assets/woodblock/hanji.webp') center / cover;
+  background-blend-mode: multiply;
+  transform: rotate(-2deg);
+}
+/* .play-frame: 버튼 하나가 아니라 안에 여러 조작(끌어 놓는 도장 등)을 담는 판. 모양은 .play-btn과 같고 눌리지는 않는다 */
+.play-btn,
+.play-frame {
+  --press: 0;
+  position: relative;
+  top: calc(var(--press) * 3px);
+  left: calc(var(--press) * 3px);
+  margin: 0 4px 4px 0;
+  border: 4px double #a62720;
+  background: #fbf5e8 url('../assets/woodblock/hanji.webp') center / cover;
+  background-blend-mode: multiply;
+  box-shadow: calc(4px - var(--press) * 3px) calc(4px - var(--press) * 3px) 0 rgba(31, 26, 21, 0.85);
+  color: #2a2119;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.play-frame {
+  cursor: default;
+}
+/* 마우스로 누르고 있는 동안 */
+.play-btn:active {
+  --press: 1;
+}
+/* 누르는 영역은 버튼이 비켜난 만큼 위·왼쪽으로 늘려 원래 자리를 덮는다.
+   (안 그러면 가장자리를 누른 뒤 손을 뗄 때 커서가 버튼 밖이라 클릭이 씹힌다. -4px = 테두리) */
+.play-btn::after {
+  content: '';
+  position: absolute;
+  top: calc(-4px - var(--press) * 3px);
+  left: calc(-4px - var(--press) * 3px);
+  right: -4px;
+  bottom: -4px;
+}
+.play-btn:focus-visible {
+  outline: 2px solid #1f1a15;
+  outline-offset: 5px;
+}
+/* 안내·결과 글(aria-live) */
+.play-n {
+  margin: 0;
+  font: 500 13.5px/1.6 var(--font-body);
+  color: #4a3a28;
+  text-wrap: pretty;
+  word-break: keep-all;
+}
+
+/* 쌓아 보기(좁은 화면, 움직임 줄이기): 그림 위, 글 아래, 모두 끝난 모습 */
+.is-flat .stage-wrap {
+  height: auto;
+  overflow: visible;
+}
+.is-flat .stage {
+  position: relative;
+  perspective: none;
+}
+.is-flat .scene {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 100svh;
+}
+.is-flat .scene .art {
+  position: relative;
+  flex: none;
+  height: 62svh;
+}
+.is-flat .scene .txt {
+  position: relative;
+  inset: auto;
+  transform: none;
+  width: auto;
+  max-width: 36rem;
+  margin: 0 auto;
+  padding: 4svh var(--gutter-r) 12svh var(--gutter);
+  background: none;
+  box-shadow: none;
+}
+.is-flat .hud {
+  display: none;
+}
+
+/* 장 끝 */
+.chapter-end {
+  display: grid;
+  place-content: center;
+  gap: 14px;
+  min-height: 60vh;
+  padding: 12vh var(--gutter-r) 12vh var(--gutter);
+  text-align: center;
+  background: var(--ink);
+}
+.chapter-end-text {
+  margin: 0;
+  font: 300 clamp(28px, 4vw, 52px) / 1.3 var(--font-display);
+}
+
+/* 필름 질감: 장 전체에 깔리고, 장면이 --grain을 바꿔 세기를 조절한다 */
+.grain {
+  position: fixed;
+  inset: 0;
+  z-index: 55;
+  overflow: hidden;
+  pointer-events: none;
+  opacity: var(--grain);
+}
+.grain::before {
+  content: '';
+  position: absolute;
+  inset: -60px;
+  background: var(--noise);
+  background-size: 180px;
+  animation: grain 0.7s steps(5) infinite;
+}
+@keyframes grain {
+  20% { transform: translate(-22px, 14px); }
+  40% { transform: translate(18px, -26px); }
+  60% { transform: translate(-12px, 28px); }
+  80% { transform: translate(26px, 8px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .grain::before { animation: none; }
+}

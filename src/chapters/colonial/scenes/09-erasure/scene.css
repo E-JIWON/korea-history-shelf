@@ -1,0 +1,234 @@
+/* 장면 9 · 민족말살통치: 가장 어두운 장면. 차가운 먹색 어둠 속 원고지의 우리말이 먹으로 하나씩 지워지고,
+   이름 위로 빨간 줄이 그어지고, 신문 사진 속 가슴의 원이 지워진다. 끝에는 말·글·얼만 은은히 빛난다.
+   기본 상태 = 장면이 끝난 모습. 책상(.desk) 안의 크기는 em(= 책상 너비의 1%)으로 잰다. */
+.sc-erasure {
+  --bg: #121214;
+  --fg: #e6e0d4;
+  --muted: #8f8a82;
+  --accent: #e2cd96;
+  --box: rgba(20, 20, 23, 0.88);
+}
+.sc-erasure .txt {
+  left: auto;
+  right: max(5vw, var(--gutter-r));
+  width: min(34rem, 40vw);
+}
+.sc-erasure .bg {
+  inset: 0;
+  background: radial-gradient(ellipse 60% 70% at 30% 50%, #1e1e22 0%, #151517 55%, #0b0b0d 100%);
+}
+.sc-erasure .window {
+  left: 0;
+  top: -4%;
+  width: 75%;
+  height: 108%;
+  opacity: 0.4;
+}
+.sc-erasure .window-in {
+  position: absolute;
+  inset: 0;
+  transform: skewX(-12deg);
+  background:
+    linear-gradient(90deg, transparent 48.5%, #0d0d0f 48.5% 51.5%, transparent 51.5%),
+    linear-gradient(180deg, transparent 32%, #0d0d0f 32% 34.5%, transparent 34.5% 65.5%, #0d0d0f 65.5% 68%, transparent 68%),
+    linear-gradient(165deg, rgba(178, 190, 210, 0.22), rgba(178, 190, 210, 0.06) 75%);
+  -webkit-mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 45%, transparent 100%);
+  mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 45%, transparent 100%);
+}
+
+/* 책상: 너비 100em × 높이 107em */
+.sc-erasure .desk {
+  left: 4%;
+  top: 50%;
+  width: 100em;
+  height: 107em;
+  font-size: calc(min(86svh, 50vw) / 107);
+  line-height: 1;
+  transform: translateY(-50%);
+}
+.sc-erasure .desk > * {
+  position: absolute;
+  margin: 0;
+}
+.sc-erasure .paper {
+  left: 0;
+  top: 0;
+  width: 72em;
+  height: 92em;
+  background: var(--noise), linear-gradient(175deg, #ddd4c1, #cdc2ab);
+  background-size: 180px, auto;
+  background-blend-mode: soft-light, normal;
+  box-shadow: 0 3em 6em rgba(0, 0, 0, 0.6);
+}
+.sc-erasure .paper-title {
+  position: absolute;
+  left: 7%;
+  top: 2%;
+  margin: 0;
+  font: 700 2.2em/1 var(--font-hanja);
+  letter-spacing: 0.4em;
+  color: rgba(150, 78, 60, 0.75);
+}
+.sc-erasure .grid {
+  position: absolute;
+  left: 5em;
+  top: 6.5em;
+  width: 62em;
+  display: grid;
+  grid-template-columns: repeat(10, 6.2em);
+  grid-auto-rows: 6.2em;
+  row-gap: 0.7em;
+}
+.sc-erasure .grid::before {
+  content: '';
+  position: absolute;
+  inset: -1.1em;
+  border: 0.25em solid rgba(150, 78, 60, 0.5);
+  pointer-events: none;
+}
+.sc-erasure .c {
+  position: relative;
+  display: grid;
+  place-items: center;
+  box-shadow: inset 0 0 0 0.12em rgba(150, 78, 60, 0.5);
+}
+.sc-erasure .c i {
+  font: 500 3.6em/1 var(--font-display);
+  font-style: normal;
+  color: #2d2721;
+}
+/* 먹: 칸마다 조금씩 다른 번짐 */
+.sc-erasure .c b {
+  position: absolute;
+  inset: 0.45em;
+  border-radius: 44% 56% 48% 52% / 54% 44% 56% 46%;
+  background: radial-gradient(circle at 42% 40%, #1f1c1c 0 50%, #111010 78%);
+  box-shadow: 0 0 0.5em 0.25em rgba(14, 13, 13, 0.7);
+}
+.sc-erasure .c:nth-child(3n) b {
+  border-radius: 58% 42% 52% 48% / 42% 58% 44% 56%;
+}
+.sc-erasure .c:nth-child(4n + 1) b {
+  border-radius: 50% 50% 38% 62% / 60% 40% 52% 48%;
+}
+/* 끝까지 남는 말·글·얼 */
+.sc-erasure .c em {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-style: normal;
+}
+.sc-erasure .c em u {
+  text-decoration: none;
+  font: 700 3.8em/1 var(--font-display);
+  color: #f2dfa4;
+  text-shadow: 0 0 0.3em rgba(242, 223, 164, 0.9), 0 0 0.9em rgba(242, 196, 110, 0.55);
+}
+
+.sc-erasure .nametag {
+  left: 2em;
+  top: 94.5em;
+  width: 46em;
+  height: 10.5em;
+  display: grid;
+  grid-template-columns: 10em 1fr;
+  background: var(--noise), linear-gradient(175deg, #d4c9b1, #c2b699);
+  background-size: 180px, auto;
+  background-blend-mode: soft-light, normal;
+  box-shadow: 0 1.5em 3em rgba(0, 0, 0, 0.55), inset 0 0 0 0.25em rgba(150, 78, 60, 0.45);
+}
+.sc-erasure .nt-label {
+  display: grid;
+  place-items: center;
+  font: 600 2.6em/1 var(--font-body);
+  color: #5a4a3a;
+  box-shadow: inset -0.1em 0 0 rgba(150, 78, 60, 0.45);
+}
+.sc-erasure .nt-name {
+  position: relative;
+  display: grid;
+  place-items: center;
+  font: 500 5em/1 var(--font-display);
+  letter-spacing: 0.3em;
+  color: #26211c;
+}
+.sc-erasure .nt-txt {
+  opacity: 0.5;
+}
+.sc-erasure .nt-strike {
+  position: absolute;
+  left: 6%;
+  right: 6%;
+  top: 25%;
+  width: 88%;
+  height: 50%;
+}
+.sc-erasure .strike {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+}
+
+.sc-erasure .clip {
+  left: 68em;
+  top: 4em;
+  width: 32em;
+}
+.sc-erasure .clip-sheet {
+  padding: 1.6em;
+  background: var(--noise), linear-gradient(175deg, #cdc6b6, #b9b2a2);
+  background-size: 180px, auto;
+  background-blend-mode: soft-light, normal;
+  box-shadow: 0 2em 4em rgba(0, 0, 0, 0.6);
+  transform: rotate(3deg);
+}
+.sc-erasure .clip .bars {
+  display: block;
+  height: 4.2em;
+  background: repeating-linear-gradient(180deg, rgba(40, 36, 32, 0.42) 0 0.55em, transparent 0.55em 1.4em);
+}
+.sc-erasure .photo {
+  width: 100%;
+  height: auto;
+  margin: 1em 0;
+  overflow: hidden;
+}
+.sc-erasure .clip figcaption {
+  margin-top: 1.4em;
+  font: 500 2.1em/1 var(--font-mono);
+  letter-spacing: 0.12em;
+  text-align: center;
+  color: #a8a092;
+}
+.sc-erasure .mark {
+  opacity: 0;
+}
+.sc-erasure .inkstone {
+  left: 74em;
+  top: 64em;
+  width: 25em;
+  height: auto;
+  filter: drop-shadow(0 1.2em 1.6em rgba(0, 0, 0, 0.6));
+}
+
+.sc-erasure .ash {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.sc-erasure .shade {
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 70% 80% at 30% 50%, transparent 40%, rgba(4, 4, 6, 0.78) 100%),
+    linear-gradient(180deg, rgba(4, 4, 6, 0.4), transparent 35%);
+}
+
+/* 쌓아 보기(좁은 화면, 움직임 줄이기): .art 높이 62svh 안에 책상을 가운데로 */
+@media (max-width: 899px), (prefers-reduced-motion: reduce) {
+  .sc-erasure .desk {
+    left: 50%;
+    font-size: calc(min(58svh, 92vw) / 107);
+    transform: translate(-50%, -50%);
+  }
+}

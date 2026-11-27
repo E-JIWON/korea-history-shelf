@@ -1,0 +1,63 @@
+<section class="scene sc-rule" data-scene="rule" aria-labelledby="t-rule">
+  <div class="art" aria-hidden="true">
+    <div class="ground hanji"></div>
+    <!-- 먼 층: 겨울 논 판화. 측량선이 같은 상자(같은 비율, 가운데 맞춤)에 있어서 논두렁과 함께 움직인다 -->
+    <div class="far">
+      <i class="plate spot"></i><i class="plate ink"></i>
+      <svg class="survey" viewBox="0 0 1600 874" preserveAspectRatio="xMidYMid slice">
+        <g fill="none" stroke="#e8dcc2" stroke-width="2" stroke-opacity=".7">
+          <path class="line" pathLength="1" d="M573 440L-300 874" />
+          <path class="line" pathLength="1" d="M682 440L200 874" />
+          <path class="line" pathLength="1" d="M773 440L620 874" />
+          <path class="line" pathLength="1" d="M864 440L1040 874" />
+          <path class="line" pathLength="1" d="M955 440L1460 874" />
+          <path class="line" pathLength="1" d="M1050 440L1900 874" />
+          <path class="line" pathLength="1" d="M0 440H1600" />
+          <path class="line" pathLength="1" d="M0 520H1600" />
+          <path class="line" pathLength="1" d="M0 640H1600" />
+          <path class="line" pathLength="1" d="M0 800H1600" />
+        </g>
+        <g class="lots" fill="#e8dcc2" fill-opacity=".85" font-family="IBM Plex Mono, monospace">
+          <text class="lot" x="698" y="486" font-size="16" text-anchor="middle">1-1</text>
+          <text class="lot c3" x="820" y="486" font-size="16" text-anchor="middle">1-2</text>
+          <text class="lot" x="1064" y="486" font-size="16" text-anchor="middle">1-4</text>
+          <text class="lot" x="625" y="587" font-size="20" text-anchor="middle">2-1</text>
+          <text class="lot c3" x="822" y="587" font-size="20" text-anchor="middle">2-2</text>
+          <text class="lot" x="523" y="729" font-size="26" text-anchor="middle">3-1</text>
+          <text class="lot" x="1129" y="729" font-size="26" text-anchor="middle">3-3</text>
+        </g>
+      </svg>
+      <!-- 총독부 도장: 측량선과 같은 칸(1600x874 판을 덮어 채운 상자) 기준으로, 지번이 없는 논(1-3, 2-3, 3-2)에 원근대로 작게 → 크게 찍힌다 -->
+      <div class="field">
+        <div class="stamp s1" data-r="-9" style="--r: -9deg">總督府</div>
+        <div class="stamp s2" data-r="6" style="--r: 6deg">總督府</div>
+        <div class="stamp s3" data-r="-4" style="--r: -4deg">總督府</div>
+      </div>
+    </div>
+    <!-- 오려 붙인 헌병 판화 조각 -->
+    <div class="gendarme"></div>
+    <!-- 가까운 층: 논두렁과 마른 풀 -->
+    <div class="near"><i class="plate spot"></i><i class="plate ink"></i></div>
+    <p class="caption">토지 조사 · 1910~1918</p>
+    <!-- 마지막 박자(잇는 말)에서 장면 전체를 조금 어둡게 누른다 -->
+    <div class="shade"></div>
+  </div>
+
+  <!-- 글: 문장 하나씩 그림 동작과 짝지어 나온다(index.js의 story). 고정 무대에서는 그림 속 빈자리에 쪽지로 붙고,
+       쌓아 보기에서는 이 순서대로 그림 아래에 쌓인다. 글은 명세 그대로, 문장 단위로만 나눴다. -->
+  <div class="txt story">
+    <p class="cause"><span class="ph">나라 안에 남은 저항까지</span> <span class="ph">힘으로 누르려고,</span></p>
+    <div class="head">
+      <p class="sc-label">장면 1 · 무단통치</p>
+      <p class="yr"><span class="yr-n" data-to="1910">1910</span><small>년대</small></p>
+      <h3 class="event" id="t-rule"><span class="ph">조선총독부가</span> <span class="ph">군인 경찰(헌병)을 앞세워</span> <span class="ph">칼과 총으로 다스리는</span> <span class="ph">무단통치를 폈다.</span></h3>
+    </div>
+    <p class="exp cap c-mp"><span class="ph">헌병은 재판도 없이 벌을 주고,</span> <span class="ph">매로 때리는 벌(태형)까지 내렸다.</span></p>
+    <aside class="memo"><p class="note-label">숨은 이야기</p><p><span class="ph">학교 선생님까지</span> <span class="ph">제복을 입고 칼을 찼다.</span></p></aside>
+    <div class="pair">
+      <p class="exp cap c-land"><span class="ph">땅 주인을 조사한다며</span> <span class="ph">신고하지 않은 땅과</span> <span class="ph">마을이 함께 쓰던 땅을</span> <span class="ph">총독부가 가져갔고,</span></p>
+      <p class="exp cap c-co"><span class="ph">한국인이 회사를 세우려면</span> <span class="ph">허가를 받게 해 막았다.</span></p>
+    </div>
+    <p class="exp hook"><span class="ph">억눌린 분노는</span> <span class="ph">10년 가까이 조용히 쌓여 갔다.</span></p>
+  </div>
+</section>

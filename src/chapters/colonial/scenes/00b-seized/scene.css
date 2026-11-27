@@ -1,0 +1,284 @@
+/* 장면 1 · 경술국치: 비 오는 저녁, 궁궐 정문 판화가 찍히고, 열린 문 기둥에 빼앗긴 권리의 봉인 띠가 하나씩 붙고,
+   태극기가 내려가고, 공포문이 붙어 '大韓帝國'이 지워지고, 헌병이 서고, 문짝이 닫히고, 빗속으로 의병이 떠난다.
+   판은 3px 어긋나 있다(식민지 장면). 기본 상태 = 장면이 끝난 모습(쌓아 보기와 움직임 줄이기에서 이 모습이 보인다). */
+.sc-seized {
+  --bg: #2a2e34;
+  --fg: #ece6da;
+  --muted: #a9a59c;
+  /* 글자용 강조색(어두운 그림 위). 도장 인주색은 --seal */
+  --accent: #e9a48f;
+  --seal: #b8342a;
+  --box: rgba(24, 26, 30, 0.84);
+  /* 판 색: 비 오는 하늘(종이) > 젖은 기와·담(별색) > 먹 */
+  --paper: #8a8f95;
+  --plate-spot: #59606a;
+  --plate-ink: #121418;
+  --mis: 3;
+  /* 정문 판 상자(2048:985): 화면 너비의 1~1.4배로, 바닥에 붙여 가운데 맞춘다. 넓은 화면에서는 위(지붕)부터 잘리고,
+     좁거나 세로로 긴 화면에서도 판의 14~86%(문 칸·헌병·공포문)는 늘 보인다 */
+  --bw: max(100vw, min(100vh * 2.079, 140vw));
+}
+.is-flat .sc-seized {
+  --bw: max(100vw, min(62svh * 2.079, 140vw));
+}
+.sc-seized .defs {
+  position: absolute;
+}
+.sc-seized .ground {
+  inset: 0;
+}
+.sc-seized .yard {
+  left: 50%;
+  bottom: 0;
+  width: var(--bw);
+  margin-left: calc(var(--bw) / -2);
+  aspect-ratio: 2048 / 985;
+  container-type: inline-size;
+}
+.sc-seized .yard > * {
+  position: absolute;
+}
+.sc-seized .yard .plate {
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+}
+.sc-seized .yard .plate.ink {
+  -webkit-mask-image: url('./img/gate-ink.webp');
+  mask-image: url('./img/gate-ink.webp');
+}
+.sc-seized .yard .plate.spot {
+  -webkit-mask-image: url('./img/gate-spot.webp');
+  mask-image: url('./img/gate-spot.webp');
+}
+/* 가운데 문 칸(판의 검은 빈 칸, process.py가 잰 값)과 문짝 두 짝. 끝 모습은 닫힌 문 */
+.sc-seized .doorway {
+  left: 45.13%;
+  top: 52.63%;
+  width: 9.82%;
+  height: 20.1%;
+  perspective: calc(var(--bw) * 0.3);
+}
+.sc-seized .leaf {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 50%;
+}
+.sc-seized .leaf.l {
+  left: 0;
+  transform-origin: 0% 50%;
+}
+.sc-seized .leaf.r {
+  right: 0;
+  transform-origin: 100% 50%;
+}
+.sc-seized .leaf i {
+  position: absolute;
+  inset: 0;
+  background: url('./img/door.webp') center / 100% 100% no-repeat;
+  filter: brightness(0.72) contrast(1.05);
+}
+.sc-seized .leaf.r i {
+  transform: scaleX(-1);
+}
+/* 봉인 띠: 빼앗긴 권리. 한지 띠에 세로 먹 글씨, 가로 해, 아래에 작은 인주 도장 */
+.sc-seized .seal {
+  width: 2.5%;
+  height: 19%;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.3cqw;
+  padding: 0.5cqw 0 0.4cqw;
+  box-sizing: border-box;
+  background: #e4dbc6 url('../../../../assets/woodblock/hanji.webp') center / cover;
+  background-blend-mode: multiply;
+  box-shadow: 0 0.1cqw 0.3cqw rgba(0, 0, 0, 0.45);
+  color: #1e1914;
+}
+.sc-seized .seal b {
+  font: 900 1.3cqw / 1 var(--font-hanja);
+  writing-mode: vertical-rl;
+  letter-spacing: 0.05em;
+  white-space: nowrap;
+}
+.sc-seized .seal small {
+  font: 500 0.68cqw / 1 var(--font-mono);
+  letter-spacing: -0.02em;
+}
+.sc-seized .seal::after {
+  content: '';
+  width: 1cqw;
+  height: 1cqw;
+  margin-top: auto;
+  background: var(--seal);
+  -webkit-mask: url('../../../../assets/woodblock/seal-square.webp') center / 100% 100% no-repeat;
+  mask: url('../../../../assets/woodblock/seal-square.webp') center / 100% 100% no-repeat;
+}
+.sc-seized .s1 { left: 40.9%; top: 46%; transform: rotate(-2deg); }
+.sc-seized .s2 { left: 56.8%; top: 50%; transform: rotate(1.5deg); }
+.sc-seized .s3 { left: 40.9%; top: 62%; transform: rotate(2.5deg); }
+/* 깃대와 태극기: 왼쪽 담 앞. 끝 모습은 빈 깃대(깃발은 내려가 사라진다) */
+.sc-seized .pole {
+  left: 24%;
+  top: 26%;
+  width: 0.24%;
+  height: 54%;
+  background: #15171a;
+}
+.sc-seized .flag {
+  left: 24.24%;
+  top: 26.5%;
+  width: 6%;
+  height: auto;
+  aspect-ratio: 3 / 2;
+  opacity: 0;
+  visibility: hidden;
+}
+.sc-seized .flag svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+/* 공포문: 오른쪽 바깥 칸 문짝에 붙인 한지. 안쪽 글자는 공포문 너비 기준(cqw)이지만,
+   공포문 자신의 여백·테두리는 조상 상자(.yard) 기준 cqw라 공포문 너비(판의 10%)에 맞춰 1/10로 준다 */
+.sc-seized .notice {
+  left: 70%;
+  top: 36%;
+  width: 10%;
+  aspect-ratio: 3 / 4;
+  container-type: inline-size;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.4cqw;
+  padding: 0.9cqw 0.7cqw 0.7cqw;
+  box-sizing: border-box;
+  background: #e8e0cc url('../../../../assets/woodblock/hanji.webp') center / cover;
+  background-blend-mode: multiply;
+  border: 0.12cqw solid #2a241d;
+  box-shadow: 0 0.1cqw 0.3cqw rgba(0, 0, 0, 0.5);
+  color: #1e1914;
+  transform: rotate(1.2deg);
+}
+.sc-seized .notice > * {
+  margin: 0;
+}
+.sc-seized .n-title {
+  font: 900 15cqw / 1 var(--font-hanja);
+  letter-spacing: 0.06em;
+}
+.sc-seized .n-name {
+  display: flex;
+  align-items: center;
+  gap: 4cqw;
+  font: 900 10.5cqw / 1 var(--font-hanja);
+}
+.sc-seized .old {
+  position: relative;
+}
+.sc-seized .strike {
+  position: absolute;
+  left: -4%;
+  right: -4%;
+  top: 50%;
+  height: 2.2cqw;
+  margin-top: -1.1cqw;
+  background: var(--seal);
+  transform: rotate(-4deg);
+}
+.sc-seized .new {
+  padding: 2.4cqw 2cqw;
+  color: var(--seal);
+  border: 1.4cqw solid currentColor;
+  transform: rotate(-6deg);
+}
+.sc-seized .bar {
+  width: var(--w);
+  height: 2.6cqw;
+  background: repeating-linear-gradient(90deg, rgba(40, 34, 28, 0.55) 0 3.2cqw, transparent 3.2cqw 4.2cqw);
+}
+.sc-seized .n-date {
+  margin-top: auto;
+  font: 500 7cqw / 1 var(--font-mono);
+  letter-spacing: 0.06em;
+}
+/* 헌병 둘: 문 양옆 바깥 칸 앞 돌단 위(문 칸 밑선 높이)에 선다. 아래 자막과 닿지 않게 계단까지 내려오지 않는다.
+   오려 붙인 조각이라 종이 그림자 1~2px만 */
+.sc-seized .guard {
+  bottom: 28%;
+  height: 23%;
+  background: center bottom / contain no-repeat;
+  filter: drop-shadow(1px 2px 1px rgba(0, 0, 0, 0.55));
+}
+.sc-seized .g1 {
+  left: 34.5%;
+  aspect-ratio: 239 / 900;
+  background-image: url('./img/guard1.webp');
+}
+.sc-seized .g2 {
+  left: 62%;
+  aspect-ratio: 249 / 900;
+  background-image: url('./img/guard2.webp');
+}
+/* 빗속으로 떠나는 의병들: 판 상자 오른쪽 담 앞, 공포문 아래 */
+.sc-seized .walkers {
+  left: 76%;
+  bottom: 12%;
+  height: 22%;
+  aspect-ratio: 1200 / 955;
+  background: url('./img/walkers.webp') center / contain no-repeat;
+  filter: drop-shadow(1px 2px 1px rgba(0, 0, 0, 0.5)) brightness(0.92);
+}
+/* 비: 가는 사선 무늬 타일(80px). 안쪽 층을 한 타일씩 내려 끝없이 내린다(ambient) */
+.sc-seized .rain {
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.sc-seized .rain i {
+  position: absolute;
+  inset: -80px -20px 0 -20px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80'%3E%3Cg stroke='%23e3e7ec' stroke-opacity='.32' stroke-width='1.1' stroke-linecap='round'%3E%3Cpath d='M12 2l-4 22M54 30l-4 22M32 56l-3 18M72 8l-3 16M22 40l-2 12'/%3E%3C/g%3E%3C/svg%3E") 0 0 / 80px 80px;
+}
+/* 마지막 박자에 장면을 누르는 막 */
+.sc-seized .shade {
+  inset: 0;
+  background: #0c0d10;
+  opacity: 0.38;
+  pointer-events: none;
+}
+.is-flat .sc-seized .shade {
+  display: none;
+}
+
+/* ───────── 글(문장 쪽지 방식, 공통 규칙은 base.css의 .txt.story) ─────────
+   제목은 위쪽 가운데(지붕 위), 쪽지·숨은 이야기·잇는 말은 아래 가운데에 자막처럼 한 장씩. 계기는 공통 자리(위 가운데). */
+.is-pinned .sc-seized .head {
+  left: 0;
+  right: 0;
+  width: fit-content;
+  max-width: min(40rem, 86vw);
+  margin: 0 auto;
+  text-align: center;
+}
+/* 낮은 창에서는 큰 연도를 화면 높이에 맞춰 줄여 헌병 머리 위에서 끝나게 한다 */
+.is-pinned .sc-seized .head .yr {
+  font-size: clamp(48px, min(6.4vw, 12vh), 96px);
+}
+.is-pinned .sc-seized :is(.c-treaty, .memo, .c-name, .c-gov, .c-ban, .c-shame, .hook) {
+  left: 0;
+  right: 0;
+  bottom: calc(env(safe-area-inset-bottom, 0px) + 68px);
+  width: fit-content;
+  max-width: min(38rem, 84vw);
+  margin: 0 auto;
+  text-align: center;
+}
+.is-pinned .sc-seized .c-treaty { transform: rotate(-0.5deg); }
+.is-pinned .sc-seized .memo { transform: rotate(0.8deg); }
+.is-pinned .sc-seized .c-name { transform: rotate(0.4deg); }
+.is-pinned .sc-seized .c-gov { transform: rotate(-0.4deg); }
+.is-pinned .sc-seized .c-ban { transform: rotate(0.5deg); }
+.is-pinned .sc-seized .c-shame { transform: rotate(-0.6deg); }

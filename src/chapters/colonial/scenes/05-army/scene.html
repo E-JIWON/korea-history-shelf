@@ -1,0 +1,69 @@
+<section class="scene sc-army" data-scene="army" aria-labelledby="t-army">
+  <div class="art" aria-hidden="true">
+    <div class="ground hanji"></div>
+    <!-- 해질녘 만주의 겹겹 능선(목판 판). 앞의 검은 소나무 숲은 독립군이 숨는 곳, 가운데 회색 골짜기는 일본군이 들어오는 길.
+         행렬·마을은 판과 같은 상자(같은 비율)에 % 로 놓는다 -->
+    <div class="ridge">
+      <i class="plate spot"></i><i class="plate ink"></i>
+      <i class="enemy e2"></i>
+      <i class="enemy e1"></i>
+      <!-- 행렬: 바깥 상자는 타임라인이 움직이고(자리·크기), 기울기는 안쪽 그림에만 준다(화면 비율마다 다르다) -->
+      <i class="column"><i></i></i>
+      <div class="village">
+        <i class="plate fill"></i><i class="plate spot"></i><i class="plate ink"></i>
+        <svg class="smoke" viewBox="0 0 100 60" preserveAspectRatio="none">
+          <path pathLength="1" d="M18 60C14 50 22 44 18 34S20 18 16 6" />
+          <path pathLength="1" d="M47 60C43 52 51 46 47 36S49 22 45 10" />
+          <path pathLength="1" d="M80 60C76 51 84 45 80 35S82 20 78 8" />
+        </svg>
+      </div>
+    </div>
+    <div class="fog"><i></i></div>
+    <div class="night"></div>
+    <!-- 총구 불빛: 능선 상자와 같은 자리·크기. 밤 막 위에 둔다. 사람에게 겨누는 모습은 그리지 않고 불빛 점만 -->
+    <div class="fires">
+      <i class="fire a" style="--x: 35%; --y: 50%"></i>
+      <i class="fire a" style="--x: 40%; --y: 55%"></i>
+      <i class="fire a" style="--x: 44.5%; --y: 58.5%"></i>
+      <i class="fire a" style="--x: 68%; --y: 40%"></i>
+      <i class="fire a" style="--x: 79%; --y: 72%"></i>
+      <i class="fire a" style="--x: 85%; --y: 75%"></i>
+      <i class="fire b" style="--x: 30%; --y: 46%"></i>
+      <i class="fire b" style="--x: 38%; --y: 53%"></i>
+      <i class="fire b" style="--x: 47%; --y: 61%"></i>
+      <i class="fire b" style="--x: 52%; --y: 65%"></i>
+      <i class="fire b" style="--x: 60%; --y: 38%"></i>
+      <i class="fire b" style="--x: 74%; --y: 70%"></i>
+      <i class="fire b" style="--x: 82%; --y: 73.5%"></i>
+      <i class="fire b" style="--x: 90%; --y: 73%"></i>
+    </div>
+    <!-- 지도 카드: 실제 방향대로 청산리(서남)·봉오동(가운데 위)·훈춘(동), 아래는 두만강. 지명은 읽기 쉽게 한글로 -->
+    <div class="map">
+      <svg viewBox="0 0 400 300">
+        <text class="m-name" x="22" y="58">만주</text>
+        <path class="river" pathLength="1" d="M8 292C90 272 160 236 204 186C226 160 236 140 252 138C270 136 286 160 318 180C346 196 374 206 398 214" />
+        <g class="mk bong"><circle class="ring" cx="252" cy="78" r="11" /><circle cx="252" cy="78" r="5.5" /><text x="266" y="72">봉오동</text><text class="d" x="266" y="94">1920. 6</text></g>
+        <g class="mk hun"><circle class="ring" cx="352" cy="99" r="10" /><circle cx="352" cy="99" r="5" /><text x="352" y="132" text-anchor="middle">훈춘</text></g>
+        <g class="mk chung"><circle class="ring" cx="72" cy="174" r="11" /><circle cx="72" cy="174" r="5.5" /><text x="86" y="168">청산리</text><text class="d" x="86" y="190">1920. 10</text></g>
+      </svg>
+    </div>
+  </div>
+
+  <!-- 글: 문장 하나씩 그림 동작과 짝지어 나온다(index.js의 story). 글은 명세 그대로, 문장 단위로만 나눴다.
+       고정 무대에서 제목은 오른쪽 위 하늘, 쪽지·숨은 이야기·잇는 말은 왼쪽 아래 숲 위에 한 장씩 붙는다 -->
+  <div class="txt story">
+    <p class="cause"><span class="ph">한편 3·1운동 뒤</span> <span class="ph">나라 밖 만주에서</span> <span class="ph">독립군이 힘을 키우자,</span></p>
+    <div class="head">
+      <p class="sc-label">장면 6 · 봉오동·청산리 전투</p>
+      <p class="yr"><span class="yr-n" data-from="1920" data-to="1920">1920</span></p>
+      <h3 class="event" id="t-army"><span class="ph">홍범도와 김좌진이 이끈 독립군이</span> <span class="ph">봉오동과 청산리에서</span> <span class="ph">일본군을 크게 이겼다.</span></h3>
+    </div>
+    <p class="exp cap c-school"><span class="ph">만주에 세운</span> <span class="ph">신흥무관학교 같은 곳에서</span> <span class="ph">독립군이 될 젊은이들이</span> <span class="ph">훈련을 받았다.</span></p>
+    <p class="exp cap c-bong"><span class="ph">1920년 6월,</span> <span class="ph">홍범도의 독립군은</span> <span class="ph">봉오동 골짜기에 숨어 있다가</span> <span class="ph">쫓아온 일본군을</span> <span class="ph">크게 무찔렀다.</span></p>
+    <aside class="memo"><p class="note-label">숨은 이야기</p><p><span class="ph">홍범도는 원래</span> <span class="ph">사냥하던 포수였는데,</span> <span class="ph">의병을 거쳐</span> <span class="ph">독립군 대장이 되었다.</span></p></aside>
+    <p class="exp cap c-hunchun"><span class="ph">일본은 돈을 주고</span> <span class="ph">도적 떼를 시켜</span> <span class="ph">소동을 일으킨 뒤,</span> <span class="ph">그것을 핑계로</span> <span class="ph">큰 군대를 만주로 보냈다.</span></p>
+    <p class="exp cap c-chung"><span class="ph">10월,</span> <span class="ph">김좌진과 홍범도의 독립군은</span> <span class="ph">청산리 일대에서</span> <span class="ph">엿새 동안 싸워</span> <span class="ph">일본군을 크게 이겼다.</span></p>
+    <p class="exp cap c-gando"><span class="ph">앙갚음에 나선 일본군은</span> <span class="ph">만주에 사는 한국인 마을을 습격해</span> <span class="ph">많은 사람을 죽이고</span> <span class="ph">집과 학교에 불을 질렀다</span><span class="ph">(간도참변).</span></p>
+    <p class="exp hook"><span class="ph">독립군은 더 먼 곳으로 옮겨 가며</span> <span class="ph">싸움을 이어 갔다.</span></p>
+  </div>
+</section>

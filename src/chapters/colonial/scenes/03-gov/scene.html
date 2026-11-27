@@ -1,0 +1,103 @@
+<section class="scene sc-gov" data-scene="gov" aria-labelledby="t-gov">
+  <div class="art" aria-hidden="true">
+    <!-- 바탕: 1919년 상하이 리룽 골목의 저녁(목판 판) -->
+    <div class="alley"><i class="plate spot"></i><i class="plate ink"></i></div>
+    <!-- 서해를 건너는 항로(정확해야 하는 지명·선은 벡터). 실제 지리대로 서울은 상하이의 동북쪽(오른쪽 위)이다.
+         그림 요소는 좌우를 뒤집은 묶음(.map) 안에 원래 좌표 그대로 두고, 글자만 뒤집히지 않게 묶음 밖에 둔다 -->
+    <svg class="route" viewBox="0 0 704 270" preserveAspectRatio="xMinYMin meet">
+      <g class="map" transform="matrix(-1 0 0 1 704 0)">
+        <defs>
+          <mask id="gv-route-mask" maskUnits="userSpaceOnUse" x="-20" y="-20" width="760" height="320">
+            <path class="draw" pathLength="1" d="M40 40C220 10 270 230 484 216" />
+          </mask>
+        </defs>
+        <g class="waves">
+          <path d="M100 150q9 -6 18 0t18 0t18 0" />
+          <path d="M300 74q9 -6 18 0t18 0t18 0t18 0" />
+          <path d="M168 222q9 -6 18 0t18 0" />
+          <path d="M336 248q9 -6 18 0t18 0t18 0" />
+          <path d="M404 128q9 -6 18 0t18 0t18 0" />
+        </g>
+        <path class="trail" d="M40 40C220 10 270 230 484 216" mask="url(#gv-route-mask)" />
+        <g class="pin ks"><circle class="ring" cx="40" cy="40" r="10" /><circle class="dot" cx="40" cy="40" r="4" /></g>
+        <g class="pin sh"><circle class="pulse" cx="484" cy="216" r="10" /><circle class="ring" cx="484" cy="216" r="10" /><circle class="dot" cx="484" cy="216" r="4.5" /></g>
+        <!-- 체험(세 정부를 하나로)이 지도에 닿는 고리. 평소엔 보이지 않는다 -->
+        <circle class="gather" cx="484" cy="216" r="10" />
+        <g class="boat" transform="translate(449.5 216.2) rotate(1)">
+          <circle class="puff" cx="3" cy="-22" r="3" />
+          <circle class="puff" cx="7" cy="-27" r="4" />
+          <path class="hull" d="M-18 -6H18L13 1H-13Z" />
+          <path class="cabin" d="M-9 -6V-11H7V-6ZM-1 -11V-18H3V-11Z" />
+        </g>
+      </g>
+      <text class="lbl ks" x="664" y="76" text-anchor="middle">서울</text>
+      <text class="lbl sh" x="200" y="223" text-anchor="end">상하이</text>
+    </svg>
+    <!-- 석고문: 오려 붙인 돌 문틀 + 검은 문 두 짝, 문 안에는 등불을 등진 세 사람(판) -->
+    <div class="gate">
+      <div class="doorway">
+        <div class="inside"><i class="plate spot"></i><i class="plate ink"></i></div>
+        <i class="spill"></i>
+        <i class="door l"><i></i></i>
+        <i class="door r"><i></i></i>
+      </div>
+      <i class="frame"></i>
+      <div class="lamp gl"><div class="bob"><i class="glow"></i><i class="body"></i></div></div>
+      <div class="lamp gr"><div class="bob"><i class="glow"></i><i class="body"></i></div></div>
+    </div>
+    <!-- 대한민국 임시헌장: 한지 위에 활자로 한 자씩 찍힌다(제1조 민주공화제, 제3조 평등. 원문에서 줄인 곳은 …) -->
+    <div class="doc">
+      <p class="doc-title">大韓民國臨時憲章</p>
+      <i class="doc-rule"></i>
+      <p class="doc-line a1"><span class="k">제</span><span class="k">1</span><span class="k">조</span> <span class="k">대</span><span class="k">한</span><span class="k">민</span><span class="k">국</span><span class="k">은</span> <span class="k">민</span><span class="k">주</span><span class="k">공</span><span class="k">화</span><span class="k">제</span><span class="k">로</span> <span class="k">함</span></p>
+      <p class="doc-line a3"><span class="k">제</span><span class="k">3</span><span class="k">조</span> <span class="k">…</span> <span class="k">일</span><span class="k">체</span> <span class="k">평</span><span class="k">등</span><span class="k">임</span></p>
+      <i class="bar" style="--w: 92%"></i>
+      <i class="bar" style="--w: 80%"></i>
+      <p class="doc-date">1919. 4.</p>
+    </div>
+    <!-- 앞쪽 등롱 두 개 -->
+    <div class="lamp fg f1"><div class="bob"><i class="glow"></i><i class="body"></i></div></div>
+    <div class="lamp fg f2"><div class="bob"><i class="glow"></i><i class="body"></i></div></div>
+    <div class="shade"></div>
+  </div>
+
+  <!-- 글: 문장 하나씩 그림 동작과 짝지어 나온다(index.js의 story). 글은 명세 그대로, 문장 단위로만 나눴다. -->
+  <div class="txt story">
+    <p class="cause"><span class="ph">그 목소리를 모아,</span></p>
+    <div class="head">
+      <p class="sc-label">장면 3 · 대한민국 임시정부</p>
+      <p class="yr"><span class="yr-n" data-from="1919" data-to="1919">1919</span><small>4.11</small></p>
+      <h3 class="event" id="t-gov"><span class="ph">독립운동가들이 상하이에서</span> <span class="ph">대한민국 임시정부를 세웠다.</span></h3>
+    </div>
+    <p class="exp cap c-meet"><span class="ph">일본 경찰이 함부로 못 들어오는</span> <span class="ph">프랑스 구역(조계)에서,</span> <span class="ph">각지 대표 29명이</span> <span class="ph">의회를 꾸렸다.</span></p>
+    <p class="exp cap c-name"><span class="ph">나라 이름을 '대한민국'으로 정하고,</span> <span class="ph">왕이 아닌 국민이 주인인</span> <span class="ph">민주공화제를 우리 역사에서 처음 택했다.</span></p>
+    <p class="exp cap c-equal"><span class="ph">임시헌장은 남자와 여자,</span> <span class="ph">신분, 가진 것에 따라</span> <span class="ph">차별하지 않고</span> <span class="ph">모두 평등하다고 적었다.</span></p>
+    <aside class="memo"><p class="note-label">숨은 이야기</p><p><span class="ph">지금 우리 헌법도 첫머리에</span> <span class="ph">대한민국이</span> <span class="ph">3·1운동과 임시정부를</span> <span class="ph">이어받았다고 적고 있다.</span></p></aside>
+    <p class="exp cap c-net"><span class="ph">나라 안과는</span> <span class="ph">비밀 연락망으로 이어져,</span> <span class="ph">소식을 전하고</span> <span class="ph">독립운동에 쓸 돈을 모았다.</span></p>
+    <p class="exp cap c-unite"><span class="ph">그해 9월</span> <span class="ph">연해주와 서울에서</span> <span class="ph">따로 세운 정부와</span> <span class="ph">하나로 합쳤고,</span> <span class="ph">광복 때까지 이어 갔다.</span></p>
+    <p class="exp hook"><span class="ph">한편 3·1운동에 놀란 일본은</span> <span class="ph">다스리는 방식을 바꾸기 시작했다.</span></p>
+    <!-- 체험: 세 정부를 하나로(index.js interact). 서울·연해주 도장을 끌어(또는 눌러) 상하이 칸에 모은다.
+         도장 하나하나가 진짜 버튼이고, 결과는 위 글(aria-live)이 알린다. 줄은 지도와 같은 방향: 왼쪽 상하이, 가운데 서울, 오른쪽 연해주 -->
+    <div class="extra play">
+      <p class="play-tag">체험</p>
+      <p class="play-n unite-n" id="unite-n" aria-live="polite">서울과 연해주의 도장을 상하이 칸으로 끌어다 놓아 보세요</p>
+      <div class="play-frame unite-board">
+        <div class="strip">
+          <div class="col home">
+            <span class="slot" aria-hidden="true"><span class="seal">임시 정부</span><span class="uni"><span class="seal">대한민국 임시정부</span><span class="uni-date">1919. 9.</span></span></span>
+            <span class="where">상하이</span>
+          </div>
+          <div class="col">
+            <button class="tok" type="button" aria-label="서울의 한성정부를 상하이로 보내기" aria-describedby="unite-n"><span class="seal" aria-hidden="true">한성 정부</span></button>
+            <span class="where">서울</span>
+          </div>
+          <div class="col">
+            <button class="tok" type="button" aria-label="연해주의 대한국민의회를 상하이로 보내기" aria-describedby="unite-n"><span class="seal" aria-hidden="true">국민 의회</span></button>
+            <span class="where">연해주</span>
+          </div>
+        </div>
+        <p class="unite-foot"><span class="unite-hint">끌거나 눌러서 보내기</span><button class="unite-reset" type="button" hidden>처음부터 다시</button></p>
+      </div>
+    </div>
+  </div>
+</section>

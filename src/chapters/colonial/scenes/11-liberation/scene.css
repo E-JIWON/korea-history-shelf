@@ -1,0 +1,205 @@
+/* 장면 11 · 광복: 감옥 창살이 벌어지며 빛이 쏟아지고, 세피아 어둠이 한여름 하늘로 바뀐다.
+   태극기를 든 사람들이 물결처럼 솟고, 마지막에 오른쪽 위 한반도에 38° 점선이 그어진다.
+   기본 상태 = 장면이 끝난 모습(창살·어둠·섬광은 숨김, 저녁빛이 살짝 내려앉은 하늘). */
+.sc-liberation {
+  --bg: #8cc4e8;
+  --fg: #1c2731;
+  --muted: #56616b;
+  --accent: #a2261f; /* 숨은 이야기 라벨(메모 바탕 위)도 4.5:1을 넘게 */
+  --box: rgba(244, 239, 226, 0.93);
+}
+.sc-liberation .txt {
+  left: max(4vw, var(--gutter));
+  top: calc(100% - 4.5vh);
+  transform: translateY(-100%);
+  width: min(34rem, 38vw);
+}
+
+/* 하늘, 해, 햇살 */
+.sc-liberation .sky {
+  inset: 0;
+  background: linear-gradient(180deg, #78b4e0 0%, #8cc4e8 24%, #c3dfee 56%, #f4efe2 86%);
+}
+.sc-liberation .sun {
+  left: calc(50% - 36vmax);
+  top: calc(-7% - 36vmax);
+  width: 72vmax;
+  height: 72vmax;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle closest-side,
+    #fffbeb 0 9%,
+    rgba(255, 238, 186, 0.85) 24%,
+    rgba(255, 226, 158, 0.32) 58%,
+    rgba(255, 226, 158, 0) 100%
+  );
+}
+.sc-liberation .rays {
+  left: calc(50% - 100vmax);
+  top: calc(-7% - 100vmax);
+  width: 200vmax;
+  height: 200vmax;
+}
+
+/* 큰 날짜 */
+.sc-liberation .date {
+  left: 44.5%;
+  top: 15%;
+  margin: 0;
+  font: 300 min(11vh, 6.2vw) / 1 var(--font-display);
+  letter-spacing: -0.03em;
+  color: #1d3654;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.sc-liberation .d-ch {
+  display: inline-block;
+}
+.sc-liberation .date-rule {
+  left: 44.8%;
+  top: calc(15% + min(11vh, 6.2vw) * 1.12);
+  width: min(50vh, 29vw);
+  height: 3px;
+  background: linear-gradient(90deg, #d6a23e, rgba(214, 162, 62, 0));
+  transform-origin: 0 50%;
+}
+
+/* 처음의 어둠과 창살 틈 빛 */
+.sc-liberation .dark {
+  inset: 0;
+  background: radial-gradient(ellipse 75% 70% at 50% 46%, #3b2e21 0%, #1d1610 70%, #120d09 100%);
+  opacity: 0;
+}
+.sc-liberation .leak {
+  inset: 0;
+  background: radial-gradient(ellipse 34% 60% at 50% 48%, rgba(255, 232, 178, 0.55), rgba(255, 232, 178, 0) 72%);
+  opacity: 0;
+}
+
+/* 새 */
+.sc-liberation .birds {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.sc-liberation .wing {
+  fill: #24394f;
+}
+
+/* 군중 */
+.sc-liberation .crowd {
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 44%;
+  overflow: hidden;
+}
+.sc-liberation .far {
+  fill: #8ea3b6;
+}
+.sc-liberation .row-b > .pp > path {
+  fill: #50667c;
+}
+.sc-liberation .row-f > .pp > path,
+.sc-liberation .banner > path {
+  fill: #1e2a37;
+}
+.sc-liberation .cloth-p {
+  fill: #f8f4ea;
+  stroke: #d6cdb9;
+  stroke-width: 1;
+}
+.sc-liberation .cloth-b text {
+  font: 900 54px/1 var(--font-hanja);
+  letter-spacing: 18px;
+  fill: #1b1b1b;
+}
+
+/* 섬광, 빛 먼지, 저녁빛 */
+.sc-liberation .burst {
+  inset: 0;
+  background: radial-gradient(ellipse 65% 75% at 50% 48%, #fffdf4 0%, rgba(255, 244, 210, 0.75) 42%, rgba(255, 236, 190, 0) 82%);
+  opacity: 0;
+}
+.sc-liberation .motes {
+  inset: 0;
+  pointer-events: none;
+}
+.sc-liberation .motes i {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fff3c8, rgba(255, 243, 200, 0) 70%);
+  opacity: 0.7;
+}
+.sc-liberation .dusk {
+  inset: 0;
+  background: linear-gradient(180deg, rgba(92, 84, 78, 0.24), rgba(110, 96, 82, 0.14));
+}
+
+/* 다음 권 예고: 한반도와 38° */
+.sc-liberation .korea {
+  right: 4.5%;
+  top: 9%;
+  height: 27%;
+  width: auto;
+  aspect-ratio: 170 / 300;
+}
+.sc-liberation .k-land,
+.sc-liberation .k-isle {
+  fill: #f6f1e4;
+  fill-opacity: 0.6;
+  stroke: #1f3a58;
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+.sc-liberation .k-land {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+}
+.sc-liberation .k38 {
+  stroke: #3a2f34;
+  stroke-width: 2;
+  stroke-dasharray: 3 5;
+}
+.sc-liberation .k38-lbl {
+  font: 500 20px/1 var(--font-mono);
+  fill: #2b2430;
+}
+
+/* 감옥 창살: 글 상자보다 앞에서 화면을 가로막는다(기본은 숨김) */
+.sc-liberation .bars {
+  inset: 0;
+  z-index: 11;
+  display: flex;
+  justify-content: space-evenly;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+.sc-liberation .bar {
+  display: flex;
+  flex-direction: column;
+  width: max(18px, 2.7vw);
+  height: 100%;
+}
+.sc-liberation .bar i {
+  flex: 1;
+  background: linear-gradient(90deg, #0b0806 0%, #3a2e23 30%, #75634e 48%, #3a2e23 66%, #0b0806 100%);
+  box-shadow: 0 0 28px 6px rgba(0, 0, 0, 0.55);
+}
+.sc-liberation .beam {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 5.5%;
+  background: linear-gradient(180deg, #1a130d, #4d3f30 45%, #140f0a);
+  box-shadow: 0 0 30px rgba(0, 0, 0, 0.6);
+}
+.sc-liberation .beam-u {
+  top: 0;
+}
+.sc-liberation .beam-d {
+  bottom: 0;
+}

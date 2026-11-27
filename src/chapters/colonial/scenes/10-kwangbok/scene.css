@@ -1,0 +1,287 @@
+/* 장면 10 · 한국광복군: 국방색 새벽, 오른쪽 2/3의 빛바랜 지도 위로 徐州→重慶 6천 리 길이 그려지고,
+   重慶에 태극기가 오르고, 한반도를 향한 국내 진공 화살표가 뻗는다.
+   기본 상태 = 장면이 끝난 모습(쌓아 보기와 움직임 줄이기에서 이 모습이 보인다). */
+.sc-kwangbok {
+  --bg: #3b3a26;
+  --fg: #efe7d0;
+  --muted: #b3a986;
+  --accent: #e2b45f;
+  --box: rgba(33, 32, 19, 0.86);
+}
+.sc-kwangbok .txt {
+  left: max(3.5vw, var(--gutter));
+  width: min(30rem, 32vw);
+}
+
+/* 바탕: 국방색 어둠 + 동쪽에서 드는 새벽빛 */
+.sc-kwangbok .sky {
+  inset: 0;
+  background: linear-gradient(180deg, #1f2016 0%, #34331f 42%, #4f4a2c 100%);
+}
+.sc-kwangbok .dawn {
+  inset: 0;
+  background:
+    radial-gradient(ellipse 60% 55% at 96% 4%, rgba(246, 206, 132, 0.55), rgba(246, 206, 132, 0) 70%),
+    linear-gradient(270deg, rgba(200, 160, 92, 0.3), rgba(200, 160, 92, 0) 62%);
+}
+.sc-kwangbok .stars {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+}
+.sc-kwangbok .ridge {
+  left: 0;
+  bottom: 0;
+  width: 100%;
+}
+.sc-kwangbok .ridge-far {
+  height: 36%;
+  fill: #4d4a30;
+}
+.sc-kwangbok .ridge-near {
+  height: 21%;
+  fill: #26251a;
+}
+
+/* 지도 종이 */
+.sc-kwangbok .map {
+  right: 2.5%;
+  top: 9%;
+  bottom: 10%;
+  width: 60%;
+}
+.sc-kwangbok .sheet {
+  position: absolute;
+  inset: 0;
+  transform: rotate(-1.2deg);
+  background:
+    var(--noise),
+    radial-gradient(ellipse 40% 30% at 22% 78%, rgba(150, 112, 52, 0.18), transparent 70%),
+    radial-gradient(ellipse 30% 26% at 80% 18%, rgba(150, 112, 52, 0.14), transparent 70%),
+    linear-gradient(160deg, #eadfbf, #d9c99f);
+  background-size: 180px, auto, auto, auto;
+  background-blend-mode: soft-light, normal, normal, normal;
+  box-shadow:
+    inset 0 0 0 1px rgba(90, 70, 40, 0.25),
+    inset 0 0 70px rgba(120, 86, 40, 0.38),
+    0 34px 80px rgba(0, 0, 0, 0.5);
+}
+.sc-kwangbok .map-svg {
+  position: absolute;
+  left: 2.4%;
+  top: 2.4%;
+  width: 95.2%;
+  height: 95.2%;
+}
+.sc-kwangbok .shade {
+  position: absolute;
+  inset: 0;
+  background: rgba(28, 26, 12, 0.62);
+  opacity: 0;
+}
+.sc-kwangbok .map-svg text {
+  font-family: var(--font-hanja);
+  paint-order: stroke;
+  stroke-linejoin: round;
+}
+
+/* 땅과 바다 */
+.sc-kwangbok .sea {
+  fill: #c9ceb2;
+}
+.sc-kwangbok .grat {
+  fill: none;
+  stroke: rgba(98, 82, 52, 0.24);
+  stroke-width: 1;
+  stroke-dasharray: 3 5;
+}
+.sc-kwangbok .coast-halo {
+  fill: none;
+  stroke: #b5bb9c;
+  stroke-width: 14;
+  stroke-linejoin: round;
+}
+.sc-kwangbok .land,
+.sc-kwangbok .isle {
+  fill: #e7dbb7;
+  stroke: #5f4d33;
+  stroke-width: 1.8;
+  stroke-linejoin: round;
+}
+.sc-kwangbok .river {
+  fill: none;
+  stroke: #7b9195;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+}
+.sc-kwangbok .mts {
+  fill: none;
+  stroke: #8a744c;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.sc-kwangbok .border {
+  fill: none;
+  stroke: #7a6446;
+  stroke-width: 1.6;
+  stroke-dasharray: 7 4 2 4;
+}
+.sc-kwangbok .folds {
+  fill: none;
+  stroke: rgba(255, 252, 238, 0.42);
+  stroke-width: 3;
+}
+.sc-kwangbok .frame,
+.sc-kwangbok .frame-in {
+  fill: none;
+  stroke: #5f4d33;
+  stroke-width: 2.4;
+}
+.sc-kwangbok .frame-in {
+  stroke-width: 0.8;
+}
+.sc-kwangbok .compass circle {
+  fill: none;
+  stroke: #6d5a3c;
+  stroke-width: 1.2;
+}
+.sc-kwangbok .compass path {
+  fill: #e7dbb7;
+  stroke: #6d5a3c;
+  stroke-width: 1.2;
+}
+.sc-kwangbok .compass .cp-n {
+  fill: #6d5a3c;
+}
+
+/* 표제 도장 */
+.sc-kwangbok .seal rect {
+  fill: rgba(176, 52, 36, 0.07);
+  stroke: #a3301f;
+  stroke-width: 3;
+}
+.sc-kwangbok .seal .seal-in {
+  fill: none;
+  stroke-width: 1.2;
+}
+.sc-kwangbok .seal text {
+  font: 900 34px/1 var(--font-hanja);
+  letter-spacing: 3px;
+  fill: #a3301f;
+}
+.sc-kwangbok .seal .seal-y {
+  font: 500 27px/1 var(--font-mono);
+  letter-spacing: 1px;
+}
+
+/* 도시 */
+.sc-kwangbok .pin circle {
+  fill: #2e2518;
+}
+.sc-kwangbok .pin .ring {
+  fill: #ebe0bf;
+  stroke: #2e2518;
+  stroke-width: 2.2;
+}
+.sc-kwangbok .cname {
+  font-size: 27px;
+  font-weight: 700;
+  fill: #2e2518;
+  stroke: #ebe0bf;
+  stroke-width: 6px;
+}
+
+/* 6천 리 길 */
+.sc-kwangbok .route {
+  fill: none;
+  stroke: #7d2d20;
+  stroke-width: 4.4;
+  stroke-linecap: round;
+  stroke-dasharray: 0 10;
+}
+.sc-kwangbok .route-mask,
+.sc-kwangbok .arrow-mask {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 20;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+}
+.sc-kwangbok .arrow-mask {
+  stroke-width: 24;
+}
+.sc-kwangbok .walker {
+  opacity: 0;
+}
+.sc-kwangbok .walker circle {
+  fill: #8f2a1f;
+}
+.sc-kwangbok .walker .wk-ring {
+  fill: none;
+  stroke: #8f2a1f;
+  stroke-width: 2;
+}
+.sc-kwangbok .mr-b {
+  fill: #2f2c1a;
+}
+.sc-kwangbok .li {
+  font-size: 27px;
+  font-weight: 700;
+  fill: #7d2d20;
+  stroke: #e7dbb7;
+  stroke-width: 6px;
+}
+.sc-kwangbok .li-n {
+  font-family: var(--font-mono);
+  font-weight: 500;
+}
+
+/* 깃대와 태극기 */
+.sc-kwangbok .pole {
+  fill: #3a3020;
+}
+
+/* 국내 진공 작전 */
+.sc-kwangbok .arrow {
+  fill: none;
+  stroke: #9b2f22;
+  stroke-width: 7;
+  stroke-dasharray: 18 11;
+}
+.sc-kwangbok .ah {
+  fill: #9b2f22;
+}
+.sc-kwangbok .arrow-lbl {
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: 6px;
+  fill: #7e2519;
+  stroke: #e7dbb7;
+  stroke-width: 6px;
+}
+.sc-kwangbok .target circle {
+  fill: #9b2f22;
+}
+.sc-kwangbok .target .tg-ring {
+  fill: none;
+  stroke: #9b2f22;
+  stroke-width: 2.4;
+}
+
+/* 새벽 먼지 */
+.sc-kwangbok .motes {
+  inset: 0;
+  pointer-events: none;
+}
+.sc-kwangbok .motes i {
+  position: absolute;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 228, 164, 0.95), rgba(255, 228, 164, 0) 70%);
+  opacity: 0.6;
+}

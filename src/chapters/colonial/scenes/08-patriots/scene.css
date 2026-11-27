@@ -1,0 +1,117 @@
+/* 장면 8 · 한인애국단 의거: 먹남색 어둠 속 거대한 놋쇠 시계, 그 앞에서 자리를 바꾸는 회중시계 두 개,
+   날짜 카드 두 장, 그리고 시계 뒤에서 퍼지는 흰 빛의 고리. 기본 상태 = 장면이 끝난 모습. */
+.sc-patriots {
+  --bg: #141822;
+  --fg: #ece5d4;
+  --muted: #9da0ad;
+  --accent: #c9a24b;
+  --box: rgba(14, 17, 25, 0.84);
+}
+.sc-patriots .txt {
+  left: max(6vw, var(--gutter));
+  width: min(34rem, 38vw);
+}
+.sc-patriots .bg {
+  inset: 0;
+  background: radial-gradient(circle at 72% 50%, #2a3042 0%, #1b202d 34%, #141822 58%, #0c0f16 100%);
+}
+.sc-patriots .gears,
+.sc-patriots .motes {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+/* 큰 시계·빛 고리·회중시계가 같은 상자와 좌표(가운데 0,0 · 반지름 500)를 나눠 쓴다. 시계 가운데 = (72%, 50%) */
+.sc-patriots .dial-box {
+  left: 45%;
+  top: 10%;
+  width: 54%;
+  height: 80%;
+}
+.sc-patriots .watches {
+  z-index: 2;
+  filter: drop-shadow(0 18px 22px rgba(0, 0, 0, 0.55));
+}
+.sc-patriots .sweep {
+  stroke-dasharray: 1445.13;
+  stroke-dashoffset: 0;
+}
+.sc-patriots .engrave {
+  font: 700 34px/1 var(--font-hanja);
+  letter-spacing: 12px;
+  fill: #c9a24b;
+  opacity: 0.72;
+}
+.sc-patriots .ring,
+.sc-patriots .rim-glow {
+  opacity: 0;
+}
+.sc-patriots .halo {
+  opacity: 0.6;
+}
+.sc-patriots .card {
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  gap: 0.7vh;
+  padding: 1.8vh 1.3vw 1.5vh;
+  color: #211c13;
+  background: var(--noise), linear-gradient(170deg, #e9ddc0, #cbb98f);
+  background-size: 180px, auto;
+  background-blend-mode: soft-light, normal;
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.5);
+  transform: rotate(var(--r));
+}
+.sc-patriots .card::before {
+  content: '';
+  position: absolute;
+  top: -0.7vh;
+  left: 50%;
+  width: 1.4vh;
+  height: 1.4vh;
+  margin-left: -0.7vh;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #f2d58a, #8a6a26);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+}
+.sc-patriots .card b {
+  font: 600 clamp(14px, 2.1vh, 21px) / 1 var(--font-mono);
+  letter-spacing: 0.06em;
+}
+.sc-patriots .card span {
+  font: 700 clamp(16px, 2.7vh, 27px) / 1.15 var(--font-hanja);
+  letter-spacing: 0.14em;
+}
+.sc-patriots .c1 {
+  left: 49%;
+  top: 13%;
+}
+.sc-patriots .c2 {
+  right: 3%;
+  top: 15%;
+}
+.sc-patriots .flash {
+  inset: 0;
+  z-index: 4;
+  opacity: 0;
+  pointer-events: none;
+  background: radial-gradient(circle at 72% 50%, rgba(255, 248, 228, 0.95) 0%, rgba(255, 238, 200, 0.42) 28%, rgba(255, 238, 200, 0) 62%);
+}
+.sc-patriots .motes {
+  z-index: 5;
+}
+/* 쌓아 보기(좁은 화면): 시계를 가운데로 */
+@media (max-width: 899px) {
+  .sc-patriots .dial-box {
+    left: 4%;
+    width: 92%;
+  }
+  .sc-patriots .c1 {
+    left: 4%;
+    top: 6%;
+  }
+  .sc-patriots .c2 {
+    right: 4%;
+    top: 6%;
+  }
+}

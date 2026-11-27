@@ -1,0 +1,199 @@
+/* 장면 1 · 무단통치: 차가운 회갈색 겨울 논 판화가 찍히고, 측량선이 논을 가르고, 총독부 도장이 찍히고,
+   오려 붙인 헌병 조각이 들어온다. 판은 3px 어긋나 있다(식민지 장면).
+   기본 상태 = 장면이 끝난 모습(쌓아 보기와 움직임 줄이기에서 이 모습이 보인다). */
+.sc-rule {
+  --bg: #2b2620;
+  --fg: #ebe3d3;
+  --muted: #a89f90;
+  /* 글자용 강조색(어두운 바탕 위 약 6:1). 도장 인주색은 --seal */
+  --accent: #ea8f7e;
+  --seal: #b8342a;
+  --box: rgba(26, 22, 18, 0.84);
+  /* 판 색: 종이 > 별색 > 먹 순서로 어둡게(밝은 칼자국이 가장 밝게 남도록), 전체는 낮게 눌러 둔다 */
+  --paper: #8f8573;
+  --plate-spot: #5f574b;
+  --plate-ink: #15110e;
+  --mis: 3;
+  /* 헌병 너비(높이 84% × 501/1400 ≈ 30vh). 헌병 옆 쪽지 위치 계산에 쓴다 */
+  --gw: 30vh;
+}
+.sc-rule .ground {
+  inset: 0;
+}
+/* 먼 층은 위로 조금 넉넉하게 둬서, 아래에서 올라오는 시차 동안 위쪽이 비지 않게 한다 */
+.sc-rule .far {
+  inset: -6% 0 0 0;
+}
+.sc-rule .far .plate.ink {
+  -webkit-mask-image: url('./img/far-ink.webp');
+  mask-image: url('./img/far-ink.webp');
+}
+.sc-rule .far .plate.spot {
+  -webkit-mask-image: url('./img/far-spot.webp');
+  mask-image: url('./img/far-spot.webp');
+}
+.sc-rule .survey {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  /* slice로 넘친 선이 쌓아 보기에서 그림 밖(글 위)으로 삐져나오지 않게 */
+  overflow: hidden;
+}
+.sc-rule .line {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+}
+/* 총독부 도장: 판(1600x874)을 덮어 채운 것과 똑같은 크기의 상자(.field)에 놓는다.
+   그래서 화면 비율이 어떻든 측량선 칸에 맞고, 먼 층 시차도 같이 탄다.
+   위치·크기는 그 상자 기준 %(측량선 viewBox 좌표 / 1600, / 874), --k = 상자 너비에 대한 도장 크기.
+   가운데 맞춤은 margin으로 한다(GSAP가 transform을 다시 쓰며 translate %를 px로 굳히지 않게). */
+.sc-rule .far {
+  container-type: size;
+}
+.sc-rule .field {
+  --fw: max(100cqw, 100cqh * 1600 / 874);
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: var(--fw);
+  aspect-ratio: 1600 / 874;
+  translate: -50% -50%;
+}
+.sc-rule .stamp {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: calc(var(--k) * var(--fw));
+  height: calc(var(--k) * var(--fw));
+  margin: calc(var(--k) * var(--fw) * -0.5) 0 0 calc(var(--k) * var(--fw) * -0.5);
+  color: var(--seal);
+  font: 900 calc(var(--k) * var(--fw) * 0.23) / 1.05 var(--font-hanja);
+  writing-mode: vertical-rl;
+  letter-spacing: 0.05em;
+  transform: rotate(var(--r));
+}
+.sc-rule .s1 { --k: 0.036; left: 58.75%; top: 54.9%; }
+.sc-rule .s2 { --k: 0.046; left: 63.6%; top: 66.4%; }
+.sc-rule .s3 { --k: 0.057; left: 51.5%; top: 76.7%; }
+/* 쌓아 보기나 정사각·세로로 긴 화면: 판이 넓게 커져 헌병이 오른쪽 칸을 가리므로
+   도장을 가운데 줄 논(1-2, 2-2, 3-2)으로 모으고, 그 칸의 지번은 감춘다 */
+.is-flat .sc-rule .s1 { left: 51.25%; }
+.is-flat .sc-rule .s2 { left: 51.4%; }
+.is-flat .sc-rule .lot.c3 {
+  display: none;
+}
+@media (max-aspect-ratio: 6 / 5) {
+  /* 세로로 긴 화면에서는 헌병이 화면 반을 차지하므로 줄이고, 토지 쪽지도 도장에서 조금 뗀다 */
+  .sc-rule {
+    --gw: 22.2vh;
+  }
+  .sc-rule .s1 { left: 51.25%; }
+  .sc-rule .s2 { left: 51.4%; }
+  .sc-rule .lot.c3 {
+    display: none;
+  }
+}
+.sc-rule .stamp::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: currentColor;
+  -webkit-mask: url('../../../../assets/woodblock/seal-square.webp') center / 100% 100% no-repeat;
+  mask: url('../../../../assets/woodblock/seal-square.webp') center / 100% 100% no-repeat;
+}
+/* 헌병: 오려 붙인 판화 조각. 종이 그림자 1~2px만 */
+.sc-rule .gendarme {
+  right: 6vw;
+  bottom: 7%;
+  z-index: 2;
+  height: 84%;
+  aspect-ratio: 501 / 1400;
+  background: url('./img/gendarme.webp') center / contain no-repeat;
+  filter: drop-shadow(1px 2px 1px rgba(0, 0, 0, 0.55));
+  transform: rotate(0.6deg);
+}
+.is-flat .sc-rule .gendarme {
+  right: 2%;
+  height: 70%;
+}
+/* 풀 띠는 화면 너비에 맞춰 커지므로, 아주 넓은 화면에서는 아래로 내려 보이는 높이를 그림 높이의 45%까지만 둔다
+   (띠 높이 = 104% 너비 × 500/2048 ≈ 25.4vw) */
+.sc-rule .near {
+  left: -2%;
+  right: -2%;
+  bottom: min(-1%, calc(45% - 25.4vw));
+  z-index: 4;
+  aspect-ratio: 2048 / 500;
+}
+.sc-rule .near .plate.ink {
+  -webkit-mask-image: url('./img/near-ink.webp');
+  mask-image: url('./img/near-ink.webp');
+}
+.sc-rule .near .plate.spot {
+  -webkit-mask-image: url('./img/near-spot.webp');
+  mask-image: url('./img/near-spot.webp');
+}
+.sc-rule .caption {
+  top: calc(env(safe-area-inset-top, 0px) + 54px);
+  right: var(--gutter-r);
+  z-index: 5;
+  margin: 0;
+  font: 500 12px/1 var(--font-mono);
+  letter-spacing: 0.14em;
+  color: #ebe3d3;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.8);
+}
+/* 마지막 박자에서 장면을 조금 누르는 막. 쌓아 보기에서는 쓰지 않는다 */
+.sc-rule .shade {
+  inset: 0;
+  z-index: 6;
+  background: #0d0b09;
+  opacity: 0.32;
+  pointer-events: none;
+}
+.is-flat .sc-rule .shade {
+  display: none;
+}
+
+/* ───────── 글(문장 쪽지 방식, 공통 규칙은 base.css의 .txt.story) ─────────
+   제목은 왼쪽 위 하늘, 헌병 문장은 헌병 옆, 토지·회사령 문장은 도장 줄 왼쪽, 잇는 말은 아래 가운데. */
+/* 헌병 문장: 헌병(오른쪽 6vw, 높이 84%, 너비 --gw) 바로 왼쪽 */
+.is-pinned .sc-rule .c-mp {
+  right: calc(6vw + var(--gw) + 2vw);
+  top: 31%;
+  width: min(20rem, 28vw);
+  transform: rotate(-0.8deg);
+}
+/* 숨은 이야기: 헌병 칼 옆에 작게 붙인 쪽지 */
+.is-pinned .sc-rule .memo {
+  right: calc(6vw + var(--gw) + 3.5vw);
+  top: 56%;
+  width: min(16rem, 22vw);
+  transform: rotate(1.4deg);
+}
+/* 토지·회사령 문장(한 문장): 도장 줄(가운데) 바로 왼쪽 논 위. 위치는 45%이되 제목(위 72px + 장면 이름 + 연도 + 사건 두 줄)
+   아래로는 내려가지 않게 바닥값을 둔다 */
+.is-pinned .sc-rule .pair {
+  right: 53%;
+  top: max(45%, calc(env(safe-area-inset-top, 0px) + 72px + 40px + 0.9 * clamp(56px, 6.4vw, 96px) + 2.72 * clamp(21px, 2.15vw, 31px)));
+  /* 넓게 둬서 회사령 쪽지는 한 줄, 토지 쪽지는 뜻 덩어리대로 두 줄에 들어간다(왼쪽으로만 넓어진다) */
+  width: min(34rem, 42vw);
+}
+.is-pinned .sc-rule .c-land {
+  transform: rotate(0.5deg);
+}
+.is-pinned .sc-rule .c-co {
+  transform: rotate(-0.6deg);
+}
+
+/* 세로로 긴 화면(위 도장 옮기기와 같은 조건): 헌병이 화면 반을 차지하므로 줄이고(--gw도 위에서 맞춤),
+   토지 쪽지를 도장에서 조금 뗀다. 같은 특이도의 기본 규칙보다 뒤에 둬야 이긴다 */
+@media (max-aspect-ratio: 6 / 5) {
+  .is-pinned .sc-rule .gendarme {
+    height: 62%;
+  }
+  .is-pinned .sc-rule .pair {
+    right: 55%;
+  }
+}

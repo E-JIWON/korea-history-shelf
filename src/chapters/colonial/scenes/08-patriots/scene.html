@@ -1,0 +1,213 @@
+<section class="scene sc-patriots" data-scene="patriots" aria-labelledby="t-patriots">
+  <div class="art" aria-hidden="true">
+    <div class="bg"></div>
+
+    <!-- 먼 층: 어둠 속에서 맞물려 도는 놋쇠 톱니바퀴 -->
+    <svg class="gears" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
+      <g fill="none" stroke="#c9a24b">
+        <g transform="translate(905 140)" opacity=".14">
+          <g class="gear" data-spin="-70">
+            <circle r="150" stroke-width="30" stroke-dasharray="19.635 19.635" />
+            <circle r="126" stroke-width="14" />
+            <path d="M-112 0H112M0 -112V112" stroke-width="12" />
+            <circle r="26" fill="#c9a24b" stroke="none" />
+          </g>
+        </g>
+        <g transform="translate(1500 800)" opacity=".12">
+          <g class="gear" data-spin="50">
+            <circle r="230" stroke-width="40" stroke-dasharray="22.58 22.58" />
+            <circle r="196" stroke-width="18" />
+            <path d="M-180 0H180M0 -180V180M-127 -127L127 127M-127 127L127 -127" stroke-width="14" />
+            <circle r="40" fill="#c9a24b" stroke="none" />
+          </g>
+        </g>
+        <g transform="translate(1475 110)" opacity=".18">
+          <g class="gear" data-spin="-110">
+            <circle r="95" stroke-width="22" stroke-dasharray="18.65 18.65" />
+            <circle r="78" stroke-width="10" />
+            <path d="M-70 0H70M0 -70V70" stroke-width="9" />
+            <circle r="16" fill="#c9a24b" stroke="none" />
+          </g>
+        </g>
+        <g transform="translate(880 830)" opacity=".1">
+          <g class="gear" data-spin="80">
+            <circle r="120" stroke-width="26" stroke-dasharray="18.85 18.85" />
+            <circle r="100" stroke-width="12" />
+            <path d="M0 -90V90M-90 0H90" stroke-width="10" />
+            <circle r="20" fill="#c9a24b" stroke="none" />
+          </g>
+        </g>
+      </g>
+    </svg>
+
+    <!-- 시계 뒤: 퍼져 나가는 흰 빛의 고리와 남는 놋쇠빛 여운 -->
+    <svg class="dial-box burst" viewBox="-500 -500 1000 1000">
+      <defs>
+        <radialGradient id="pt-glow">
+          <stop offset=".6" stop-color="#f0c870" stop-opacity="0" />
+          <stop offset=".72" stop-color="#f0c870" stop-opacity=".5" />
+          <stop offset="1" stop-color="#f0c870" stop-opacity="0" />
+        </radialGradient>
+      </defs>
+      <circle class="halo" r="700" fill="url(#pt-glow)" />
+      <circle class="ring" r="500" fill="none" stroke="#fff4d8" stroke-width="14" />
+      <circle class="ring" r="500" fill="none" stroke="#ffe7b0" stroke-width="7" />
+      <circle class="ring" r="500" fill="none" stroke="#ffffff" stroke-width="3" />
+    </svg>
+
+    <!-- 주인공: 거대한 시계 판 -->
+    <svg class="dial-box clock" viewBox="-500 -500 1000 1000">
+      <defs>
+        <linearGradient id="pt-brass" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#e8c878" />
+          <stop offset=".45" stop-color="#b48c3c" />
+          <stop offset="1" stop-color="#5e4818" />
+        </linearGradient>
+        <radialGradient id="pt-dial" cx=".42" cy=".38" r=".7">
+          <stop offset="0" stop-color="#262d3e" />
+          <stop offset="1" stop-color="#141925" />
+        </radialGradient>
+        <mask id="pt-sweep" maskUnits="userSpaceOnUse" x="-500" y="-500" width="1000" height="1000">
+          <circle class="sweep" r="230" fill="none" stroke="#fff" stroke-width="460" transform="rotate(-90)" />
+        </mask>
+      </defs>
+      <g class="face">
+        <circle r="497" fill="url(#pt-brass)" stroke="#4a3812" stroke-width="3" />
+        <circle r="474" fill="#2a2414" />
+        <circle r="468" fill="url(#pt-dial)" />
+        <g mask="url(#pt-sweep)" fill="none" stroke="#c9a24b">
+          <circle r="440" stroke-width="1.5" stroke-opacity=".5" />
+          <circle r="432" stroke-width="18" stroke-opacity=".7" stroke-dasharray="2.6 42.639" stroke-dashoffset="1.3" />
+          <circle r="428" stroke-width="30" stroke-dasharray="7 217.1" stroke-dashoffset="3.5" />
+          <circle r="412" stroke-width="1.5" stroke-opacity=".35" />
+        </g>
+        <g fill="#c9a24b">
+          <circle class="hd" cx="0" cy="-375" r="15" />
+          <circle class="hd" cx="187.5" cy="-324.76" r="10" />
+          <circle class="hd" cx="324.76" cy="-187.5" r="10" />
+          <circle class="hd" cx="375" cy="0" r="15" />
+          <circle class="hd" cx="324.76" cy="187.5" r="10" />
+          <circle class="hd" cx="187.5" cy="324.76" r="10" />
+          <circle class="hd" cx="0" cy="375" r="15" />
+          <circle class="hd" cx="-187.5" cy="324.76" r="10" />
+          <circle class="hd" cx="-324.76" cy="187.5" r="10" />
+          <circle class="hd" cx="-375" cy="0" r="15" />
+          <circle class="hd" cx="-324.76" cy="-187.5" r="10" />
+          <circle class="hd" cx="-187.5" cy="-324.76" r="10" />
+        </g>
+        <g fill="none" stroke="#c9a24b" stroke-width="1.5">
+          <circle r="300" stroke-opacity=".16" />
+          <circle r="150" stroke-opacity=".12" />
+        </g>
+        <text class="engrave" x="0" y="150" text-anchor="middle">韓人愛國團</text>
+        <g class="hand-h">
+          <path transform="rotate(-30)" d="M-16 40L-10 -150Q0 -240 10 -150L16 40Z" fill="#d9b45e" stroke="#6b5420" stroke-width="2" />
+        </g>
+        <g class="hand-m">
+          <path d="M-11 52L-6 -290Q0 -372 6 -290L11 52Z" fill="#e6c574" stroke="#6b5420" stroke-width="2" />
+        </g>
+        <circle r="26" fill="url(#pt-brass)" stroke="#4a3812" stroke-width="2" />
+        <circle r="9" fill="#141822" />
+        <circle class="rim-glow" r="490" fill="none" stroke="#fff4dc" stroke-width="10" />
+      </g>
+    </svg>
+
+    <!-- 가까운 층: 회중시계 두 개(새것 금빛, 낡은 은빛). 장면 중간에 호를 그리며 자리를 바꾼다 -->
+    <svg class="dial-box watches" viewBox="-500 -500 1000 1000">
+      <defs>
+        <linearGradient id="pt-gold" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#f6dc92" />
+          <stop offset=".5" stop-color="#c99a3c" />
+          <stop offset="1" stop-color="#7d5a1c" />
+        </linearGradient>
+        <linearGradient id="pt-silver" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#e4e6e8" />
+          <stop offset=".5" stop-color="#9ea3a8" />
+          <stop offset="1" stop-color="#55595e" />
+        </linearGradient>
+      </defs>
+      <g class="swap">
+        <g class="watch w-silver">
+          <g transform="translate(140 320)">
+            <g class="w-body">
+              <path d="M8 -155C60 -225 170 -235 250 -195" fill="none" stroke="#a8acb0" stroke-width="5" stroke-dasharray="10 6" stroke-linecap="round" />
+              <circle cy="-139" r="17" fill="none" stroke="url(#pt-silver)" stroke-width="6" />
+              <rect x="-6" y="-118" width="12" height="10" fill="#7d8287" />
+              <rect x="-13" y="-128" width="26" height="14" rx="4" fill="url(#pt-silver)" />
+              <circle r="112" fill="url(#pt-silver)" stroke="#4b4f55" stroke-width="3" />
+              <circle r="95" fill="#d9ccad" />
+              <circle cx="30" cy="34" r="30" fill="#b39c6e" opacity=".28" />
+              <circle r="86" fill="none" stroke="#3b3122" stroke-width="5" stroke-dasharray="1.1 7.906" stroke-dashoffset=".55" />
+              <circle r="85" fill="none" stroke="#3b3122" stroke-width="11" stroke-dasharray="2.4 42.106" stroke-dashoffset="1.2" />
+              <path d="M-70 -48L-38 -20L-44 8L-8 40" fill="none" stroke="#5a4c34" stroke-width="1.4" opacity=".7" />
+              <path d="M0 0L40 23M0 0L-62 36" fill="none" stroke="#2c2416" stroke-width="5" stroke-linecap="round" />
+              <g class="sec"><path d="M0 16V-80" stroke="#3b3122" stroke-width="2" stroke-linecap="round" /></g>
+              <circle r="6" fill="#2c2416" />
+              <path d="M30 -60L64 -40" stroke="#fff" stroke-opacity=".25" stroke-width="1.2" />
+            </g>
+          </g>
+        </g>
+        <g class="watch w-gold">
+          <g transform="translate(-250 230)">
+            <g class="w-body">
+              <path d="M-12 -168C-70 -240 -190 -250 -270 -205" fill="none" stroke="#caa452" stroke-width="5" stroke-dasharray="10 6" stroke-linecap="round" />
+              <circle cy="-152" r="19" fill="none" stroke="url(#pt-gold)" stroke-width="7" />
+              <rect x="-7" y="-130" width="14" height="10" fill="#9c7a32" />
+              <rect x="-15" y="-142" width="30" height="16" rx="5" fill="url(#pt-gold)" />
+              <circle r="125" fill="url(#pt-gold)" stroke="#6b4c14" stroke-width="3" />
+              <circle r="112" fill="none" stroke="#f8e2a0" stroke-width="2" stroke-opacity=".6" />
+              <circle r="106" fill="#f4ecd6" />
+              <circle r="96" fill="none" stroke="#3b3122" stroke-width="6" stroke-dasharray="1.2 8.853" stroke-dashoffset=".6" />
+              <circle r="95" fill="none" stroke="#3b3122" stroke-width="12" stroke-dasharray="2.6 47.14" stroke-dashoffset="1.3" />
+              <path d="M0 0L-45 -26M0 0L71 -41" fill="none" stroke="#2c2416" stroke-width="6" stroke-linecap="round" />
+              <g class="sec"><path d="M0 20V-90" stroke="#a3362a" stroke-width="2.5" stroke-linecap="round" /></g>
+              <circle r="7" fill="#2c2416" />
+              <circle r="3" fill="#a3362a" />
+              <path d="M-82 -54A98 98 0 0 1 -26 -95" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="7" stroke-linecap="round" />
+            </g>
+          </g>
+        </g>
+      </g>
+    </svg>
+
+    <!-- 날짜 카드 두 장 -->
+    <div class="card c1" data-r="-4" style="--r: -4deg"><b>1932. 1. 8</b> <span>東京</span></div>
+    <div class="card c2" data-r="3" style="--r: 3deg"><b>1932. 4. 29</b> <span>上海 虹口公園</span></div>
+
+    <!-- 의거의 순간: 화면이 잠깐 밝아진다 -->
+    <div class="flash"></div>
+
+    <!-- 입자: 빛 속을 떠도는 먼지 -->
+    <svg class="motes" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
+      <g fill="#f0dca0">
+        <circle class="mote" cx="860" cy="120" r="2.4" opacity=".5" />
+        <circle class="mote" cx="930" cy="430" r="1.6" opacity=".35" />
+        <circle class="mote" cx="985" cy="760" r="2.8" opacity=".45" />
+        <circle class="mote" cx="1040" cy="260" r="1.8" opacity=".3" />
+        <circle class="mote" cx="1090" cy="600" r="2.2" opacity=".5" />
+        <circle class="mote" cx="1150" cy="90" r="1.5" opacity=".4" />
+        <circle class="mote" cx="1190" cy="840" r="2" opacity=".35" />
+        <circle class="mote" cx="1240" cy="380" r="2.6" opacity=".4" />
+        <circle class="mote" cx="1290" cy="700" r="1.6" opacity=".5" />
+        <circle class="mote" cx="1330" cy="200" r="2.2" opacity=".3" />
+        <circle class="mote" cx="1380" cy="520" r="1.4" opacity=".45" />
+        <circle class="mote" cx="1420" cy="820" r="2.4" opacity=".3" />
+        <circle class="mote" cx="1460" cy="300" r="1.8" opacity=".5" />
+        <circle class="mote" cx="1500" cy="640" r="2.8" opacity=".35" />
+        <circle class="mote" cx="1540" cy="160" r="1.6" opacity=".4" />
+        <circle class="mote" cx="1010" cy="520" r="1.3" opacity=".5" />
+        <circle class="mote" cx="1260" cy="560" r="1.5" opacity=".3" />
+        <circle class="mote" cx="1120" cy="350" r="2" opacity=".4" />
+      </g>
+    </svg>
+  </div>
+
+  <div class="txt boxed">
+    <p class="cause">1931년 일본이 만주를 침략한 뒤 한국과 중국 사이가 나빠지고 임시정부도 힘을 잃자,</p>
+    <p class="sc-label">장면 8 · 한인애국단 의거</p>
+    <p class="yr"><span class="yr-n" data-from="1929" data-to="1932">1932</span></p>
+    <h3 class="event" id="t-patriots">김구가 만든 한인애국단의 이봉창과 윤봉길이 잇따라 의거를 일으켰다.</h3>
+    <p class="exp">윤봉길이 상하이 훙커우 공원에서 일본군 지휘부에 폭탄을 던지자, <span class="hook">중국 국민당 정부가 임시정부를 적극적으로 돕기 시작했다.</span></p>
+    <aside class="memo"><p class="note-label">숨은 이야기</p><p>윤봉길은 거사 전 김구와 시계를 바꿔 찼다. "제 시계는 이제 한 시간밖에 쓸 일이 없습니다"라면서.</p></aside>
+  </div>
+</section>

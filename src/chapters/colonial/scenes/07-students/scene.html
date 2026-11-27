@@ -1,0 +1,206 @@
+<section class="scene sc-students" data-scene="students" aria-labelledby="t-students">
+  <div class="art" aria-hidden="true">
+    <div class="sky"></div>
+    <div class="sun"></div>
+    <p class="date">11. 3<small>1929</small></p>
+    <svg class="station" viewBox="0 0 1600 450" preserveAspectRatio="xMidYMax slice">
+      <defs>
+        <g id="st-whl">
+          <circle r=".92" fill="#24170e" stroke="#8d6845" stroke-width=".1" />
+          <path d="M-.8 0H.8M0-.8V.8M-.57-.57L.57.57M-.57.57L.57-.57" stroke="#8d6845" stroke-width=".09" />
+          <circle r=".2" fill="#8d6845" />
+        </g>
+        <g id="st-boy">
+          <circle cx="0" cy="-126" r="10.5" />
+          <path d="M-13 -134L-14.5 -149H14.5L13 -134ZM8 -136Q19 -136.5 25 -132L8 -132Z" />
+          <path d="M-5 -117H5V-112C14 -111 20 -108 22 -101L25 -65Q24 -60 20 -61L17 -64L15.5 -4L19 -2Q20 0 16 0H3L1.5 -42H-1.5L-3 0H-13Q-16 0 -15.5 -3L-16 -61L-17 -64L-20 -61Q-24 -60 -25 -65L-22 -101C-20 -108 -14 -111 -5 -112Z" />
+        </g>
+        <use id="st-boy-l" href="#st-boy" transform="scale(-1 1)" />
+        <!-- 주먹을 드는 학생: 오른팔은 따로 그린 .arm(처음엔 옆으로 내려 있음)이 맡는다 -->
+        <g id="st-boy-r">
+          <circle cx="0" cy="-126" r="10.5" />
+          <path d="M-13 -134L-14.5 -149H14.5L13 -134ZM8 -136Q19 -136.5 25 -132L8 -132Z" />
+          <path d="M-5 -117H5V-112C13 -111 17 -108 18 -101L17 -64L15.5 -4L19 -2Q20 0 16 0H3L1.5 -42H-1.5L-3 0H-13Q-16 0 -15.5 -3L-16 -61L-17 -64L-20 -61Q-24 -60 -25 -65L-22 -101C-20 -108 -14 -111 -5 -112Z" />
+        </g>
+        <use id="st-boy-rl" href="#st-boy-r" transform="scale(-1 1)" />
+        <linearGradient id="st-plat" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#9c6a43" />
+          <stop offset="1" stop-color="#5a3822" />
+        </linearGradient>
+        <radialGradient id="st-glow">
+          <stop offset="0" stop-color="#ffe0a0" stop-opacity=".75" />
+          <stop offset="1" stop-color="#ffc070" stop-opacity="0" />
+        </radialGradient>
+      </defs>
+
+      <g class="lay-far">
+        <path class="hill-far" d="M-40 118C120 86 250 100 380 110S620 78 780 100S1060 82 1220 98S1480 80 1640 96V380H-40Z" />
+      </g>
+      <g class="lay-trees">
+        <path class="hill-near" d="M-40 142L0 146L40 150L80 153.3L120 155.3L160 155.9L200 155.1L240 153.4L280 151.4L320 149.7L360 148.9L400 149.1L440 150.2L480 151.8L520 153.2L560 153.8L600 153.2L640 151.2L680 148L720 144.1L760 140.2L800 136.9L840 135L880 134.5L920 135.5L960 137.6L1000 140.1L1040 142.3L1080 143.7L1120 144.1L1160 143.5L1200 142.3L1240 141.1L1280 140.5L1320 141.1L1360 142.9L1400 145.9L1440 149.6L1480 153.4L1520 156.4L1560 158.2L1600 158.5L1640 157.2V380H-40Z" />
+        <path class="trees" d="M-27.4 120.8a7.4 29 0 1 0 14.9 0a7.4 29 0 1 0 -14.9 0M7.6 141.3a12.2 12.2 0 1 0 24.4 0a12.2 12.2 0 1 0 -24.4 0M46.2 143a16.4 16.4 0 1 0 32.8 0a16.4 16.4 0 1 0 -32.8 0M88.3 138.8a5.2 19.2 0 1 0 10.4 0a5.2 19.2 0 1 0 -10.4 0M107.3 148.5a12.3 12.3 0 1 0 24.7 0a12.3 12.3 0 1 0 -24.7 0M161.6 132.4a5.4 29.3 0 1 0 10.7 0a5.4 29.3 0 1 0 -10.7 0M188.9 150.2a9 9 0 1 0 17.9 0a9 9 0 1 0 -17.9 0M257.7 145.7a11.4 11.4 0 1 0 22.7 0a11.4 11.4 0 1 0 -22.7 0M317 144.7a8.8 8.8 0 1 0 17.5 0a8.8 8.8 0 1 0 -17.5 0M357.9 143.8a9.2 9.2 0 1 0 18.5 0a9.2 9.2 0 1 0 -18.5 0M409.1 142.9a12.2 12.2 0 1 0 24.3 0a12.2 12.2 0 1 0 -24.3 0M451.9 140.9a19.2 19.2 0 1 0 38.5 0a19.2 19.2 0 1 0 -38.5 0M521.2 148a10 10 0 1 0 19.9 0a10 10 0 1 0 -19.9 0M561.7 143.7a18.2 18.2 0 1 0 36.3 0a18.2 18.2 0 1 0 -36.3 0M641 130.1a6 25.9 0 1 0 11.9 0a6 25.9 0 1 0 -11.9 0M704 138.7a10.7 10.7 0 1 0 21.5 0a10.7 10.7 0 1 0 -21.5 0M760.4 127.6a19.7 19.7 0 1 0 39.3 0a19.7 19.7 0 1 0 -39.3 0M816 130.4a9.3 9.3 0 1 0 18.6 0a9.3 9.3 0 1 0 -18.6 0M835.7 125.3a17.1 17.1 0 1 0 34.2 0a17.1 17.1 0 1 0 -34.2 0M869.9 123.8a19.7 19.7 0 1 0 39.3 0a19.7 19.7 0 1 0 -39.3 0M915.3 129.3a11.9 11.9 0 1 0 23.8 0a11.9 11.9 0 1 0 -23.8 0M972.4 131.6a13.8 13.8 0 1 0 27.6 0a13.8 13.8 0 1 0 -27.6 0M1008.9 135.8a9.7 9.7 0 1 0 19.4 0a9.7 9.7 0 1 0 -19.4 0M1033.9 135.8a12.4 12.4 0 1 0 24.7 0a12.4 12.4 0 1 0 -24.7 0M1087.5 128.7a6.4 19 0 1 0 12.7 0a6.4 19 0 1 0 -12.7 0M1128.4 125.1a6.9 23.5 0 1 0 13.8 0a6.9 23.5 0 1 0 -13.8 0M1199.9 124.4a5.8 22.2 0 1 0 11.5 0a5.8 22.2 0 1 0 -11.5 0M1216.1 131.8a17.2 17.2 0 1 0 34.4 0a17.2 17.2 0 1 0 -34.4 0M1284.3 135a10.2 10.2 0 1 0 20.3 0a10.2 10.2 0 1 0 -20.3 0M1354.6 119.4a6.6 29.4 0 1 0 13.2 0a6.6 29.4 0 1 0 -13.2 0M1397.2 141.7a8.6 8.6 0 1 0 17.1 0a8.6 8.6 0 1 0 -17.1 0M1446.5 144.8a11.9 11.9 0 1 0 23.9 0a11.9 11.9 0 1 0 -23.9 0M1477.4 146.2a14.9 14.9 0 1 0 29.9 0a14.9 14.9 0 1 0 -29.9 0M1516.8 149.4a14 14 0 1 0 28 0a14 14 0 1 0 -28 0M1561.4 149.5a16.4 16.4 0 1 0 32.8 0a16.4 16.4 0 1 0 -32.8 0M1598.1 153.1a9.4 9.4 0 1 0 18.9 0a9.4 9.4 0 1 0 -18.9 0" />
+      </g>
+
+      <g class="lay-mid">
+        <path class="poles" d="M150 360V124M134 132H166M560 360V120M544 128H576M970 360V118M954 126H986M1380 360V122M1364 130H1396" />
+        <path class="wires" d="M-40 140Q55 156 150 132Q355 160 560 128Q765 158 970 126Q1175 158 1380 130Q1510 150 1640 136M-40 148Q55 164 150 140Q355 168 560 136Q765 166 970 134Q1175 166 1380 138Q1510 158 1640 144" />
+        <g class="house">
+          <path class="h-wall" d="M34 228H286V358H34Z" />
+          <path class="h-board" d="M64 228V358M94 228V358M124 228V358M154 228V358M184 228V358M214 228V358M244 228V358M274 228V358" />
+          <path class="h-win" d="M60 252h40v44h-40zM124 252h40v44h-40zM222 252h40v44h-40z" />
+          <path class="h-frame" d="M80 252v44M60 274h40M144 252v44M124 274h40M242 252v44M222 274h40M178 274h28v84h-28z" />
+          <path class="h-roof" d="M12 230L56 176H266L310 230Z" />
+        </g>
+        <path class="rails" d="M-40 363H1640M-40 371H1640" />
+        <path class="sleepers" d="M-40 375H1640" />
+
+        <g class="train">
+          <g class="steam">
+            <circle class="puff" cx="386" cy="190" r="11" />
+            <circle class="puff" cx="398" cy="170" r="15" />
+            <circle class="puff" cx="416" cy="150" r="19" />
+            <circle class="puff" cx="440" cy="132" r="23" />
+            <circle class="puff" cx="468" cy="118" r="26" />
+          </g>
+          <!-- 기관차 -->
+          <path class="t-dark" d="M300 372L326 336H352V372ZM326 330H652V350H326ZM368 264V216L362 204H404L398 216V264ZM436 264Q436 242 452 242Q468 242 468 264ZM482 264Q482 252 492 252Q502 252 502 264ZM510 216H654L650 228H514ZM770 330h8v8h-8zM1178 330h6v8h-6z" />
+          <path class="t-body" d="M350 262H525V332H350Q334 297 350 262ZM520 226H646V336H520ZM338 252h16v16h-16z" />
+          <path class="t-line" d="M392 262V332M446 262V332M500 262V332M352 263.5H524" />
+          <path class="t-lit" d="M546 244h40v36h-40z" />
+          <circle class="t-lamp" cx="346" cy="260" r="5" />
+          <!-- 탄수차 -->
+          <path class="t-tender" d="M654 262H770V344H654Z" />
+          <path class="t-coal" d="M660 263Q680 248 700 256Q722 246 744 256Q758 250 766 263Z" />
+          <!-- 객차 두 량 -->
+          <g transform="translate(778 0)">
+            <path class="c-roof" d="M0 238Q200 214 400 238V248H0Z" />
+            <path class="c-body" d="M0 248H400V344H0Z" />
+            <path class="c-win" d="M22 264h34v40h-34zM76 264h34v40h-34zM130 264h34v40h-34zM184 264h34v40h-34zM238 264h34v40h-34zM292 264h34v40h-34zM346 264h34v40h-34z" />
+            <path class="c-belt" d="M0 316H400M10 344H390V354H10Z" />
+          </g>
+          <g transform="translate(1184 0)">
+            <path class="c-roof" d="M0 238Q200 214 400 238V248H0Z" />
+            <path class="c-body" d="M0 248H400V344H0Z" />
+            <path class="c-win" d="M22 264h34v40h-34zM76 264h34v40h-34zM130 264h34v40h-34zM184 264h34v40h-34zM238 264h34v40h-34zM292 264h34v40h-34zM346 264h34v40h-34z" />
+            <path class="c-belt" d="M0 316H400M10 344H390V354H10Z" />
+          </g>
+          <use class="whl" href="#st-whl" transform="translate(362 356) scale(14)" />
+          <use class="whl" href="#st-whl" transform="translate(422 346) scale(24)" />
+          <use class="whl" href="#st-whl" transform="translate(478 346) scale(24)" />
+          <use class="whl" href="#st-whl" transform="translate(534 346) scale(24)" />
+          <use class="whl" href="#st-whl" transform="translate(616 356) scale(14)" />
+          <use class="whl" href="#st-whl" transform="translate(684 356) scale(14)" />
+          <use class="whl" href="#st-whl" transform="translate(740 356) scale(14)" />
+          <use class="whl" href="#st-whl" transform="translate(826 356) scale(14)" />
+          <use class="whl" href="#st-whl" transform="translate(866 356) scale(14)" />
+          <use class="whl" href="#st-whl" transform="translate(1090 356) scale(14)" />
+          <use class="whl" href="#st-whl" transform="translate(1130 356) scale(14)" />
+          <use class="whl" href="#st-whl" transform="translate(1232 356) scale(14)" />
+          <use class="whl" href="#st-whl" transform="translate(1272 356) scale(14)" />
+          <use class="whl" href="#st-whl" transform="translate(1496 356) scale(14)" />
+          <use class="whl" href="#st-whl" transform="translate(1536 356) scale(14)" />
+          <g class="brake">
+            <circle class="bp" cx="430" cy="352" r="20" />
+            <circle class="bp" cx="520" cy="348" r="24" />
+            <circle class="bp" cx="610" cy="354" r="18" />
+            <circle class="bp" cx="700" cy="352" r="20" />
+          </g>
+        </g>
+      </g>
+
+      <g class="lay-near">
+        <path class="plat" d="M-40 378H1640V460H-40Z" />
+        <path class="plat-line" d="M-40 381H1640" />
+        <path class="plat-seam" d="M-40 404H1640M120 384L96 460M380 384L368 460M640 384L640 460M900 384L912 460M1160 384L1184 460M1420 384L1456 460" />
+        <g class="lamp">
+          <circle class="lamp-glow" cx="566" cy="262" r="58" />
+          <path class="lamp-post" d="M563 436V262h6V436ZM550 254H582L576 240H556Z" />
+          <path class="lamp-glass" d="M556 254h20v18h-20z" />
+        </g>
+        <g class="board">
+          <path class="b-post" d="M1262 438V296M1438 438V296" />
+          <path class="b-cap" d="M1226 238L1350 222L1474 238Z" />
+          <rect class="b-sign" x="1236" y="238" width="228" height="64" />
+          <text class="b-name" x="1350" y="284">羅州驛</text>
+        </g>
+        <g class="students">
+          <use class="stu" href="#st-boy" x="120" y="438" />
+          <use class="stu" href="#st-boy-l" x="240" y="440" />
+          <use class="stu" href="#st-boy-l" x="690" y="436" />
+          <g class="stu"><use href="#st-boy-r" x="796" y="440" /><path class="arm" data-r="168" data-o="24% 98%" d="M816.4 332.1L824.5 280.9A5.5 5.5 0 1 0 818.2 279.6L805.6 329.9Z" /></g>
+          <g transform="translate(906 440)">
+            <g class="stu girl">
+              <g class="braid">
+                <path d="M-6 -113Q-18 -102 -23 -88Q-27 -76 -31 -66L-26 -65Q-22 -75 -19 -86Q-15 -99 -1 -110Z" />
+                <g class="ribbon"><path d="M-34 -68L-25 -66L-22 -41L-27 -47L-32 -38Z" /></g>
+              </g>
+              <circle cx="0" cy="-118" r="10" />
+              <path d="M-4 -109H4V-104C13 -103 17 -100 18 -94L21 -70Q21 -66 18 -66L15 -68L14 -86L24 -8Q24 -5 20 -5H6V0H1V-5H-1V0H-6V-5H-20Q-24 -5 -24 -8L-14 -86L-15 -68L-18 -66Q-21 -66 -21 -70L-18 -94C-17 -100 -13 -103 -4 -104Z" />
+            </g>
+          </g>
+          <g class="stu"><use href="#st-boy-rl" x="1018" y="438" /><path class="arm" data-r="-168" data-o="76% 98%" d="M1008.4 327.9L995.8 277.6A5.5 5.5 0 1 0 989.5 278.9L997.6 330.1Z" /></g>
+          <g class="stu"><use href="#st-boy-r" x="1130" y="440" /><path class="arm" data-r="168" data-o="24% 98%" d="M1150.4 332.1L1158.5 280.9A5.5 5.5 0 1 0 1152.2 279.6L1139.6 329.9Z" /></g>
+        </g>
+      </g>
+    </svg>
+    <svg class="leaflets" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
+      <defs>
+        <symbol id="st-leaf-a" viewBox="-14 -18 28 36">
+          <rect x="-10" y="-14" width="20" height="28" fill="#f3e8d2" stroke="rgba(80,50,30,.3)" stroke-width=".8" transform="rotate(14)" />
+          <path d="M-6 -8H6M-6 -3H6M-6 2H4M-6 7H5" fill="none" stroke="#6d5640" stroke-width="1.3" transform="rotate(14)" />
+        </symbol>
+        <symbol id="st-leaf-b" viewBox="-14 -18 28 36">
+          <rect x="-10" y="-14" width="20" height="28" fill="#f3e8d2" stroke="rgba(80,50,30,.3)" stroke-width=".8" transform="rotate(-28)" />
+          <path d="M-6 -8H6M-6 -3H6M-6 2H4M-6 7H5" fill="none" stroke="#6d5640" stroke-width="1.3" transform="rotate(-28)" />
+        </symbol>
+        <symbol id="st-leaf-c" viewBox="-14 -18 28 36">
+          <rect x="-10" y="-14" width="20" height="28" fill="#f3e8d2" stroke="rgba(80,50,30,.3)" stroke-width=".8" transform="rotate(52)" />
+          <path d="M-6 -8H6M-6 -3H6M-6 2H4M-6 7H5" fill="none" stroke="#6d5640" stroke-width="1.3" transform="rotate(52)" />
+        </symbol>
+      </defs>
+      <use class="leaf" href="#st-leaf-a" x="1351" y="155" width="28" height="36" data-sx="1131" data-sy="703" data-spin="-667" />
+      <use class="leaf" href="#st-leaf-b" x="1404" y="424" width="28" height="36" data-sx="786" data-sy="681" data-spin="-339" />
+      <use class="leaf" href="#st-leaf-c" x="1354" y="504" width="28" height="36" data-sx="872" data-sy="686" data-spin="609" />
+      <use class="leaf" href="#st-leaf-a" x="1040" y="86" width="28" height="36" data-sx="1123" data-sy="693" data-spin="314" />
+      <use class="leaf" href="#st-leaf-b" x="1434" y="337" width="28" height="36" data-sx="1047" data-sy="699" data-spin="-408" />
+      <use class="leaf" href="#st-leaf-c" x="1103" y="501" width="28" height="36" data-sx="853" data-sy="690" data-spin="-416" />
+      <use class="leaf" href="#st-leaf-a" x="1130" y="172" width="28" height="36" data-sx="1001" data-sy="704" data-spin="-639" />
+      <use class="leaf" href="#st-leaf-b" x="1195" y="414" width="28" height="36" data-sx="806" data-sy="692" data-spin="607" />
+      <use class="leaf" href="#st-leaf-c" x="1271" y="203" width="28" height="36" data-sx="870" data-sy="689" data-spin="438" />
+      <use class="leaf" href="#st-leaf-a" x="1006" y="310" width="28" height="36" data-sx="983" data-sy="706" data-spin="-624" />
+      <use class="leaf" href="#st-leaf-b" x="1054" y="391" width="28" height="36" data-sx="1125" data-sy="707" data-spin="-354" />
+      <use class="leaf" href="#st-leaf-c" x="1063" y="210" width="28" height="36" data-sx="788" data-sy="709" data-spin="492" />
+      <use class="leaf" href="#st-leaf-a" x="1284" y="456" width="28" height="36" data-sx="1059" data-sy="727" data-spin="-471" />
+      <use class="leaf" href="#st-leaf-b" x="1459" y="145" width="28" height="36" data-sx="846" data-sy="682" data-spin="-651" />
+      <use class="leaf" href="#st-leaf-c" x="1200" y="132" width="28" height="36" data-sx="930" data-sy="698" data-spin="446" />
+      <use class="leaf" href="#st-leaf-a" x="1183" y="484" width="28" height="36" data-sx="990" data-sy="692" data-spin="-470" />
+      <use class="leaf" href="#st-leaf-b" x="1252" y="88" width="28" height="36" data-sx="821" data-sy="693" data-spin="-322" />
+      <use class="leaf" href="#st-leaf-c" x="1394" y="238" width="28" height="36" data-sx="982" data-sy="699" data-spin="-589" />
+      <use class="leaf" href="#st-leaf-a" x="1514" y="258" width="28" height="36" data-sx="807" data-sy="727" data-spin="362" />
+      <use class="leaf" href="#st-leaf-b" x="1348" y="378" width="28" height="36" data-sx="935" data-sy="688" data-spin="438" />
+      <use class="leaf" href="#st-leaf-c" x="969" y="248" width="28" height="36" data-sx="784" data-sy="683" data-spin="-508" />
+      <use class="leaf" href="#st-leaf-a" x="990" y="452" width="28" height="36" data-sx="962" data-sy="717" data-spin="-703" />
+      <use class="leaf" href="#st-leaf-b" x="976" y="162" width="28" height="36" data-sx="1068" data-sy="692" data-spin="-413" />
+      <use class="leaf" href="#st-leaf-c" x="1000" y="360" width="28" height="36" data-sx="1040" data-sy="698" data-spin="-557" />
+      <use class="leaf" href="#st-leaf-a" x="776" y="647" width="28" height="36" data-sx="1105" data-sy="686" data-spin="467" />
+      <use class="leaf" href="#st-leaf-b" x="1060" y="663" width="28" height="36" data-sx="910" data-sy="693" data-spin="-448" />
+      <use class="leaf" href="#st-leaf-c" x="1241" y="584" width="28" height="36" data-sx="1139" data-sy="689" data-spin="537" />
+      <use class="leaf" href="#st-leaf-a" x="988" y="744" width="28" height="36" data-sx="999" data-sy="698" data-spin="-708" />
+      <use class="leaf" href="#st-leaf-b" x="915" y="717" width="28" height="36" data-sx="1035" data-sy="688" data-spin="-482" />
+      <use class="leaf" href="#st-leaf-c" x="1331" y="670" width="28" height="36" data-sx="1123" data-sy="712" data-spin="559" />
+      <use class="leaf" href="#st-leaf-a" x="668" y="725" width="28" height="36" data-sx="1043" data-sy="687" data-spin="-500" />
+      <use class="leaf" href="#st-leaf-b" x="805" y="754" width="28" height="36" data-sx="826" data-sy="691" data-spin="569" />
+      <use class="leaf" href="#st-leaf-c" x="1112" y="710" width="28" height="36" data-sx="1018" data-sy="705" data-spin="578" />
+      <use class="leaf" href="#st-leaf-a" x="1138" y="562" width="28" height="36" data-sx="1100" data-sy="720" data-spin="373" />
+    </svg>
+  </div>
+
+  <div class="txt">
+    <p class="cause">식민지 차별 교육에 대한 학생들의 불만이 쌓여 가던 중,</p>
+    <p class="sc-label">장면 7 · 광주학생항일운동</p>
+    <p class="yr"><span class="yr-n" data-from="1927" data-to="1929">1929</span></p>
+    <h3 class="event" id="t-students">광주에서 한국 학생과 일본 학생의 충돌이 학생 항일운동으로 번졌다.</h3>
+    <p class="exp">신간회가 진상 조사단을 보내 도왔고, 운동은 전국으로 퍼져 3·1운동 이후 가장 큰 항일운동이 됐다. <span class="hook">하지만 1930년대가 되자 일본은 대륙 침략에 나서며 더 거칠어졌다.</span></p>
+    <aside class="memo"><p class="note-label">숨은 이야기</p><p>나주역에서 일본 학생이 한국 여학생의 댕기머리를 잡아당기며 희롱한 것이 시작이었다. 11월 3일 학생독립운동기념일의 유래다.</p></aside>
+  </div>
+</section>
