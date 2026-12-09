@@ -6,6 +6,7 @@ import march from './scenes/02-march/index.js';
 import gov from './scenes/03-gov/index.js';
 import culture from './scenes/04-culture/index.js';
 import army from './scenes/05-army/index.js';
+import uiyeol from './scenes/05b-uiyeol/index.js';
 import unite from './scenes/06-unite/index.js';
 import students from './scenes/07-students/index.js';
 import patriots from './scenes/08-patriots/index.js';
@@ -16,5 +17,5 @@ import liberation from './scenes/11-liberation/index.js';
 /** 卷七 일제강점기: 표지 + 장면들(docs/colonial-plan.md의 구성대로, 완성된 장면부터 넣는다) */
 export default {
   id: 'colonial',
-  scenes: [opener, seized, rule, march, gov, culture, army, unite, students, patriots, erasure, kwangbok, liberation],
+  scenes: [opener, seized, rule, march, gov, culture, army, uiyeol, unite, students, patriots, erasure, kwangbok, liberation],
 };

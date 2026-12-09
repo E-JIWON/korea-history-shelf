@@ -92,7 +92,7 @@ export default {
           gsap
             .timeline()
             .fromTo(q('.village'), { '--paper': '#c9cdbf', '--plate-spot': '#8a957f' }, { '--paper': '#3c443d', '--plate-spot': '#2c332d', duration: 1.3, ease: 'none' }, 0)
-            .fromTo(qa('.smoke path'), { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 1.4, ease: 'sine.out', stagger: 0.25 }, 0.4),
+            .fromTo(qa('.smoke path'), { strokeDashoffset: 1, autoAlpha: 0 }, { strokeDashoffset: 0, autoAlpha: 1, duration: 1.4, ease: 'sine.out', stagger: 0.25 }, 0.4),
       },
       // 8. 독립군 행렬이 왼쪽 먼 곳으로 물러나며 작아진다 · 더 먼 곳으로(잇는 말). 기울기는 안쪽 그림(CSS, 화면 비율별)에만 있다
       {

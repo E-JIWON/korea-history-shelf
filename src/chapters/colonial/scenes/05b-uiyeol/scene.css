@@ -1,0 +1,264 @@
+/* 장면 7 · 의열단: 1920년대 경성의 밤거리 판화가 찍히고 가로등이 켜진다. 약속 종이에 義烈團 도장이 찍히고, 건물 셋에 표찰이 걸리고,
+   총독부 창 안이 잠깐 번쩍이고, 조선혁명선언 전단이 흩날린다. 끝에는 새벽이 밝고 젊은이들이 줄지어 떠난다.
+   판은 3px 어긋나 있다(식민지 장면). 기본 상태 = 장면이 끝난 모습(새벽, 전단이 내려앉은 거리, 떠나는 행렬). */
+.sc-uiyeol {
+  --bg: #1e2534;
+  --fg: #eceae2;
+  --muted: #a3a9b6;
+  --accent: #ecca7c;
+  --box: rgba(18, 23, 34, 0.84);
+  /* 판 색: 밤하늘(바탕) < 건물 바탕 종이 / 지붕·산 별색 / 먹 */
+  --paper: #939bab;
+  --plate-spot: #4a5468;
+  --plate-ink: #0d1119;
+  --mis: 3;
+  --seal: #b8342a;
+  --ah: 100vh;
+  /* 거리 판(2048:431)은 화면 너비에 맞춰 자르지 않고, 그 아래에 빈 길(--st)을 둔다 */
+  --sw: 100vw;
+  --sh: calc(var(--sw) * 431 / 2048);
+  --st: 14vh;
+}
+.sc-uiyeol .ground {
+  inset: 0;
+  --paper: #2b3448;
+}
+/* 새벽: 군관학교 박자에 지평선부터 밝아 온다 */
+.sc-uiyeol .dawn {
+  inset: 0;
+  background: linear-gradient(transparent 8%, rgba(122, 128, 146, 0.5) 46%, rgba(226, 186, 138, 0.72) 74%);
+}
+.sc-uiyeol .street {
+  left: 0;
+  bottom: var(--st);
+  z-index: 1;
+  width: var(--sw);
+  height: var(--sh);
+}
+.sc-uiyeol .street > * {
+  position: absolute;
+  margin: 0;
+}
+.sc-uiyeol .street.front {
+  z-index: 3;
+  pointer-events: none;
+}
+/* 거리 판 아래로 이어지는 빈 길. 판과 1px 겹쳐 틈을 막는다 */
+.sc-uiyeol .road {
+  left: 0;
+  right: 0;
+  top: calc(100% - 1px);
+  height: calc(var(--st) + 12vh);
+  /* 아래로 갈수록 어둡다: 중간 회색이면 진행 표시(반전 색)가 묻힌다 */
+  background: linear-gradient(transparent, rgba(13, 17, 25, 0.86) calc(var(--st) * 0.85)), var(--paper) url('../../../../assets/woodblock/hanji.webp') center / cover;
+  background-blend-mode: normal, multiply;
+}
+.sc-uiyeol .street .plate {
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+}
+.sc-uiyeol .plate.fill {
+  -webkit-mask-image: url('./img/street-body.webp');
+  mask-image: url('./img/street-body.webp');
+}
+.sc-uiyeol .plate.spot {
+  -webkit-mask-image: url('./img/street-spot.webp');
+  mask-image: url('./img/street-spot.webp');
+}
+.sc-uiyeol .plate.ink {
+  -webkit-mask-image: url('./img/street-ink.webp');
+  mask-image: url('./img/street-ink.webp');
+}
+/* 가로등 불빛: 판 속 가로등 네 개 머리 위치(판에서 잰 값) */
+.sc-uiyeol .glow {
+  top: 61.5%;
+  width: 7%;
+  aspect-ratio: 1;
+  margin: -3.5% 0 0 -3.5%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, #ffe9b0 0 7%, rgba(246, 208, 120, 0.6) 14%, rgba(246, 208, 120, 0.2) 45%, transparent);
+}
+.sc-uiyeol .l1 { left: 22.6%; }
+.sc-uiyeol .l2 { left: 45%; }
+.sc-uiyeol .l3 { left: 59.9%; }
+.sc-uiyeol .l4 { left: 81%; }
+/* 총독부 2층 창 안의 짧은 빛. 끝 모습은 꺼진 상태 */
+.sc-uiyeol .flash {
+  left: 4.8%;
+  top: 57%;
+  width: 9%;
+  aspect-ratio: 1;
+  margin: -4.5% 0 0 -4.5%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, #fff3cf 0 18%, rgba(246, 190, 96, 0.75) 40%, transparent);
+  opacity: 0;
+  visibility: hidden;
+}
+.sc-uiyeol .smoke {
+  width: 4%;
+  height: 78%;
+  overflow: visible;
+}
+.sc-uiyeol .s-gov { left: 2.6%; bottom: 44%; }
+.sc-uiyeol .s-dong { left: 82.5%; bottom: 48%; }
+.sc-uiyeol .smoke path {
+  fill: none;
+  stroke: rgba(214, 218, 226, 0.6);
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+}
+/* 건물 표찰: 지붕 바로 위. 이름이 먼저 걸리고 날짜는 그 박자에 찍힌다 */
+.sc-uiyeol .tag {
+  width: 12em;
+  margin-left: -6em;
+  font-size: clamp(11.5px, 1.05vw, 19px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.sc-uiyeol .tag b {
+  padding: 0.35em 0.6em;
+  font: 900 1em / 1 var(--font-hanja);
+  color: #1e1914;
+  white-space: nowrap;
+  background: #e0d6bf url('../../../../assets/woodblock/hanji.webp') center / cover;
+  background-blend-mode: multiply;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.45);
+}
+.sc-uiyeol .tag small {
+  order: -1;
+  margin-bottom: 0.3em;
+  padding: 0.2em 0.45em;
+  font: 500 0.9em / 1 var(--font-mono);
+  color: #f6eedc;
+  background: #a62720;
+}
+.sc-uiyeol .t-gov { left: 13.3%; bottom: 72%; }
+.sc-uiyeol .t-jong { left: 50%; bottom: 69%; }
+.sc-uiyeol .t-dong { left: 90.5%; bottom: 71%; }
+/* 전기 고치는 사람으로 꾸민 김익상: 총독부 문 쪽으로 걸어가 사라진다. 끝 모습은 안 보임 */
+.sc-uiyeol .walker {
+  left: 10%;
+  bottom: -14%;
+  height: 46%;
+  aspect-ratio: 319 / 560;
+  background: url('./img/walker.webp') center / contain no-repeat;
+  filter: drop-shadow(1px 2px 1px rgba(0, 0, 0, 0.45));
+  opacity: 0;
+  visibility: hidden;
+}
+/* 떠나는 젊은이들 */
+.sc-uiyeol .cadets {
+  left: 30%;
+  /* 빈 길 안에서만 내려온다(아주 넓은 화면에서 발이 잘리지 않게) */
+  bottom: max(-30%, var(--st) * -0.9);
+  height: 46%;
+  aspect-ratio: 1400 / 503;
+  background: url('./img/cadets.webp') center / contain no-repeat;
+  filter: drop-shadow(1px 2px 1px rgba(0, 0, 0, 0.45));
+}
+/* 약속 종이: 제목과 쪽지 사이 밤하늘. 세로 먹 줄과 도장. 끝 모습은 걷힌 상태 */
+.sc-uiyeol .pledge {
+  left: 47vw;
+  top: calc(env(safe-area-inset-top, 0px) + 78px);
+  z-index: 2;
+  width: min(11vw, 24vh);
+  aspect-ratio: 5 / 4;
+  container-type: inline-size;
+  display: flex;
+  flex-direction: row-reverse;
+  /* 자기 여백·간격은 조상 기준 단위라 cqw 대신 vw로 준다 */
+  gap: 0.7vw;
+  padding: 1.1vw 1vw;
+  box-sizing: border-box;
+  background: #e6dcc4 url('../../../../assets/woodblock/hanji.webp') center / cover;
+  background-blend-mode: multiply;
+  box-shadow: 0 1px 1px rgba(0, 0, 0, 0.4), 0 10px 22px rgba(0, 0, 0, 0.35);
+  opacity: 0;
+  visibility: hidden;
+}
+.sc-uiyeol .pledge i {
+  width: 5cqw;
+  height: 92%;
+  background: repeating-linear-gradient(rgba(30, 25, 20, 0.72) 0 6cqw, transparent 6cqw 8cqw);
+  transform-origin: top;
+}
+.sc-uiyeol .pledge i:nth-child(2) { height: 78%; }
+.sc-uiyeol .pledge i:nth-child(4) { height: 62%; }
+.sc-uiyeol .pledge b {
+  position: absolute;
+  left: 7cqw;
+  bottom: 7cqw;
+  padding: 3cqw 2.4cqw;
+  font: 900 12cqw / 1.08 var(--font-hanja);
+  width: 1em;
+  color: var(--seal);
+  border: 1.6cqw solid currentColor;
+}
+/* 전단: 밤하늘에서 흩날려 길에 내려앉는다 */
+.sc-uiyeol .leaves {
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+.sc-uiyeol .leaves p {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  margin: 0;
+  padding: 0.7em 0.7em 1.5em;
+  font: 900 clamp(8px, 0.72vw, 13px) / 1 var(--font-hanja);
+  color: #1e1914;
+  white-space: nowrap;
+  background: linear-gradient(transparent 62%, rgba(30, 25, 20, 0.4) 62% 68%, transparent 68% 78%, rgba(30, 25, 20, 0.4) 78% 84%, transparent 84%) 0.7em 0 / calc(100% - 1.4em) 100% no-repeat, #ece4d0;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
+  transform: rotate(var(--r));
+}
+
+/* ───────── 글(문장 쪽지 방식, 공통 규칙은 base.css의 .txt.story) ─────────
+   제목은 왼쪽 위 밤하늘, 쪽지·숨은 이야기·잇는 말은 오른쪽 위 밤하늘에 한 장씩 */
+.is-pinned .sc-uiyeol .head {
+  width: min(34rem, 38vw);
+}
+.is-pinned .sc-uiyeol .head .yr {
+  font-size: clamp(48px, min(6.4vw, 12vh), 96px);
+}
+.is-pinned .sc-uiyeol :is(.cap, .memo, .hook) {
+  left: auto;
+  right: max(4vw, var(--gutter-r));
+  top: calc(env(safe-area-inset-top, 0px) + 76px);
+  bottom: auto;
+  width: min(34rem, 34vw);
+  box-sizing: border-box;
+}
+.is-pinned .sc-uiyeol .hook {
+  max-width: none;
+  margin: 0;
+  text-align: left;
+}
+.is-pinned .sc-uiyeol :is(.c-name, .c-gov, .memo, .c-change) { transform: rotate(-0.6deg); }
+.is-pinned .sc-uiyeol :is(.c-target, .c-sun, .c-dong) { transform: rotate(0.5deg); }
+/* 낮은 창: 밤하늘이 좁아서 빈 길을 줄이고 행렬을 거리 쪽으로 올린다 */
+@media (max-height: 640px) {
+  .sc-uiyeol {
+    --st: 6vh;
+  }
+  .sc-uiyeol .cadets { bottom: -10%; }
+  .sc-uiyeol .walker { bottom: -8%; }
+}
+/* 세로로 긴 화면: 거리 띠가 낮으니 빈 길을 넓혀 화면 바닥에 몰리지 않게 한다 */
+@media (max-aspect-ratio: 6 / 5) {
+  .sc-uiyeol { --st: 20vh; }
+}
+/* 쌓아 보기: 좁은 화면에서는 판을 키워 왼쪽(총독부와 기와집)만 보인다 */
+.is-flat .sc-uiyeol {
+  --ah: 62svh;
+  --sw: max(100vw, var(--ah) * 1.7);
+  --st: calc(var(--ah) * 0.2);
+}
+.is-flat .sc-uiyeol .road { height: calc(var(--st) + 1px); }
+.is-flat .sc-uiyeol .cadets {
+  left: 4%;
+  bottom: -16%;
+}
