@@ -1,0 +1,188 @@
+/* 장면 8 · 여러 갈래 운동: 빈 한지 병풍 네 폭이 펼쳐지고, 어린이날·형평사·암태도·노동자 이야기가 한 폭씩 판화로 찍힌다.
+   장면 7의 밤 다음에 오는 밝은 아침. 판은 3px 어긋나 있다(식민지 장면). 기본 상태 = 네 폭이 다 찍힌 모습. */
+.sc-voices {
+  --bg: #d9c8a6;
+  --fg: #2a2119;
+  --muted: #6d5d48;
+  --accent: #8e2a20;
+  --box: rgba(236, 224, 198, 0.9);
+  --paper: #f2e4c6;
+  --plate-ink: #1d1813;
+  --mis: 3;
+  /* 병풍 한 폭(2:3). 제목(위)과 쪽지(아래) 자리를 뺀 높이와 화면 너비 가운데 작은 쪽에 맞춘다 */
+  --pw: min(22.5vw, (100vh - 392px) / 1.5);
+  --ph: calc(var(--pw) * 1.5);
+  --sl: calc((100vw - var(--pw) * 4) / 2);
+  --stop: calc(194px + (100vh - 392px - var(--ph)) * 0.4);
+}
+.sc-voices .ground {
+  inset: 0;
+}
+.sc-voices .screen {
+  left: var(--sl);
+  top: var(--stop);
+  display: grid;
+  grid-template-columns: repeat(4, var(--pw));
+  perspective: 1400px;
+}
+.sc-voices .panel {
+  position: relative;
+  width: var(--pw);
+  height: var(--ph);
+  box-sizing: border-box;
+  overflow: hidden;
+  background: #efe4ca url('../../../../assets/woodblock/hanji.webp') center / cover;
+  background-blend-mode: multiply;
+  /* 병풍 비단 테두리 */
+  border: max(5px, 0.55vw) solid #5b4a38;
+  box-shadow: 0 14px 26px rgba(60, 40, 20, 0.35);
+}
+.sc-voices .panel > * {
+  position: absolute;
+  margin: 0;
+}
+.sc-voices .p1 { --plate-spot: #c99a86; }
+.sc-voices .p2 { --plate-spot: #b3a27c; }
+.sc-voices .p3 { --plate-spot: #8fa8a0; }
+.sc-voices .p4 { --plate-spot: #b88467; }
+.sc-voices .p1 .ink { -webkit-mask-image: url('./img/child-ink.webp'); mask-image: url('./img/child-ink.webp'); }
+.sc-voices .p1 .spot { -webkit-mask-image: url('./img/child-spot.webp'); mask-image: url('./img/child-spot.webp'); }
+.sc-voices .p2 .ink { -webkit-mask-image: url('./img/town-ink.webp'); mask-image: url('./img/town-ink.webp'); }
+.sc-voices .p2 .spot { -webkit-mask-image: url('./img/town-spot.webp'); mask-image: url('./img/town-spot.webp'); }
+.sc-voices .p3 .ink { -webkit-mask-image: url('./img/sea-ink.webp'); mask-image: url('./img/sea-ink.webp'); }
+.sc-voices .p3 .spot { -webkit-mask-image: url('./img/sea-spot.webp'); mask-image: url('./img/sea-spot.webp'); }
+.sc-voices .p4 .ink { -webkit-mask-image: url('./img/dock-ink.webp'); mask-image: url('./img/dock-ink.webp'); }
+.sc-voices .p4 .spot { -webkit-mask-image: url('./img/dock-spot.webp'); mask-image: url('./img/dock-spot.webp'); }
+/* 이름표: 폭 왼쪽 위 */
+.sc-voices .panel > .tag {
+  left: 0;
+  top: 0;
+  padding: 0.4em 0.6em;
+  font: 900 clamp(11px, var(--pw) * 0.056, 22px) / 1 var(--font-hanja);
+  color: #f6eedc;
+  white-space: nowrap;
+  background: #a62720;
+}
+.sc-voices .tag small {
+  font: 500 0.82em / 1 var(--font-mono);
+}
+/* 저울: 2폭 위쪽 빈 하늘 */
+.sc-voices .scale {
+  left: 16%;
+  top: 10%;
+  width: 68%;
+  overflow: visible;
+}
+.sc-voices .scale path {
+  fill: none;
+  stroke: #1d1813;
+  stroke-width: 3;
+}
+.sc-voices .scale .post,
+.sc-voices .scale .beam > path {
+  stroke-width: 6;
+}
+.sc-voices .scale circle,
+.sc-voices .scale .dish {
+  fill: #1d1813;
+}
+/* 돛단배: 3폭 바다. 끝 모습은 바다를 건너는 중 */
+.sc-voices .boat {
+  aspect-ratio: 520 / 397;
+}
+.sc-voices .boat i {
+  position: absolute;
+  inset: 0;
+  background: url('./img/boat.webp') center bottom / contain no-repeat;
+  filter: drop-shadow(1px 2px 1px rgba(40, 25, 10, 0.4));
+  transform-origin: 50% 100%;
+}
+/* 섬(왼쪽 아래)에서 목포 쪽 먼 뭍(오른쪽 위)으로: 멀수록 작게 */
+.sc-voices .b1 { left: 58%; bottom: 66%; width: 20%; }
+.sc-voices .b2 { left: 40%; bottom: 52%; width: 27%; }
+.sc-voices .b3 { left: 58%; bottom: 35%; width: 36%; }
+
+/* ───────── 글(문장 쪽지 방식, 공통 규칙은 base.css의 .txt.story) ─────────
+   밝은 종이 위라 제목·계기·잇는 말의 어두운 번짐을 뺀다 */
+.is-pinned .sc-voices :is(.cause, .head, .hook) {
+  color: var(--fg);
+  text-shadow: none;
+}
+.is-pinned .sc-voices :is(.cause, .head, .hook)::before {
+  content: none;
+}
+.is-pinned .sc-voices .cause {
+  top: calc(var(--stop) + var(--ph) * 0.3);
+}
+/* 제목: 병풍 위 한 줄(연도 옆에 사건) */
+.is-pinned .sc-voices .head {
+  left: var(--sl);
+  top: calc(env(safe-area-inset-top, 0px) + 68px);
+  width: calc(var(--pw) * 4);
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  column-gap: 1.6rem;
+}
+.is-pinned .sc-voices .head .sc-label {
+  grid-column: 1 / -1;
+}
+.is-pinned .sc-voices .head .yr {
+  font-size: clamp(48px, min(6.4vw, 11vh), 84px);
+}
+.is-pinned .sc-voices .head .event {
+  margin: 0;
+}
+/* 쪽지: 지금 이야기하는 폭 아래 */
+.is-pinned .sc-voices :is(.cap, .memo, .hook) {
+  left: var(--sl);
+  top: calc(var(--stop) + var(--ph) + 18px);
+  bottom: auto;
+  width: min(32rem, var(--pw) * 2.2);
+  box-sizing: border-box;
+}
+.is-pinned .sc-voices .n2 { left: calc(var(--sl) + var(--pw) * 0.6); }
+.is-pinned .sc-voices .n3 { left: auto; right: calc(var(--sl) + var(--pw) * 0.6); }
+.is-pinned .sc-voices .n4 { left: auto; right: var(--sl); }
+.is-pinned .sc-voices .hook {
+  width: calc(var(--pw) * 4);
+  max-width: none;
+  right: auto;
+  margin: 0;
+  color: var(--accent);
+}
+.is-pinned .sc-voices :is(.c-child, .c-hyeong, .c-mokpo) { transform: rotate(-0.5deg); }
+.is-pinned .sc-voices :is(.memo, .c-baek, .c-amtae, .c-work) { transform: rotate(0.5deg); }
+
+/* 넓거나 낮은 화면: 병풍을 오른쪽에 크게 세우고, 제목과 쪽지는 왼쪽 기둥에 위아래로 둔다 */
+@media (min-aspect-ratio: 2 / 1), (max-height: 640px) {
+  .sc-voices {
+    --pw: min(15.5vw, (100vh - 124px) / 1.5);
+    --sl: calc(100vw - var(--pw) * 4 - 4vw);
+    --stop: calc(58px + (100vh - 104px - var(--ph)) / 2);
+  }
+  .is-pinned .sc-voices .head {
+    left: max(4vw, var(--gutter));
+    width: calc(var(--sl) - max(4vw, var(--gutter)) - 2vw);
+    display: block;
+  }
+  .is-pinned .sc-voices .head .yr {
+    font-size: clamp(44px, min(5vw, 13vh), 96px);
+  }
+  .is-pinned .sc-voices :is(.cap, .memo, .hook) {
+    left: max(4vw, var(--gutter));
+    right: auto;
+    top: auto;
+    bottom: calc(env(safe-area-inset-bottom, 0px) + 7vh);
+    width: calc(var(--sl) - max(4vw, var(--gutter)) - 2vw);
+  }
+}
+/* 쌓아 보기: 그림 칸(62svh) 안에 2×2 */
+.is-flat .sc-voices {
+  --pw: min(44vw, (62svh - 72px) / 3);
+  --sl: calc((100vw - var(--pw) * 2) / 2);
+  --stop: 56px;
+}
+.is-flat .sc-voices .screen {
+  grid-template-columns: repeat(2, var(--pw));
+}
