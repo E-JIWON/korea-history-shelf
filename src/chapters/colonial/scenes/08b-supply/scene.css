@@ -1,0 +1,250 @@
+/* 장면 12 · 병참기지가 된 땅: 화면 위를 가로지르는 먹빛 제목 띠(계기 → 연도·사건)가 끝까지 머물고, 그 아래 판화 한 장이
+   북쪽 공장 → 남쪽 목화밭 → 마을 한글 강습 → 다시 북쪽으로 바뀐다. 쪽지는 판화 아래 왼편에 하나씩.
+   강조색은 녹슨 주황 하나. 판은 3px 어긋나 있다(식민지 장면). 기본 상태 = 장면이 끝난 모습(북쪽 공장 판). */
+.sc-supply {
+  --bg: #e6d8bd;
+  --fg: #2b221a;
+  --muted: #6e5c48;
+  --accent: #a94a22;
+  --box: rgba(240, 228, 204, 0.92);
+  --paper: #ecdcbc;
+  --plate-spot: #a39078;
+  --plate-ink: #241c14;
+  --mis: 3;
+  --rust: #b0522a;
+  --band-bg: #2a231d;
+  /* 위: 제목 띠(--band), 아래: 쪽지 자리(--sub). 판화(1493:640)는 그 사이에 들어간다 */
+  --top0: calc(env(safe-area-inset-top, 0px) + 64px);
+  --band: clamp(100px, 15vh, 150px);
+  --sub: clamp(150px, 24vh, 210px);
+  --room: calc(100vh - var(--top0) - var(--band) - var(--sub) - 2vh);
+  --ph: max(150px, min(var(--room), 96vw * 640 / 1493));
+  --pw: calc(var(--ph) * 1493 / 640);
+}
+.sc-supply .ground {
+  inset: 0;
+}
+.sc-supply .band {
+  left: 0;
+  right: 0;
+  top: var(--top0);
+  height: var(--band);
+  background: var(--band-bg) url('../../../../assets/woodblock/hanji.webp') center / cover;
+  background-blend-mode: soft-light;
+  box-shadow: 0 6px 18px rgba(30, 20, 10, 0.28);
+}
+.sc-supply .stage {
+  left: calc(50vw - var(--pw) / 2);
+  top: calc(var(--top0) + var(--band) + 1vh + (var(--room) - var(--ph)) / 2);
+  width: var(--pw);
+  height: var(--ph);
+  font-size: calc(var(--ph) * 0.05);
+  overflow: hidden;
+  box-shadow: 0 0 0 1px rgba(40, 28, 18, 0.35), 0 10px 26px rgba(40, 28, 18, 0.28);
+}
+.sc-supply .stage > *,
+.sc-supply .panel > * {
+  position: absolute;
+  margin: 0;
+}
+.sc-supply .panel {
+  inset: 0;
+}
+.sc-supply :is(.panel, .flock) > .plate {
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+}
+.sc-supply .north > .plate.ink { -webkit-mask-image: url('./img/north-ink.webp'); mask-image: url('./img/north-ink.webp'); }
+.sc-supply .north > .plate.spot { -webkit-mask-image: url('./img/north-spot.webp'); mask-image: url('./img/north-spot.webp'); }
+.sc-supply .south > .plate.ink { -webkit-mask-image: url('./img/south-ink.webp'); mask-image: url('./img/south-ink.webp'); }
+.sc-supply .south > .plate.spot { -webkit-mask-image: url('./img/south-spot.webp'); mask-image: url('./img/south-spot.webp'); }
+.sc-supply .lesson > .plate.ink { -webkit-mask-image: url('./img/lesson-ink.webp'); mask-image: url('./img/lesson-ink.webp'); }
+.sc-supply .lesson > .plate.spot { -webkit-mask-image: url('./img/lesson-spot.webp'); mask-image: url('./img/lesson-spot.webp'); }
+/* 끝 모습에서는 북쪽 판만 보인다 */
+.sc-supply :is(.south, .lesson, .t-south, .sheep, .price, .slogan, .ban) {
+  visibility: hidden;
+}
+
+/* 칠판 글씨: 그림 속 칠판(가로 25~39%, 세로 40~63%) 위에 분필 빛으로 */
+.sc-supply .board {
+  left: 25.3%;
+  top: 39.8%;
+  width: 13.5%;
+  height: 23.4%;
+  display: grid;
+  place-items: center;
+  font: 700 0.9em / 1 var(--font-display);
+  letter-spacing: 0.06em;
+  color: #efe8d8;
+  white-space: nowrap;
+}
+
+.sc-supply .tag {
+  left: 2%;
+  top: 4%;
+}
+.sc-supply .tag b {
+  display: block;
+  padding: 0.4em 0.65em;
+  font: 800 0.72em / 1 var(--font-body);
+  letter-spacing: 0.06em;
+  color: #1e1914;
+  white-space: nowrap;
+  background: #e8dcc2 url('../../../../assets/woodblock/hanji.webp') center / cover;
+  background-blend-mode: multiply;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.35);
+}
+
+/* 북쪽의 양: 남쪽 판 하늘(오른쪽 위)에 붙는 작은 쪽그림 */
+.sc-supply .sheep {
+  right: 3%;
+  top: 5%;
+  width: 22%;
+  padding: 2.5% 2.5% 1.5%;
+  background: #f0e6d0 url('../../../../assets/woodblock/hanji.webp') center / cover;
+  background-blend-mode: multiply;
+  box-shadow: 0 2px 3px rgba(40, 25, 10, 0.35), 0 8px 16px rgba(40, 25, 10, 0.25);
+  transform: rotate(3deg);
+}
+.sc-supply .flock {
+  position: relative;
+  aspect-ratio: 900 / 472;
+  --paper: #f4ecda;
+}
+.sc-supply .flock .plate.fill { -webkit-mask-image: url('./img/sheep-body.webp'); mask-image: url('./img/sheep-body.webp'); }
+.sc-supply .flock .plate.ink { -webkit-mask-image: url('./img/sheep-ink.webp'); mask-image: url('./img/sheep-ink.webp'); }
+.sc-supply .flock .plate.spot { -webkit-mask-image: url('./img/sheep-spot.webp'); mask-image: url('./img/sheep-spot.webp'); }
+.sc-supply .sheep b {
+  display: block;
+  margin-top: 0.3em;
+  font: 800 0.62em / 1 var(--font-body);
+  color: #2b221a;
+  text-align: center;
+}
+
+/* 헐값 값표: 목화 자루를 진 농부 곁에 매달린다 */
+.sc-supply .price {
+  left: 74%;
+  top: 20%;
+  padding: 0.3em 0.55em;
+  font: 800 0.78em / 1 var(--font-body);
+  color: #f6ecd8;
+  background: var(--rust);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.35);
+  transform: rotate(-8deg);
+}
+
+/* 신문 표어 띠: 강습 판 하늘(오른쪽 위) */
+.sc-supply .slogan {
+  right: 3%;
+  top: 7%;
+  padding: 0.55em 0.8em;
+  background: #eee4cf url('../../../../assets/woodblock/hanji.webp') center / cover;
+  background-blend-mode: multiply;
+  box-shadow: 0 2px 3px rgba(40, 25, 10, 0.4), 0 10px 20px rgba(40, 25, 10, 0.25);
+  transform: rotate(-2deg);
+}
+.sc-supply .slogan b {
+  display: block;
+  font: 900 0.95em / 1 var(--font-display);
+  color: var(--plate-ink);
+  white-space: nowrap;
+  border-top: 3px double var(--plate-ink);
+  border-bottom: 3px double var(--plate-ink);
+  padding: 0.35em 0;
+}
+
+/* 금지 도장(1935) */
+.sc-supply .ban {
+  left: 54%;
+  top: 30%;
+  width: 22%;
+  overflow: visible;
+  transform: rotate(-10deg);
+}
+.sc-supply .ban rect {
+  fill: none;
+  stroke: var(--rust);
+  stroke-width: 12;
+}
+.sc-supply .ban text {
+  font: 900 74px / 1 var(--font-body);
+  fill: var(--rust);
+}
+
+/* ───────── 글: 계기·제목은 위쪽 띠 안, 쪽지·잇는 말은 판화 아래 왼편 ───────── */
+.is-pinned .sc-supply :is(.cause, .head) {
+  left: max(6vw, var(--gutter));
+  right: max(6vw, var(--gutter-r));
+  top: calc(var(--top0) + var(--band) / 2);
+  translate: 0 -50%;
+  width: auto;
+  max-width: none;
+  margin: 0;
+  color: #f1e6d0;
+  text-align: left;
+  text-shadow: none;
+}
+.is-pinned .sc-supply :is(.cause, .head)::before {
+  content: none;
+}
+.is-pinned .sc-supply .cause {
+  font-size: clamp(17px, min(1.7vw, 3vh), 25px);
+}
+/* 제목 띠: 연도는 왼쪽에 크게, 이름표와 사건은 그 오른쪽 */
+.is-pinned .sc-supply .head {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  column-gap: 1.4rem;
+  align-items: end;
+}
+.is-pinned .sc-supply .head .sc-label {
+  grid-column: 2;
+  margin: 0 0 0.6vh;
+  color: #e0a179;
+}
+.is-pinned .sc-supply .head .yr {
+  grid-column: 1;
+  grid-row: 1 / span 2;
+  font-size: clamp(40px, min(5vw, 8vh), 68px);
+}
+.is-pinned .sc-supply .head .event {
+  grid-column: 2;
+  margin: 0;
+  font-size: clamp(17px, min(1.9vw, 3.3vh), 27px);
+}
+.is-pinned .sc-supply :is(.cap, .memo, .hook) {
+  left: max(var(--gutter), 50vw - var(--pw) / 2);
+  right: auto;
+  top: auto;
+  bottom: calc(env(safe-area-inset-bottom, 0px) + 52px);
+  width: fit-content;
+  max-width: min(46rem, 100vw - max(var(--gutter), 50vw - var(--pw) / 2) - var(--gutter-r));
+  margin: 0;
+  box-sizing: border-box;
+  text-align: left;
+}
+.is-pinned .sc-supply .hook {
+  font-size: clamp(18px, min(1.8vw, 3.3vh), 27px);
+  color: var(--accent);
+  text-shadow: none;
+}
+.is-pinned .sc-supply .hook::before {
+  content: none;
+}
+/* 세로로 긴 화면: 판화를 띠 바로 아래에 붙인다(가운데에 두면 위아래로 빈 곳이 너무 넓다) */
+@media (max-aspect-ratio: 6 / 5) {
+  .is-pinned .sc-supply .stage {
+    top: calc(var(--top0) + var(--band) + 4vh);
+  }
+}
+/* 쌓아 보기: 띠는 빼고 판화만 그림 칸(62svh)에 */
+.is-flat .sc-supply {
+  --top0: 0px;
+  --band: 0px;
+  --sub: 0px;
+  --room: 62svh;
+}
+.is-flat .sc-supply .band {
+  display: none;
+}
