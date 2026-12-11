@@ -1,126 +1,245 @@
-/* 장면 7 · 광주학생항일운동: 늦가을 해질녘 시골 기차역. 기차가 들어와 멈추고, 승강장의 학생들이 주먹을 들고,
-   격문이 오른쪽 위로 흩날린다. 글은 왼쪽 위, 그림은 아래 절반. 기본 상태 = 장면이 끝난 모습. */
+/* 장면 10 · 광주학생항일운동: 옆으로 긴 목판 두루마리(나주역 → 광주 거리)가 박자마다 옆으로 밀리고, 글은 아래 자막 띠에
+   한 줄씩 바뀌어 나온다. 끝에는 한반도 위로 기찻길이 번지며 학교 점이 켜진다. 강조색은 댕기의 빨강 하나.
+   판은 3px 어긋나 있다(식민지 장면). 기본 상태 = 장면이 끝난 모습(흐려진 두루마리 위의 지도). */
 .sc-students {
-  --bg: #c98a4e;
-  --fg: #24160d;
-  --muted: #6e4a30;
-  --accent: #7e1f17; /* 댕기 빨강(#c23a2e)을 어둡게: 숨은 이야기 상자 위 작은 글자도 4.5:1 이상 */
-  --box: rgba(246, 226, 202, 0.88);
-  --ink: #24160d;
+  --bg: #ead2ae;
+  --fg: #2e1f15;
+  --muted: #6e5843;
+  --accent: #a62720;
+  --box: rgba(240, 224, 196, 0.92);
+  --paper: #f0dcbc;
+  --plate-spot: #a8896a;
+  --plate-ink: #26190f;
+  --mis: 3;
+  --red: #c23a2e;
+  --gold: #c9a24e;
+  /* 위: 머리글 띠(--hh), 아래: 자막 띠(--sub). 두루마리 한 칸(1493:640)은 그 사이에 들어간다 */
+  --top0: calc(env(safe-area-inset-top, 0px) + 64px);
+  --hh: clamp(120px, 20vh, 170px);
+  --sub: clamp(172px, 24vh, 212px);
+  --room: calc(100vh - var(--top0) - var(--hh) - var(--sub));
+  --sh: max(170px, min(var(--room) - 2vh, 94vw * 640 / 1493));
+  --pw: calc(var(--sh) * 1493 / 640);
 }
-.sc-students .sky {
+.sc-students .ground {
   inset: 0;
-  background:
-    radial-gradient(60% 34% at 80% 66%, rgba(255, 214, 150, 0.55), transparent 70%),
-    linear-gradient(180deg, #f6e1c8 0%, #f3d3ad 36%, #efc394 52%, #e3a465 66%, #c98a4e 80%, #8a5530 100%);
 }
-.sc-students .sun {
-  left: 74%;
-  top: 52%;
-  width: 20vh;
-  height: 20vh;
-  border-radius: 50%;
-  background: radial-gradient(circle, #fff3d8 0 34%, rgba(255, 216, 150, 0.7) 48%, rgba(255, 190, 120, 0) 70%);
+.sc-students .roll {
+  left: calc(50vw - var(--pw) / 2);
+  top: calc(var(--top0) + var(--hh) + (var(--room) - var(--sh)) / 2);
+  width: calc(var(--pw) * 2);
+  height: var(--sh);
+  /* 끝 모습: 광주 칸이 가운데, 지도 뒤로 흐려진다 */
+  transform: translateX(-50%);
+  opacity: 0.14;
 }
-.sc-students .date {
-  top: calc(env(safe-area-inset-top, 0px) + 54px + 4vh);
-  right: calc(var(--gutter-r) + 2vw);
+.sc-students .panel {
+  position: absolute;
+  top: 0;
+  width: 50%;
+  height: 100%;
+  font-size: calc(var(--sh) * 0.05);
+}
+.sc-students .gwangju {
+  left: 50%;
+}
+.sc-students .panel > *,
+.sc-students .girls > *,
+.sc-students .map > * {
+  position: absolute;
   margin: 0;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  font: 300 min(22vh, 26vw)/0.9 var(--font-display);
+}
+.sc-students :is(.panel, .girls, .map) > .plate {
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+}
+.sc-students .naju > .plate.ink { -webkit-mask-image: url('./img/station-ink.webp'); mask-image: url('./img/station-ink.webp'); }
+.sc-students .naju > .plate.spot { -webkit-mask-image: url('./img/station-spot.webp'); mask-image: url('./img/station-spot.webp'); }
+.sc-students .gwangju > .plate.ink { -webkit-mask-image: url('./img/street-ink.webp'); mask-image: url('./img/street-ink.webp'); }
+.sc-students .gwangju > .plate.spot { -webkit-mask-image: url('./img/street-spot.webp'); mask-image: url('./img/street-spot.webp'); }
+
+/* 여학생 셋: 역 건물 앞 승강장. 댕기만 빨강, 판은 어긋나지 않게(빨강이 몸 가장자리로 번지지 않게) */
+.sc-students .girls {
+  left: 31%;
+  bottom: 27%;
+  height: 31%;
+  aspect-ratio: 900 / 740;
+  --plate-spot: var(--red);
+  --mis: 0;
+}
+.sc-students .girls .plate.fill { -webkit-mask-image: url('./img/girls-body.webp'); mask-image: url('./img/girls-body.webp'); }
+.sc-students .girls .plate.ink { -webkit-mask-image: url('./img/girls-ink.webp'); mask-image: url('./img/girls-ink.webp'); }
+.sc-students .girls .plate.spot { -webkit-mask-image: url('./img/girls-spot.webp'); mask-image: url('./img/girls-spot.webp'); }
+
+/* 편파 보도 신문: 기차 위 하늘에 날아와 걸린다. 제호 자리와 기사 줄만(글자는 없다) */
+.sc-students .paper {
+  right: 7%;
+  top: 6%;
+  width: 22%;
+  aspect-ratio: 4 / 3;
+  padding: 3% 4%;
+  box-sizing: border-box;
+  background: #eee4cf url('../../../../assets/woodblock/hanji.webp') center / cover;
+  background-blend-mode: multiply;
+  box-shadow: 0 2px 3px rgba(40, 25, 10, 0.4), 0 10px 20px rgba(40, 25, 10, 0.28);
+  transform: rotate(-6deg);
+}
+.sc-students .paper i {
+  position: absolute;
+  inset: 12% 9% 10%;
+  background:
+    linear-gradient(var(--plate-ink), var(--plate-ink)) 0 0 / 100% 16% no-repeat,
+    repeating-linear-gradient(rgba(38, 25, 15, 0.55) 0 5%, transparent 5% 12%) 0 30% / 100% 70% no-repeat;
+}
+
+/* 이름표·날짜 */
+.sc-students .tag b {
+  display: block;
+  padding: 0.35em 0.6em;
+  font: 800 0.72em / 1 var(--font-body);
+  letter-spacing: 0.08em;
+  color: #1e1914;
+  white-space: nowrap;
+  background: #e8dcc2 url('../../../../assets/woodblock/hanji.webp') center / cover;
+  background-blend-mode: multiply;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.4);
+}
+.sc-students .t-naju { left: 13%; top: 20%; }
+.sc-students .t-gwangju { right: 6%; top: 6%; }
+.sc-students .date {
+  left: 4%;
+  top: 1%;
+  font: 300 2.6em / 1 var(--font-display);
   letter-spacing: -0.04em;
-  color: rgba(150, 64, 30, 0.22);
+  color: var(--red);
+  transform-origin: 0 50%;
 }
-.sc-students .date small {
-  margin-top: 1.2vh;
-  font: 500 13px/1 var(--font-mono);
-  letter-spacing: 0.3em;
-  color: rgba(110, 48, 22, 0.75);
+/* 신간회 도장: 거리 위 하늘에 작게 다시 찍힌다(장면 9와 같은 금빛) */
+.sc-students .seal {
+  right: 20%;
+  top: 2%;
+  width: 18%;
+  overflow: visible;
 }
-.sc-students .station {
-  left: 0;
-  bottom: 0;
-  width: 100%;
-  height: 50%;
+.sc-students .seal circle { fill: var(--gold); }
+.sc-students .seal .ring { fill: none; stroke: var(--gold); stroke-width: 5; }
+.sc-students .seal text {
+  font: 900 44px / 1 var(--font-hanja);
+  fill: #2a1f10;
 }
-.sc-students .leaflets {
+
+/* 지도: 머리글 띠 아래부터 자막 띠 위까지. 기본 상태 = 다 번진 모습 */
+.sc-students .map {
+  --mh: calc(100vh - var(--top0) - var(--hh) * 0.35 - var(--sub));
+  /* 머리글 오른쪽에 붙여 둔다(머리글과 겹치지 않게). 화면 오른쪽 끝은 넘지 않는다 */
+  left: min(100vw - var(--mh) * 0.375 - 2vw, max(50vw, max(6vw, var(--gutter)) + min(34rem, 44vw) + 2vw + var(--mh) * 0.375));
+  top: calc(var(--top0) + var(--hh) * 0.35);
+  height: var(--mh);
+  aspect-ratio: 864 / 1152;
+  translate: -50% 0;
+  --plate-spot: #c9ab86;
+}
+.sc-students .map > .plate.ink { -webkit-mask-image: url('./img/map-ink.webp'); mask-image: url('./img/map-ink.webp'); }
+.sc-students .map > .plate.spot { -webkit-mask-image: url('./img/map-spot.webp'); mask-image: url('./img/map-spot.webp'); }
+.sc-students .map svg {
   inset: 0;
   width: 100%;
   height: 100%;
+  overflow: visible;
 }
-
-/* 먼 층 */
-.sc-students .hill-far { fill: #cf9a70; opacity: 0.7; }
-.sc-students .hill-near { fill: #a86d45; }
-.sc-students .trees { fill: #87512f; }
-.sc-students .poles { fill: none; stroke: #5a3a24; stroke-width: 4; }
-.sc-students .wires { fill: none; stroke: rgba(70, 42, 24, 0.55); stroke-width: 1.2; }
-
-/* 역사(驛舍) */
-.sc-students .h-wall { fill: #8c5c3a; }
-.sc-students .h-board { fill: none; stroke: rgba(40, 22, 12, 0.18); stroke-width: 2; }
-.sc-students .h-win { fill: #f6cf8e; }
-.sc-students .h-frame { fill: #3e2616; stroke: #3e2616; stroke-width: 3; }
-.sc-students .h-roof { fill: #4a2c1a; }
-.sc-students .rails { fill: none; stroke: #3a2516; stroke-width: 3; }
-.sc-students .sleepers { fill: none; stroke: #4a2f1d; stroke-width: 7; stroke-dasharray: 10 22; }
-
-/* 기차 */
-.sc-students .t-dark { fill: #1f140c; }
-.sc-students .t-body { fill: #2e1f15; }
-.sc-students .t-line { fill: none; stroke: #7a5434; stroke-width: 2.5; }
-.sc-students .t-lit { fill: #f2bf72; }
-.sc-students .t-lamp { fill: #ffe6ad; }
-.sc-students .t-tender { fill: #2b1c13; }
-.sc-students .t-coal { fill: #140c07; }
-.sc-students .c-roof { fill: #3a271a; }
-.sc-students .c-body { fill: #6a4630; }
-.sc-students .c-win { fill: #f3c47c; }
-.sc-students .c-belt { fill: #1f140c; stroke: rgba(230, 180, 120, 0.4); stroke-width: 2; }
-.sc-students .puff,
-.sc-students .bp {
-  fill: #fbf1e2;
+.sc-students .rails path {
+  fill: none;
+  stroke: var(--fg);
+  stroke-width: 7;
+  stroke-linecap: round;
+  stroke-dasharray: 1;
 }
-.sc-students .puff { opacity: 0.32; }
-.sc-students .bp { opacity: 0; }
-
-/* 승강장 */
-.sc-students .plat { fill: url(#st-plat); }
-.sc-students .plat-line { fill: none; stroke: #f2d6aa; stroke-width: 4; opacity: 0.75; }
-.sc-students .plat-seam { fill: none; stroke: rgba(40, 24, 14, 0.22); stroke-width: 2; }
-.sc-students .lamp-glow { fill: url(#st-glow); }
-.sc-students .lamp-post { fill: #24160d; }
-.sc-students .lamp-glass { fill: #ffdc9a; }
-.sc-students .b-post { fill: none; stroke: #3a2516; stroke-width: 8; }
-.sc-students .b-cap { fill: #3a2516; }
-.sc-students .b-sign { fill: #f1e6d0; stroke: #3a2516; stroke-width: 5; }
-.sc-students .b-name {
-  fill: var(--ink);
-  font: 900 38px/1 var(--font-hanja);
-  letter-spacing: 0.3em;
-  text-anchor: middle;
+.sc-students .rails .r1 {
+  stroke: var(--red);
+  stroke-width: 10;
 }
-
-/* 학생 실루엣: 노을빛 테두리로 어두운 기차 앞에서도 읽히게 */
-.sc-students .students {
-  fill: #1c110a;
-  stroke: rgba(246, 184, 112, 0.55);
-  stroke-width: 1.6;
+.sc-students .dots circle {
+  fill: var(--red);
+  stroke: #f3e4c8;
+  stroke-width: 3;
+}
+.sc-students .leaflets rect {
+  fill: #f3ead6;
+  stroke: rgba(38, 25, 15, 0.6);
+  stroke-width: 2;
+}
+.sc-students .pulse {
+  fill: none;
+  stroke: var(--red);
+  stroke-width: 5;
+  opacity: 0;
+}
+.sc-students .names text {
+  font: 800 40px / 1 var(--font-body);
+  fill: var(--fg);
+  paint-order: stroke;
+  stroke: #f3e4c8;
+  stroke-width: 8;
   stroke-linejoin: round;
 }
-.sc-students .ribbon {
-  fill: #c23a2e;
-  stroke: none;
+
+/* ───────── 글(문장 쪽지 방식): 제목은 왼쪽 위, 나머지는 아래 가운데 자막 띠에서 하나씩 바뀐다 ───────── */
+.is-pinned .sc-students :is(.cause, .head, .hook) {
+  color: var(--fg);
+  text-shadow: none;
 }
-
-/* 격문 */
-.sc-students .leaflets symbol rect { fill: #f3e8d2; stroke: rgba(80, 50, 30, 0.3); stroke-width: 0.8; }
-.sc-students .leaflets symbol path { fill: none; stroke: #6d5640; stroke-width: 1.3; }
-
-.sc-students .txt {
-  top: max(64px, 8vh);
-  transform: none;
-  width: min(48rem, 54vw);
+.is-pinned .sc-students :is(.cause, .head, .hook)::before {
+  content: none;
+}
+.is-pinned .sc-students .head {
+  top: calc(var(--top0) + 8px);
+  width: min(34rem, 44vw);
+}
+.is-pinned .sc-students .head .yr {
+  font-size: clamp(40px, min(5vw, 8vh), 72px);
+}
+.is-pinned .sc-students .head .event {
+  font-size: clamp(18px, min(1.8vw, 3.2vh), 26px);
+}
+.is-pinned .sc-students :is(.cause, .cap, .memo, .hook) {
+  left: 0;
+  right: 0;
+  top: auto;
+  bottom: calc(env(safe-area-inset-bottom, 0px) + 52px);
+  width: fit-content;
+  max-width: min(44rem, 84vw);
+  margin: 0 auto;
+  box-sizing: border-box;
+  text-align: center;
+}
+.is-pinned .sc-students .cause {
+  font-size: clamp(19px, min(1.8vw, 3.2vh), 27px);
+}
+.is-pinned .sc-students .hook {
+  font-size: clamp(19px, min(1.9vw, 3.4vh), 28px);
+  color: var(--accent);
+}
+.is-pinned .sc-students .memo {
+  text-align: left;
+}
+/* 세로로 긴 화면: 지도를 머리글 아래 가운데에 둔다 */
+@media (max-aspect-ratio: 6 / 5) {
+  .is-pinned .sc-students .map {
+    --mh: calc(100vh - var(--top0) - var(--hh) - var(--sub));
+    left: 50%;
+    top: calc(var(--top0) + var(--hh));
+  }
+}
+/* 쌓아 보기: 그림 칸(62svh)에 지도와 흐려진 두루마리를 함께 담는다 */
+.is-flat .sc-students {
+  --top0: 0px;
+  --hh: 0px;
+  --sub: 0px;
+  --room: 62svh;
+  --sh: min(40svh, 96vw * 640 / 1493);
+}
+.is-flat .sc-students .map {
+  --mh: 58svh;
+  left: 50%;
+  top: 2svh;
 }
