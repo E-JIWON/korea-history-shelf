@@ -1,117 +1,222 @@
-/* 장면 8 · 한인애국단 의거: 먹남색 어둠 속 거대한 놋쇠 시계, 그 앞에서 자리를 바꾸는 회중시계 두 개,
-   날짜 카드 두 장, 그리고 시계 뒤에서 퍼지는 흰 빛의 고리. 기본 상태 = 장면이 끝난 모습. */
+/* 장면 11 · 한인애국단 의거: 먹남색 밤, 아래 가운데에 회중시계 둘(주인공)이 등불 아래 놓이고, 위에 걸린 판화 한 장에
+   도쿄(1932. 1)와 상하이(1932. 4)가 차례로 찍힌다. 의거 순간은 흰 빛 고리로만. 제목은 시계 왼쪽, 쪽지는 시계 오른쪽.
+   강조색은 놋쇠 금빛 하나. 판은 3px 어긋나 있다(식민지 장면). 기본 상태 = 장면이 끝난 모습(흐려진 상하이 판). */
 .sc-patriots {
-  --bg: #141822;
+  --bg: #161b27;
   --fg: #ece5d4;
   --muted: #9da0ad;
-  --accent: #c9a24b;
+  --accent: #d4ad57;
   --box: rgba(14, 17, 25, 0.84);
+  --paper: #efdcb8;
+  --plate-spot: #a8916c;
+  --plate-ink: #211a12;
+  --mis: 3;
+  --gold: #c9a24b;
+  /* 세로 여유 --h = 머리 여백 아래부터 화면 아래 여백까지. 위 판화(--wh)와 아래 시계(--wt)가 나눠 쓴다 */
+  --top0: calc(env(safe-area-inset-top, 0px) + 64px);
+  --bot: calc(env(safe-area-inset-bottom, 0px) + 56px);
+  --h: calc(100vh - var(--top0) - 48px);
+  --wh: min(var(--h) * 0.46, 64vw * 640 / 1493);
+  --ww: calc(var(--wh) * 1493 / 640);
+  --wt: min(var(--h) * 0.42, 34vw * 495 / 900);
+  --wtw: calc(var(--wt) * 900 / 495);
+  /* 시계 양옆 쪽지 칸 너비 */
+  --side: min(24rem, (100vw - var(--wtw)) / 2 - 7vw);
 }
-.sc-patriots .txt {
-  left: max(6vw, var(--gutter));
-  width: min(34rem, 38vw);
-}
-.sc-patriots .bg {
+.sc-patriots .ground {
   inset: 0;
-  background: radial-gradient(circle at 72% 50%, #2a3042 0%, #1b202d 34%, #141822 58%, #0c0f16 100%);
+  /* 시계 위에만 등불이 고인다(먹 테두리가 어둠에 묻히지 않게) */
+  background:
+    radial-gradient(ellipse calc(var(--wtw) * 0.9) calc(var(--wt) * 0.95) at 50% calc(100% - var(--bot) - var(--wt) * 0.45), rgba(236, 206, 140, 0.5), rgba(236, 206, 140, 0.18) 55%, transparent),
+    radial-gradient(ellipse at 50% 30%, #222a3b, #161b27 60%, #0e1119);
 }
-.sc-patriots .gears,
-.sc-patriots .motes {
-  inset: 0;
-  width: 100%;
-  height: 100%;
+
+/* 위에 걸린 판화 한 장 */
+.sc-patriots .window {
+  left: calc(50vw - var(--ww) / 2);
+  top: var(--top0);
+  width: var(--ww);
+  height: var(--wh);
+  font-size: calc(var(--wh) * 0.05);
+  overflow: hidden;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.5), 0 18px 40px rgba(0, 0, 0, 0.55);
+  /* 끝 모습: 두 사람이 떠난 뒤 흐려진다 */
+  opacity: 0.38;
 }
-/* 큰 시계·빛 고리·회중시계가 같은 상자와 좌표(가운데 0,0 · 반지름 500)를 나눠 쓴다. 시계 가운데 = (72%, 50%) */
-.sc-patriots .dial-box {
-  left: 45%;
-  top: 10%;
-  width: 54%;
-  height: 80%;
-}
-.sc-patriots .watches {
-  z-index: 2;
-  filter: drop-shadow(0 18px 22px rgba(0, 0, 0, 0.55));
-}
-.sc-patriots .sweep {
-  stroke-dasharray: 1445.13;
-  stroke-dashoffset: 0;
-}
-.sc-patriots .engrave {
-  font: 700 34px/1 var(--font-hanja);
-  letter-spacing: 12px;
-  fill: #c9a24b;
-  opacity: 0.72;
-}
-.sc-patriots .ring,
-.sc-patriots .rim-glow {
-  opacity: 0;
-}
-.sc-patriots .halo {
-  opacity: 0.6;
-}
-.sc-patriots .card {
-  z-index: 3;
-  display: flex;
-  flex-direction: column;
-  gap: 0.7vh;
-  padding: 1.8vh 1.3vw 1.5vh;
-  color: #211c13;
-  background: var(--noise), linear-gradient(170deg, #e9ddc0, #cbb98f);
-  background-size: 180px, auto;
-  background-blend-mode: soft-light, normal;
-  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.5);
-  transform: rotate(var(--r));
-}
-.sc-patriots .card::before {
-  content: '';
+.sc-patriots .window > * {
   position: absolute;
-  top: -0.7vh;
-  left: 50%;
-  width: 1.4vh;
-  height: 1.4vh;
-  margin-left: -0.7vh;
-  border-radius: 50%;
-  background: radial-gradient(circle at 35% 35%, #f2d58a, #8a6a26);
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+  margin: 0;
 }
-.sc-patriots .card b {
-  font: 600 clamp(14px, 2.1vh, 21px) / 1 var(--font-mono);
-  letter-spacing: 0.06em;
-}
-.sc-patriots .card span {
-  font: 700 clamp(16px, 2.7vh, 27px) / 1.15 var(--font-hanja);
-  letter-spacing: 0.14em;
-}
-.sc-patriots .c1 {
-  left: 49%;
-  top: 13%;
-}
-.sc-patriots .c2 {
-  right: 3%;
-  top: 15%;
-}
-.sc-patriots .flash {
+.sc-patriots .panel {
   inset: 0;
-  z-index: 4;
+}
+.sc-patriots .panel > .plate,
+.sc-patriots .watches > .plate {
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+}
+.sc-patriots .tokyo { visibility: hidden; }
+.sc-patriots .tokyo > .plate.ink { -webkit-mask-image: url('./img/tokyo-ink.webp'); mask-image: url('./img/tokyo-ink.webp'); }
+.sc-patriots .tokyo > .plate.spot { -webkit-mask-image: url('./img/tokyo-spot.webp'); mask-image: url('./img/tokyo-spot.webp'); }
+.sc-patriots .shanghai > .plate.ink { -webkit-mask-image: url('./img/shanghai-ink.webp'); mask-image: url('./img/shanghai-ink.webp'); }
+.sc-patriots .shanghai > .plate.spot { -webkit-mask-image: url('./img/shanghai-spot.webp'); mask-image: url('./img/shanghai-spot.webp'); }
+
+.sc-patriots .tag b {
+  display: block;
+  padding: 0.4em 0.65em;
+  font: 800 0.78em / 1 var(--font-body);
+  letter-spacing: 0.06em;
+  color: #1e1914;
+  white-space: nowrap;
+  background: #e8dcc2 url('../../../../assets/woodblock/hanji.webp') center / cover;
+  background-blend-mode: multiply;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.4);
+}
+.sc-patriots .tag {
+  left: 2.5%;
+  top: 5%;
+}
+.sc-patriots .t-tokyo { visibility: hidden; }
+
+/* 흰 빛 고리: 도쿄는 행렬(왼쪽), 상하이는 단상(오른쪽) 위. 끝 모습에서는 보이지 않는다 */
+.sc-patriots .burst {
+  width: 36%;
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  overflow: visible;
   opacity: 0;
-  pointer-events: none;
-  background: radial-gradient(circle at 72% 50%, rgba(255, 248, 228, 0.95) 0%, rgba(255, 238, 200, 0.42) 28%, rgba(255, 238, 200, 0) 62%);
 }
-.sc-patriots .motes {
-  z-index: 5;
+.sc-patriots .b-tokyo { left: 13%; top: 64%; }
+.sc-patriots .b-shanghai { left: 85%; top: 50%; }
+.sc-patriots .burst circle {
+  fill: none;
+  stroke: #fff6dc;
+  stroke-width: 7;
 }
-/* 쌓아 보기(좁은 화면): 시계를 가운데로 */
-@media (max-width: 899px) {
-  .sc-patriots .dial-box {
-    left: 4%;
-    width: 92%;
+.sc-patriots .burst circle + circle {
+  stroke-width: 3;
+  stroke: var(--gold);
+}
+
+/* 중국 신문: 도쿄 판 오른쪽 위에 날아와 걸린다. 머리기사만 글자, 기사 줄은 무늬 */
+.sc-patriots .paper {
+  right: 5%;
+  top: 7%;
+  width: 24%;
+  aspect-ratio: 4 / 3;
+  padding: 4% 3%;
+  box-sizing: border-box;
+  background: #eee4cf url('../../../../assets/woodblock/hanji.webp') center / cover;
+  background-blend-mode: multiply;
+  box-shadow: 0 2px 3px rgba(40, 25, 10, 0.4), 0 10px 20px rgba(40, 25, 10, 0.35);
+  transform: rotate(-5deg);
+  visibility: hidden;
+}
+.sc-patriots .paper b {
+  display: block;
+  font: 900 1.9em / 1 var(--font-hanja);
+  letter-spacing: 0.08em;
+  color: var(--plate-ink);
+  text-align: center;
+}
+.sc-patriots .paper i {
+  position: absolute;
+  inset: 44% 9% 10%;
+  background: repeating-linear-gradient(rgba(38, 25, 15, 0.5) 0 7%, transparent 7% 17%);
+}
+
+/* 한인애국단 도장: 판화 오른쪽 위 모서리에 걸쳐 찍힌다 */
+.sc-patriots .seal {
+  left: calc(50vw + var(--ww) / 2 - var(--wh) * 0.16);
+  top: calc(var(--top0) - var(--wh) * 0.06);
+  width: calc(var(--wh) * 0.26);
+  overflow: visible;
+}
+.sc-patriots .seal rect { fill: #a62720; }
+.sc-patriots .seal .ring { fill: none; stroke: #a62720; stroke-width: 6; }
+.sc-patriots .seal text {
+  font: 900 46px / 1 var(--font-hanja);
+  fill: #f1e2c4;
+}
+
+/* 주인공: 회중시계 둘. 판은 2px만 어긋난다 */
+.sc-patriots .watches {
+  left: calc(50vw - var(--wtw) / 2);
+  bottom: var(--bot);
+  height: var(--wt);
+  aspect-ratio: 900 / 495;
+  --plate-spot: var(--gold);
+  --paper: #f4ead2;
+  --mis: 2;
+}
+.sc-patriots .watches .plate.fill { -webkit-mask-image: url('./img/watches-body.webp'); mask-image: url('./img/watches-body.webp'); }
+.sc-patriots .watches .plate.ink { -webkit-mask-image: url('./img/watches-ink.webp'); mask-image: url('./img/watches-ink.webp'); }
+.sc-patriots .watches .plate.spot { -webkit-mask-image: url('./img/watches-spot.webp'); mask-image: url('./img/watches-spot.webp'); }
+
+/* ───────── 글(문장 쪽지 방식): 계기·제목은 시계 왼쪽, 쪽지·잇는 말은 시계 오른쪽 ───────── */
+.is-pinned .sc-patriots :is(.cause, .head) {
+  left: max(4vw, var(--gutter));
+  right: auto;
+  top: auto;
+  bottom: var(--bot);
+  width: var(--side);
+  max-width: none;
+  margin: 0;
+  text-align: left;
+}
+.is-pinned .sc-patriots .cause {
+  font-size: clamp(18px, min(1.7vw, 3.2vh), 26px);
+}
+.is-pinned .sc-patriots .head .yr {
+  font-size: clamp(40px, min(5vw, 8vh), 76px);
+}
+.is-pinned .sc-patriots .head .event {
+  font-size: clamp(18px, min(1.8vw, 3.2vh), 26px);
+}
+.is-pinned .sc-patriots :is(.cap, .memo, .hook) {
+  left: auto;
+  right: max(4vw, var(--gutter-r));
+  top: auto;
+  bottom: var(--bot);
+  width: var(--side);
+  max-width: none;
+  margin: 0;
+  box-sizing: border-box;
+  text-align: left;
+}
+.is-pinned .sc-patriots .hook {
+  font-size: clamp(18px, min(1.8vw, 3.3vh), 27px);
+  color: var(--accent);
+}
+/* 세로로 긴 화면: 판화 · 시계 · 글을 위에서 아래로 쌓는다(제목은 시계 바로 아래, 쪽지는 맨 아래) */
+@media (max-aspect-ratio: 6 / 5) {
+  .is-pinned .sc-patriots {
+    --wh: min(var(--h) * 0.3, 92vw * 640 / 1493);
+    --wt: min(var(--h) * 0.22, 62vw * 495 / 900);
+    --side: min(34rem, 88vw);
   }
-  .sc-patriots .c1 {
-    left: 4%;
-    top: 6%;
+  .is-pinned .sc-patriots .watches {
+    bottom: auto;
+    top: calc(var(--top0) + var(--wh) + 3vh);
   }
-  .sc-patriots .c2 {
-    right: 4%;
-    top: 6%;
+  .is-pinned .sc-patriots .ground {
+    background: radial-gradient(ellipse calc(var(--wtw) * 0.9) calc(var(--wt) * 0.95) at 50% calc(var(--top0) + var(--wh) + 3vh + var(--wt) * 0.55), rgba(236, 206, 140, 0.5), rgba(236, 206, 140, 0.18) 55%, transparent),
+      radial-gradient(ellipse at 50% 30%, #222a3b, #161b27 60%, #0e1119);
   }
+  .is-pinned .sc-patriots :is(.cause, .head, .cap, .memo, .hook) {
+    left: 0;
+    right: 0;
+    margin: 0 auto;
+  }
+  .is-pinned .sc-patriots :is(.cause, .head) {
+    bottom: auto;
+    top: calc(var(--top0) + var(--wh) + 3vh + var(--wt) + 3vh);
+  }
+}
+/* 쌓아 보기: 그림 칸(62svh)에 판화(위)와 시계(아래)를 담는다 */
+.is-flat .sc-patriots {
+  --top0: 2svh;
+  --bot: 2svh;
+  --wh: min(62svh * 0.5, 94vw * 640 / 1493);
+  --wt: min(62svh * 0.4, 70vw * 495 / 900);
 }
