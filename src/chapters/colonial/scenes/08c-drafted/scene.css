@@ -1,0 +1,258 @@
+/* 장면 13 · 전쟁 동원과 수탈: 어두운 책상 위 화면 가득 관청 공문 한 장. 맨 위 머리기사 `國家總動員法`, 그 아래 계기·제목,
+   왼쪽에 판화 사진이 박자마다 한 장씩 꽂히고(공출 → 소나무 → 탄광 → 학도병), 쪽지는 오른쪽 여백에 하나씩.
+   강조색은 관인의 빨강 하나. 판은 3px 어긋나 있다(식민지 장면). 기본 상태 = 장면이 끝난 모습(흐려진 학도병 사진과 징용 영장). */
+.sc-drafted {
+  --bg: #2a2119;
+  --fg: #2a2018;
+  --muted: #6e5c48;
+  --accent: #a3221b;
+  --box: rgba(236, 224, 198, 0.92);
+  --paper: #ead9b6;
+  --plate-spot: #a08a6e;
+  --plate-ink: #231a12;
+  --mis: 3;
+  --red: #a3221b;
+  /* 공문 안 자리: 머리기사(--hd) → 계기·제목(--lead) → 몸(사진 칸 왼쪽, 쪽지 칸 오른쪽) */
+  --H: 100vh;
+  --top0: calc(env(safe-area-inset-top, 0px) + 60px);
+  --bot: calc(env(safe-area-inset-bottom, 0px) + 46px);
+  --dl: max(3vw, var(--gutter));
+  --dw: calc(100vw - 2 * var(--dl));
+  --hd: clamp(46px, 9vh, 92px);
+  --lead: clamp(100px, 19vh, 160px);
+  --bt: calc(var(--top0) + var(--hd) + var(--lead));
+  --bh: calc(var(--H) - var(--bt) - var(--bot) - 2vh);
+  /* 사진 칸 */
+  --px: calc(var(--dl) + 2.5vw);
+  --pwr: calc(var(--dw) * 0.58 - 2.5vw);
+  --ph: var(--bh);
+  --ww: min(var(--pwr), var(--ph) * 1493 / 640);
+  --wh: calc(var(--ww) * 640 / 1493);
+  --th: min(var(--ph), var(--pwr) * 1152 / 864);
+  /* 쪽지 칸 */
+  --nx: calc(var(--dl) + var(--dw) * 0.62);
+  --nw: calc(var(--dw) * 0.38 - 2.5vw);
+  --nt: var(--bt);
+}
+.sc-drafted .ground {
+  inset: 0;
+  background: radial-gradient(ellipse at 50% 40%, #3a2e23, #2a2119 60%, #1a140f);
+}
+.sc-drafted .doc {
+  left: var(--dl);
+  right: var(--dl);
+  top: var(--top0);
+  bottom: var(--bot);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.5), 0 22px 44px rgba(0, 0, 0, 0.45);
+}
+/* 머리기사: 공문 맨 위, 아래에 빨간 겹줄 */
+.sc-drafted .headline {
+  left: var(--dl);
+  right: var(--dl);
+  top: var(--top0);
+  height: var(--hd);
+  margin: 0;
+  display: grid;
+  place-items: center;
+  font: 900 calc(var(--hd) * 0.56) / 1 var(--font-hanja);
+  letter-spacing: 0.32em;
+  text-indent: 0.32em;
+  color: var(--plate-ink);
+  border-bottom: 4px double var(--red);
+}
+.sc-drafted .seal {
+  left: calc(100vw - var(--dl) - 2vw - var(--hd) * 0.74);
+  top: calc(var(--top0) + var(--hd) * 0.1);
+  width: calc(var(--hd) * 0.74);
+  overflow: visible;
+  transform: rotate(-4deg);
+}
+.sc-drafted .seal rect { fill: none; stroke: var(--red); stroke-width: 12; }
+.sc-drafted .seal text { font: 900 56px / 1 var(--font-hanja); fill: var(--red); }
+
+/* 애국반 열 집 */
+.sc-drafted .houses {
+  left: calc(var(--px) + (var(--pwr) - min(var(--pwr) * 0.8, var(--ph) * 1.7)) / 2);
+  top: calc(var(--bt) + (var(--ph) - min(var(--pwr) * 0.8, var(--ph) * 1.7) * 0.52) / 2);
+  width: min(var(--pwr) * 0.8, var(--ph) * 1.7);
+  overflow: visible;
+  visibility: hidden;
+}
+.sc-drafted .houses .frame { fill: none; stroke: var(--plate-ink); stroke-width: 4; stroke-dasharray: 14 8; }
+.sc-drafted .houses .hs path { fill: rgba(35, 26, 18, 0.12); stroke: var(--plate-ink); stroke-width: 5; stroke-linejoin: round; }
+.sc-drafted .houses text { font: 800 26px / 1 var(--font-body); fill: var(--red); }
+
+/* 판화 사진: 흰 테두리 인화지처럼, 사진 칸 가운데에 */
+.sc-drafted .photo {
+  box-sizing: content-box;
+  border: max(5px, 0.5vw) solid #f3ecdd;
+  background: var(--paper) url('../../../../assets/woodblock/hanji.webp') center / cover;
+  background-blend-mode: multiply;
+  box-shadow: 0 2px 3px rgba(40, 25, 10, 0.45), 0 12px 26px rgba(40, 25, 10, 0.35);
+}
+/* 가운데 맞춤은 left/top 계산으로 한다(translate를 쓰면 GSAP가 흔들기·꽂기 때 transform으로 옮기며 가로 -50%를 잃는다) */
+.sc-drafted .photo.wide {
+  --w: calc(var(--ww) - 1vw);
+  width: var(--w);
+  aspect-ratio: 1493 / 640;
+  left: calc(var(--px) + (var(--pwr) - var(--w)) / 2);
+  top: calc(var(--bt) + (var(--ph) - var(--w) * 640 / 1493) / 2);
+}
+.sc-drafted .photo.tall {
+  --h: calc(var(--th) - 1vw);
+  height: var(--h);
+  aspect-ratio: 864 / 1152;
+  left: calc(var(--px) + (var(--pwr) - var(--h) * 864 / 1152) / 2);
+  top: calc(var(--bt) + (var(--ph) - var(--h)) / 2);
+}
+.sc-drafted .photo > * { position: absolute; margin: 0; }
+.sc-drafted .photo > .plate { -webkit-mask-size: 100% 100%; mask-size: 100% 100%; }
+.sc-drafted .p-goods > .plate.ink { -webkit-mask-image: url('./img/goods-ink.webp'); mask-image: url('./img/goods-ink.webp'); }
+.sc-drafted .p-goods > .plate.spot { -webkit-mask-image: url('./img/goods-spot.webp'); mask-image: url('./img/goods-spot.webp'); }
+.sc-drafted .p-pine > .plate.ink { -webkit-mask-image: url('./img/pine-ink.webp'); mask-image: url('./img/pine-ink.webp'); }
+.sc-drafted .p-pine > .plate.spot { -webkit-mask-image: url('./img/pine-spot.webp'); mask-image: url('./img/pine-spot.webp'); }
+.sc-drafted .p-mine > .plate.ink { -webkit-mask-image: url('./img/mine-ink.webp'); mask-image: url('./img/mine-ink.webp'); }
+.sc-drafted .p-mine > .plate.spot { -webkit-mask-image: url('./img/mine-spot.webp'); mask-image: url('./img/mine-spot.webp'); }
+.sc-drafted .p-students > .plate.ink { -webkit-mask-image: url('./img/students-ink.webp'); mask-image: url('./img/students-ink.webp'); }
+.sc-drafted .p-students > .plate.spot { -webkit-mask-image: url('./img/students-spot.webp'); mask-image: url('./img/students-spot.webp'); }
+/* 끝 모습: 학도병 사진과 영장만 흐리게 남는다 */
+.sc-drafted :is(.p-goods, .p-pine, .p-mine) {
+  visibility: hidden;
+}
+.sc-drafted :is(.p-students, .order) {
+  opacity: 0.4;
+}
+.sc-drafted .tag {
+  left: 3%;
+  top: 3%;
+  font-size: max(11px, calc(var(--ph) * 0.045));
+}
+.sc-drafted .tag b {
+  display: block;
+  padding: 0.35em 0.6em;
+  font: 800 1em / 1 var(--font-body);
+  color: #1e1914;
+  background: #ece1c8;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.35);
+}
+/* 공출 도장: 놋그릇 더미 위 */
+.sc-drafted .stamp {
+  left: 52%;
+  top: 8%;
+  width: 22%;
+  overflow: visible;
+  transform: rotate(-12deg);
+}
+.sc-drafted .stamp .ring { fill: none; stroke: var(--red); stroke-width: 10; }
+.sc-drafted .stamp text { font: 900 62px / 1 var(--font-hanja); fill: var(--red); }
+
+/* 징용 영장: 사진 칸 오른쪽 아래에 걸친다. 제목은 그 시대 문서 이름 그대로 */
+.sc-drafted .order {
+  left: calc(var(--px) + var(--pwr) - var(--ph) * 0.34);
+  top: calc(var(--bt) + var(--ph) * 0.42);
+  width: calc(var(--ph) * 0.4);
+  aspect-ratio: 3 / 4;
+  padding: 0.8em 0.6em;
+  box-sizing: border-box;
+  font-size: max(10px, calc(var(--ph) * 0.05));
+  background: #f1e9d6 url('../../../../assets/woodblock/hanji.webp') center / cover;
+  background-blend-mode: multiply;
+  border: 2px solid var(--red);
+  box-shadow: 0 2px 3px rgba(40, 25, 10, 0.45), 0 12px 22px rgba(40, 25, 10, 0.35);
+  transform: rotate(6deg);
+}
+.sc-drafted .order b {
+  display: block;
+  font: 900 1.4em / 1 var(--font-hanja);
+  letter-spacing: 0.12em;
+  color: var(--red);
+  text-align: center;
+  padding-bottom: 0.4em;
+  border-bottom: 2px solid var(--red);
+}
+.sc-drafted .order i {
+  position: absolute;
+  inset: 34% 12% 10%;
+  background: repeating-linear-gradient(rgba(38, 25, 15, 0.5) 0 6%, transparent 6% 16%);
+}
+
+/* ───────── 글: 계기·제목은 머리기사 아래(공문 폭 전체), 쪽지·잇는 말은 오른쪽 여백 ───────── */
+.is-pinned .sc-drafted :is(.cause, .head) {
+  left: calc(var(--dl) + 2.5vw);
+  right: calc(var(--dl) + 2.5vw);
+  top: calc(var(--top0) + var(--hd) + 1.2vh);
+  width: auto;
+  max-width: none;
+  margin: 0;
+  color: var(--fg);
+  text-align: left;
+  text-shadow: none;
+}
+.is-pinned .sc-drafted :is(.cause, .head, .hook)::before {
+  content: none;
+}
+.is-pinned .sc-drafted .cause {
+  font-size: clamp(17px, min(1.7vw, 3vh), 25px);
+}
+.is-pinned .sc-drafted .head {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  column-gap: 1.4rem;
+  align-items: end;
+}
+.is-pinned .sc-drafted .head .sc-label {
+  grid-column: 2;
+  margin: 0 0 0.6vh;
+}
+.is-pinned .sc-drafted .head .yr {
+  grid-column: 1;
+  grid-row: 1 / span 2;
+  font-size: clamp(40px, min(5vw, 8vh), 68px);
+}
+.is-pinned .sc-drafted .head .event {
+  grid-column: 2;
+  margin: 0;
+  font-size: clamp(17px, min(1.9vw, 3.3vh), 27px);
+}
+.is-pinned .sc-drafted :is(.cap, .memo, .hook) {
+  left: var(--nx);
+  right: auto;
+  top: var(--nt);
+  bottom: auto;
+  width: var(--nw);
+  max-width: none;
+  margin: 0;
+  box-sizing: border-box;
+  text-align: left;
+}
+.is-pinned .sc-drafted .hook {
+  font-size: clamp(18px, min(1.8vw, 3.3vh), 27px);
+  color: var(--accent);
+  text-shadow: none;
+}
+/* 세로로 긴 화면: 사진 칸은 공문 폭 전체, 쪽지는 그 아래 */
+@media (max-aspect-ratio: 6 / 5) {
+  .is-pinned .sc-drafted {
+    --lead: clamp(120px, 15vh, 190px);
+    --pwr: calc(var(--dw) - 5vw);
+    --ph: calc(var(--bh) * 0.56);
+    --nx: var(--px);
+    --nw: calc(var(--dw) - 5vw);
+    --nt: calc(var(--bt) + var(--ph) + 3vh);
+  }
+}
+/* 쌓아 보기: 그림 칸(62svh)에 공문·머리기사·사진만 */
+.is-flat .sc-drafted {
+  --H: 62svh;
+  --top0: 1svh;
+  --bot: 1svh;
+  --hd: 7svh;
+  --lead: 0px;
+  --pwr: calc(var(--dw) - 5vw);
+}
+.is-flat .sc-drafted .order {
+  width: calc(var(--ph) * 0.26);
+  left: calc(var(--px) + var(--pwr) - var(--ph) * 0.26);
+  top: calc(var(--bt) + var(--ph) * 0.5);
+  font-size: max(9px, calc(var(--ph) * 0.03));
+}
