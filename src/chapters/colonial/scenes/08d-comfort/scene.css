@@ -1,0 +1,125 @@
+/* 장면 9 · 일본군 '위안부' 피해자: 화면 가득 판화 한 장 + 아래 자막. 비극 장면이라 움직임은 느린 페이드뿐이다.
+   판화는 새벽 역 → 밤바다 → 닫힌 창 → 들꽃으로 조용히 바뀐다. 사람·몸·폭력은 그리지 않는다.
+   색은 다른 식민지 장면보다 차갑고 흐리게(잿빛 종이, 쪽빛 도는 별색). 기본 상태 = 장면이 끝난 모습(들꽃). */
+.sc-comfort {
+  --bg: #ddd7cd;
+  --fg: #26231f;
+  --muted: #5f5a54;
+  --accent: #7d4f5c;
+  --box: rgba(232, 226, 216, 0.93);
+  --paper: #e6e0d6;
+  --plate-spot: #8e939c;
+  --plate-ink: #211f1d;
+  --mis: 2;
+  --light: #efe3c4;
+  --lilac: #a596b5;
+  /* 위: 머리글 띠(--hh), 아래: 자막 띠(--sub). 판화(1493:640)는 그 사이에 들어간다 */
+  --top0: calc(env(safe-area-inset-top, 0px) + 64px);
+  --hh: clamp(120px, 20vh, 170px);
+  --sub: clamp(172px, 24vh, 212px);
+  --room: calc(100vh - var(--top0) - var(--hh) - var(--sub));
+  --sh: max(170px, min(var(--room) - 2vh, 94vw * 640 / 1493));
+  --pw: calc(var(--sh) * 1493 / 640);
+}
+.sc-comfort .ground {
+  inset: 0;
+}
+.sc-comfort .frame {
+  left: calc(50vw - var(--pw) / 2);
+  top: calc(var(--top0) + var(--hh) + (var(--room) - var(--sh)) / 2);
+  width: var(--pw);
+  height: var(--sh);
+  box-shadow: 0 1px 2px rgba(30, 25, 20, 0.25), 0 12px 30px rgba(30, 25, 20, 0.18);
+}
+.sc-comfort .pl {
+  position: absolute;
+  inset: 0;
+  /* 끝 모습: 들꽃 판만 보인다 */
+  opacity: 0;
+}
+.sc-comfort .pl > .plate {
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+}
+.sc-comfort .p-flower {
+  opacity: 1;
+  --plate-spot: var(--lilac);
+}
+.sc-comfort .p-station > .plate.ink { -webkit-mask-image: url('./img/station-ink.webp'); mask-image: url('./img/station-ink.webp'); }
+.sc-comfort .p-station > .plate.spot { -webkit-mask-image: url('./img/station-spot.webp'); mask-image: url('./img/station-spot.webp'); }
+.sc-comfort .p-sea > .plate.ink { -webkit-mask-image: url('./img/sea-ink.webp'); mask-image: url('./img/sea-ink.webp'); }
+.sc-comfort .p-sea > .plate.spot { -webkit-mask-image: url('./img/sea-spot.webp'); mask-image: url('./img/sea-spot.webp'); }
+.sc-comfort .p-window > .plate.ink { -webkit-mask-image: url('./img/window-ink.webp'); mask-image: url('./img/window-ink.webp'); }
+.sc-comfort .p-window > .plate.spot { -webkit-mask-image: url('./img/window-spot.webp'); mask-image: url('./img/window-spot.webp'); }
+.sc-comfort .p-flower > .plate.ink { -webkit-mask-image: url('./img/flower-ink.webp'); mask-image: url('./img/flower-ink.webp'); }
+.sc-comfort .p-flower > .plate.spot { -webkit-mask-image: url('./img/flower-spot.webp'); mask-image: url('./img/flower-spot.webp'); }
+
+/* 불빛: 배 창 하나, 그리고 먼 곳의 작은 불빛들(지도·숫자 없음). 끝 모습에서는 꺼져 있다 */
+.sc-comfort .lights {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.sc-comfort .lights circle {
+  fill: var(--light);
+  opacity: 0;
+  filter: drop-shadow(0 0 6px rgba(239, 227, 196, 0.9));
+}
+.sc-comfort .lights .near circle {
+  fill: #d9c6cf;
+  filter: drop-shadow(0 0 6px rgba(217, 198, 207, 0.9));
+}
+
+/* ───────── 글(문장 쪽지 방식): 제목은 왼쪽 위, 나머지는 아래 가운데 자막 띠에서 하나씩 바뀐다 ───────── */
+.is-pinned .sc-comfort :is(.cause, .head, .hook) {
+  color: var(--fg);
+  text-shadow: none;
+}
+.is-pinned .sc-comfort :is(.cause, .head, .hook)::before {
+  content: none;
+}
+.is-pinned .sc-comfort .head {
+  /* 두 줄로 앉혀 그림 위 가장자리에 걸리지 않게 한다 */
+  top: calc(var(--top0) - 4px);
+  width: min(56rem, 84vw);
+}
+.is-pinned .sc-comfort .head .yr {
+  font-size: clamp(40px, min(5vw, 8vh), 72px);
+}
+.is-pinned .sc-comfort .head .event {
+  font-size: clamp(17px, min(1.7vw, 2.7vh), 23px);
+}
+.is-pinned .sc-comfort :is(.cause, .cap, .memo, .hook) {
+  left: 0;
+  right: 0;
+  top: auto;
+  bottom: calc(env(safe-area-inset-bottom, 0px) + 52px);
+  width: fit-content;
+  max-width: min(46rem, 84vw);
+  margin: 0 auto;
+  box-sizing: border-box;
+  text-align: center;
+}
+.is-pinned .sc-comfort .cause {
+  font-size: clamp(19px, min(1.8vw, 3.2vh), 27px);
+}
+.is-pinned .sc-comfort .hook {
+  font-size: clamp(19px, min(1.9vw, 3.4vh), 28px);
+  color: var(--accent);
+}
+.is-pinned .sc-comfort .memo {
+  text-align: left;
+}
+/* 쌓아 보기: 그림 칸(62svh)에 들꽃 판 한 장 */
+.is-flat .sc-comfort {
+  --top0: 0px;
+  --hh: 0px;
+  --sub: 0px;
+  --room: 62svh;
+  --sh: min(40svh, 96vw * 640 / 1493);
+}
+.sc-comfort .lights .ship {
+  filter: drop-shadow(0 0 10px rgba(255, 240, 200, 1)) drop-shadow(0 0 4px rgba(255, 240, 200, 1));
+}
