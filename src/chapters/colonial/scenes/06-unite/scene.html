@@ -1,6 +1,8 @@
 <section class="scene sc-unite" data-scene="unite" aria-labelledby="t-unite">
   <div class="art" aria-hidden="true">
     <div class="ground hanji"></div>
+    <!-- 뒤쪽 바탕: 광주 학생 이야기로 넘어갈 때 따뜻한 종이가 덮인다(07-students의 종이 색) -->
+    <div class="ground warm hanji"></div>
     <!-- 고목(목판 판)과 그 위에 코드로 그린 두 물줄기·새 줄기·새잎. 좌표는 고목 그림(1152x864)과 같다.
          '신간'은 고목신간: 늙은 나무에 새 줄기가 돋는다 -->
     <div class="tree">
@@ -170,23 +172,82 @@
         <i style="--x: 47%; --y: 66%; --r: -9deg"></i><i style="--x: 55%; --y: 72%; --r: 20deg"></i><i style="--x: 62%; --y: 60%; --r: -24deg"></i>
       </div>
     </div>
+    <!-- 뒤쪽(광주 학생): 고목이 빠지고 따뜻한 종이가 깔린 뒤, 옆으로 긴 두루마리(나주역 → 광주 거리)가 화면을 채운다.
+         두루마리·지도 그림은 07-students에서 옮겨 왔다 -->
+    <div class="roll">
+      <div class="panel naju">
+        <i class="plate spot"></i><i class="plate ink"></i>
+        <p class="tag t-naju"><b>나주역</b></p>
+        <!-- 여학생 셋 뒷모습. 별색판은 댕기만 있어 빨강으로 찍힌다. 괴롭히는 모습은 그리지 않는다 -->
+        <div class="girls"><i class="plate fill"></i><i class="plate spot"></i><i class="plate ink"></i></div>
+      </div>
+      <div class="panel gwangju">
+        <i class="plate spot"></i><i class="plate ink"></i>
+        <p class="date">11. 3</p>
+        <p class="tag t-gwangju"><b>광주</b></p>
+        <!-- 앞에서 고목에 찍혔던 新幹會 도장이 광주 거리 하늘에 작게 다시 찍힌다(두 이야기가 이어진다) -->
+        <svg class="stamp" viewBox="0 0 200 200"><circle class="ring" cx="100" cy="100" r="88" /><circle cx="100" cy="100" r="74" /><text x="100" y="114" text-anchor="middle">新幹會</text></svg>
+      </div>
+    </div>
+    <!-- 한반도: 광주에서 서울로, 다시 나라 곳곳으로 기찻길을 따라 운동이 번진다. 좌표는 지도 그림(864x1152)과 같다 -->
+    <div class="map">
+      <i class="plate spot"></i><i class="plate ink"></i>
+      <svg viewBox="0 0 864 1152">
+        <g class="rails">
+          <path class="r1" pathLength="1" d="M372 872C376 840 380 815 380 790S398 730 405 705 360 630 345 600" />
+          <path class="r2" pathLength="1" d="M372 872C362 882 356 890 352 895S320 915 300 925" />
+          <path class="r2" pathLength="1" d="M405 705C440 740 480 770 515 800S560 860 575 880" />
+          <path class="r2" pathLength="1" d="M345 600C330 585 312 572 300 560S275 490 262 452 200 405 165 385" />
+          <path class="r2" pathLength="1" d="M345 600C370 560 400 500 425 450S460 395 480 375 570 260 600 220" />
+        </g>
+        <g class="dots">
+          <circle cx="345" cy="600" r="9" /><circle cx="372" cy="872" r="9" /><circle cx="352" cy="895" r="9" /><circle cx="300" cy="925" r="9" />
+          <circle cx="405" cy="705" r="9" /><circle cx="380" cy="790" r="9" /><circle cx="515" cy="800" r="9" /><circle cx="575" cy="880" r="9" />
+          <circle cx="262" cy="452" r="9" /><circle cx="165" cy="385" r="9" /><circle cx="425" cy="450" r="9" /><circle cx="480" cy="375" r="9" />
+          <circle cx="600" cy="220" r="9" /><circle cx="300" cy="560" r="9" /><circle cx="240" cy="540" r="9" /><circle cx="410" cy="680" r="9" />
+          <circle cx="470" cy="880" r="9" /><circle cx="380" cy="700" r="9" /><circle cx="515" cy="600" r="9" /><circle cx="330" cy="1068" r="9" />
+          <circle cx="330" cy="820" r="9" /><circle cx="420" cy="760" r="9" /><circle cx="455" cy="830" r="9" /><circle cx="395" cy="640" r="9" />
+          <circle cx="470" cy="720" r="9" /><circle cx="360" cy="520" r="9" /><circle cx="205" cy="420" r="9" /><circle cx="300" cy="400" r="9" />
+          <circle cx="380" cy="500" r="9" /><circle cx="540" cy="300" r="9" /><circle cx="430" cy="580" r="9" /><circle cx="545" cy="860" r="9" />
+          <circle cx="290" cy="860" r="9" /><circle cx="330" cy="740" r="9" /><circle cx="250" cy="480" r="9" /><circle cx="500" cy="520" r="9" />
+        </g>
+        <!-- 학생들이 뿌린 격문 -->
+        <g class="bills">
+          <rect x="392" y="838" width="26" height="34" transform="rotate(-14 405 855)" />
+          <rect x="398" y="760" width="26" height="34" transform="rotate(18 411 777)" />
+          <rect x="420" y="668" width="26" height="34" transform="rotate(-22 433 685)" />
+          <rect x="370" y="628" width="26" height="34" transform="rotate(10 383 645)" />
+          <rect x="296" y="610" width="26" height="34" transform="rotate(-8 309 627)" />
+          <rect x="452" y="770" width="26" height="34" transform="rotate(26 465 787)" />
+        </g>
+        <g class="names">
+          <text x="300" y="608" text-anchor="end">서울</text>
+          <text x="392" y="866">광주</text>
+        </g>
+      </svg>
+    </div>
   </div>
 
-  <!-- 글: 문장 하나씩 그림 동작과 짝지어 나온다(index.js의 story). 제목은 왼쪽 위, 쪽지는 왼쪽 아래 -->
+  <!-- 글: 문장 하나씩 그림 동작과 짝지어 나온다(index.js의 story).
+       앞쪽(고목): 제목은 왼쪽 위, 쪽지는 왼쪽 아래. 뒤쪽(두루마리·지도): 제목이 빠지고 쪽지는 아래 가운데 자막 띠에 -->
   <div class="txt story">
-    <p class="cause"><span class="ph">그러다 순종의 장례날</span> <span class="ph">만세를 함께 준비하며,</span> <span class="ph">두 갈래는</span> <span class="ph">다시 가까워졌다.</span></p>
-    <p class="exp cap c-june"><span class="ph">1926년 6월,</span> <span class="ph">계획은 미리 들통났지만</span> <span class="ph">학생들이 장례 행렬 앞에서</span> <span class="ph">전단을 뿌리며</span> <span class="ph">만세를 외쳤다.</span></p>
+    <p class="cause"><span class="ph">그 무렵 나라 안에서는</span> <span class="ph">사람들이 모임을 만들어</span> <span class="ph">저마다 목소리를</span> <span class="ph">내기 시작했다.</span></p>
+    <p class="exp cap c-child"><span class="ph">1923년 5월,</span> <span class="ph">방정환과 소년 단체들은</span> <span class="ph">어린이도 한 사람으로</span> <span class="ph">존중하자며</span> <span class="ph">전국이 함께하는</span> <span class="ph">어린이날을 열었다.</span></p>
+    <p class="exp cap c-split"><span class="ph">그런데 독립운동을 이끄는</span> <span class="ph">사람들 사이에서는,</span> <span class="ph">나라를 되찾은 뒤</span> <span class="ph">어떤 세상을 만들지를 두고</span> <span class="ph">생각이 두 갈래로</span> <span class="ph">나뉘기 시작했다.</span></p>
+    <p class="exp cap c-two"><span class="ph">한쪽은 우리 물건을 쓰고</span> <span class="ph">우리 손으로 대학을 세워</span> <span class="ph">민족의 힘부터 기르자고 했고,</span> <span class="ph">다른 쪽은 농민과 노동자가 뭉쳐</span> <span class="ph">땅 주인과 공장 주인에</span> <span class="ph">맞서자고 했다.</span></p>
+    <p class="exp cap c-june"><span class="ph">1926년 6월</span> <span class="ph">순종의 장례날</span> <span class="ph">만세를 함께 준비하며,</span> <span class="ph">두 갈래는</span> <span class="ph">다시 가까워졌다.</span></p>
     <div class="head">
-      <p class="sc-label">장면 9 · 신간회</p>
-      <p class="yr"><span class="yr-n" data-from="1926" data-to="1927">1927</span><small>2월</small></p>
+      <p class="sc-label">장면 6 · 신간회와 광주 학생</p>
+      <p class="yr"><span class="yr-n" data-from="1920" data-to="1927">1927</span><small>2월</small></p>
       <h3 class="event" id="t-unite"><span class="ph">두 갈래가 힘을 합친</span> <span class="ph">신간회가 만들어졌다.</span></h3>
     </div>
-    <p class="exp cap c-rule"><span class="ph">신간회는 일본과</span> <span class="ph">적당히 타협하는 것을</span> <span class="ph">모두 거부한다고 다짐했다.</span></p>
+    <p class="exp cap c-grow"><span class="ph">총독부 허가를 받아</span> <span class="ph">드러내 놓고 활동한,</span> <span class="ph">나라 안에서</span> <span class="ph">가장 큰 단체였다.</span> <span class="ph">1928년 말에는</span> <span class="ph">신간회의 지역 모임(지회)이</span> <span class="ph">전국 140곳을 넘었다.</span></p>
+    <p class="exp cap c-naju"><span class="ph">1929년 10월 나주역에서,</span> <span class="ph">일본 중학생들이</span> <span class="ph">한국 여학생들의 댕기 머리를</span> <span class="ph">잡아당기며 놀렸다.</span></p>
+    <p class="exp cap c-police"><span class="ph">여학생의 사촌 동생 박준채가</span> <span class="ph">따지다 싸움이 났는데,</span> <span class="ph">달려온 일본 경찰은</span> <span class="ph">한국 학생만 때렸다.</span></p>
+    <p class="exp cap c-rise"><span class="ph">그해 11월,</span> <span class="ph">광주의 학생들이</span> <span class="ph">'조선 독립 만세'를 외치며</span> <span class="ph">거리로 나섰다.</span> <span class="ph">이날은 지금</span> <span class="ph">'학생독립운동기념일'로 기린다.</span></p>
+    <p class="exp cap c-singan"><span class="ph">경찰이 한국 학생만</span> <span class="ph">잔뜩 잡아가자,</span> <span class="ph">신간회는 사람들을 광주로 보내</span> <span class="ph">사정을 알아보고 항의했다.</span></p>
+    <p class="exp cap c-spread"><span class="ph">학생들이 뿌린 전단을 따라</span> <span class="ph">운동은 그해 12월 서울로,</span> <span class="ph">이듬해에는</span> <span class="ph">나라 곳곳의 학교로 번졌다.</span> <span class="ph">3·1운동 뒤</span> <span class="ph">가장 큰 항일 운동이었다.</span></p>
     <aside class="memo"><p class="note-label">숨은 이야기</p><p><span class="ph">'신간'은 늙은 나무에</span> <span class="ph">새 줄기가 돋는다는 뜻이다.</span> <span class="ph">처음 이름 '신한회'는</span> <span class="ph">총독부가 '한' 자를 막아</span> <span class="ph">쓰지 못했다.</span></p></aside>
-    <p class="exp cap c-legal"><span class="ph">총독부 허가를 받아</span> <span class="ph">드러내 놓고 활동한,</span> <span class="ph">나라 안에서</span> <span class="ph">가장 큰 단체였다.</span></p>
-    <p class="exp cap c-grow"><span class="ph">1928년 말에는</span> <span class="ph">신간회의 지역 모임(지회)이</span> <span class="ph">전국 140곳을 넘었다.</span></p>
-    <p class="exp cap c-help"><span class="ph">지회들은 강연회를 열고,</span> <span class="ph">한국인을 차별하는 교육에 반대했다.</span> <span class="ph">파업한 노동자와,</span> <span class="ph">산에 불을 놓아 밭을 일구다</span> <span class="ph">쫓겨난 사람들(화전민)도 도왔다.</span></p>
-    <p class="exp cap c-women"><span class="ph">앞서 1927년 5월에는,</span> <span class="ph">두 갈래의 여성들도</span> <span class="ph">근우회를 만들어</span> <span class="ph">여성 차별을 없애자고 외쳤다.</span></p>
-    <p class="exp hook"><span class="ph">그러던 1929년 가을,</span> <span class="ph">광주에서 학생들이 일어났다.</span></p>
+    <p class="exp hook"><span class="ph">그보다 먼저 나라 밖에서는,</span> <span class="ph">목숨을 걸고 싸우는 길을</span> <span class="ph">고른 이들이 있었다.</span></p>
   </div>
 </section>

@@ -120,7 +120,7 @@ export default {
             .add(ping('.pin.sh .ring'), 0.2)
             .fromTo(q('.play'), { autoAlpha: 0, y: 14 }, { autoAlpha: 1, y: 0, duration: 0.4, ease: 'power2.out' }, 0.5),
       },
-      // 8. 문이 조금 닫히고 골목이 어두워진다 · 3·1운동에 놀란 일본이 통치를 바꾼다(다음 장면 문화통치로)
+      // 8. 문이 조금 닫히고 골목이 어두워진다 · 만주에 무장 독립군이 모여든다(다음 장면 봉오동·청산리로)
       {
         say: hook,
         off: [unite],

@@ -1,8 +1,23 @@
 <section class="scene sc-patriots" data-scene="patriots" aria-labelledby="t-patriots">
   <div class="art" aria-hidden="true">
     <div class="ground"></div>
-    <!-- 위: 걸어 둔 판화 한 장. 도쿄(1932. 1)와 상하이(1932. 4) 판이 차례로 찍힌다(index.js) -->
+    <!-- 시계 위에 고이는 등불. 의열단 박자에는 꺼져 있다가 임시정부 박자에 켜진다(index.js) -->
+    <div class="lamp"></div>
+    <!-- 위: 걸어 둔 판화 한 장. 경성 밤거리(1921) → 도쿄(1932. 1) → 상하이(1932. 4) 판이 차례로 찍힌다(index.js) -->
     <div class="window hanji">
+      <!-- 1920년대 경성 밤거리(05b-uiyeol 판). 판이 창보다 넓어 왼쪽(조선총독부 쪽)만 보인다.
+           표찰·섬광·연기·사람은 판과 같은 상자에 % 로 놓아 건물에 맞는다 -->
+      <div class="panel street">
+        <i class="plate fill"></i><i class="plate spot"></i><i class="plate ink"></i>
+        <!-- 폭탄은 그리지 않는다: 총독부 창 안의 짧은 빛과 연기만 -->
+        <i class="flash"></i>
+        <svg class="smoke" viewBox="0 0 60 100"><path pathLength="1" d="M22 100C12 84 34 72 24 54S38 26 26 4" /><path pathLength="1" d="M38 100C30 82 50 70 40 50S52 28 44 14" /></svg>
+        <p class="stag"><b>조선총독부</b><small>1921. 9</small></p>
+        <!-- 전기 고치는 사람으로 꾸민 김익상 -->
+        <i class="walker"></i>
+        <!-- 군사 학교로 떠나는 젊은이들 -->
+        <i class="cadets"></i>
+      </div>
       <div class="panel tokyo"><i class="plate spot"></i><i class="plate ink"></i></div>
       <div class="panel shanghai"><i class="plate spot"></i><i class="plate ink"></i></div>
       <p class="tag t-tokyo"><b>1932. 1 도쿄</b></p>
@@ -10,28 +25,29 @@
       <!-- 의거 순간은 그리지 않고 흰 빛 고리로만 -->
       <svg class="burst b-tokyo" viewBox="-100 -100 200 200"><circle r="60" /><circle r="80" /></svg>
       <svg class="burst b-shanghai" viewBox="-100 -100 200 200"><circle r="60" /><circle r="80" /></svg>
-      <!-- 중국 신문 머리기사 '不幸不中'(불행히도 맞히지 못했다) -->
-      <div class="paper"><b>不幸不中</b><i></i></div>
     </div>
-    <svg class="seal" viewBox="0 0 200 200"><rect class="ring" x="12" y="12" width="176" height="176" /><rect x="24" y="24" width="152" height="152" /><text x="100" y="92" text-anchor="middle">韓人</text><text x="100" y="150" text-anchor="middle">愛國團</text></svg>
+    <!-- 도장 둘: 의열단이 먼저 모서리에 찍히고, 한인애국단이 찍힐 때 왼쪽으로 비켜 나란히 선다(한 줄기) -->
+    <svg class="seal s-uiyeol" viewBox="0 0 200 200"><rect class="ring" x="12" y="12" width="176" height="176" /><rect x="24" y="24" width="152" height="152" /><text x="100" y="92" text-anchor="middle">義烈</text><text x="100" y="150" text-anchor="middle">團</text></svg>
+    <svg class="seal s-han" viewBox="0 0 200 200"><rect class="ring" x="12" y="12" width="176" height="176" /><rect x="24" y="24" width="152" height="152" /><text x="100" y="92" text-anchor="middle">韓人</text><text x="100" y="150" text-anchor="middle">愛國團</text></svg>
     <!-- 주인공: 회중시계 둘. 1932년 4월 29일 아침, 윤봉길과 김구가 바꿔 찬 시계 -->
     <div class="watches"><i class="plate fill"></i><i class="plate spot"></i><i class="plate ink"></i></div>
   </div>
 
-  <!-- 글: 제목은 시계 왼쪽, 나머지 쪽지는 시계 오른쪽에 하나씩 붙는다(index.js의 story) -->
+  <!-- 글: 계기·제목은 시계 왼쪽, 나머지 쪽지는 시계 오른쪽에 하나씩 붙는다(index.js의 story) -->
   <div class="txt story">
-    <p class="cause"><span class="ph">1931년 일본이 만주를 침략할 무렵,</span> <span class="ph">상하이의 임시정부는</span> <span class="ph">돈도 사람도 모자라</span> <span class="ph">홀로 버티고 있었다.</span></p>
-    <p class="exp cap c-rift"><span class="ph">그해 여름, 만주에서</span> <span class="ph">한국 농민과 중국 농민이 다툰 일이</span> <span class="ph">부풀려 알려지면서,</span> <span class="ph">두 나라 사람 사이도 크게 나빠졌다.</span></p>
+    <p class="cause"><span class="ph">3·1운동 뒤,</span> <span class="ph">평화로운 방법만으로는</span> <span class="ph">독립할 수 없다고 본</span> <span class="ph">젊은이들이</span></p>
     <div class="head">
-      <p class="sc-label">장면 11 · 한인애국단 의거</p>
-      <p class="yr"><span class="yr-n" data-from="1929" data-to="1932">1932</span></p>
-      <h3 class="event" id="t-patriots"><span class="ph">임시정부의 김구는</span> <span class="ph">비밀 단체</span> <span class="ph">한인애국단을 만들어,</span> <span class="ph">일본의 한가운데를 노렸다.</span></h3>
+      <p class="sc-label">장면 7 · 의열 투쟁</p>
+      <p class="yr"><span class="yr-n" data-from="1927" data-to="1919">1919</span><small>11월</small></p>
+      <h3 class="event" id="t-patriots"><span class="ph">김원봉을 중심으로</span> <span class="ph">만주에서</span> <span class="ph">의열단을 만들었다.</span></h3>
     </div>
+    <p class="exp cap c-name"><span class="ph">'의열단'은</span> <span class="ph">정의로운 일을</span> <span class="ph">맹렬히 해낸다는 뜻이고,</span> <span class="ph">단원들은 독립을 위해</span> <span class="ph">목숨을 바치기로 약속했다.</span></p>
+    <p class="exp cap c-gov"><span class="ph">1921년 9월,</span> <span class="ph">김익상은</span> <span class="ph">전기 고치는 사람으로 꾸미고</span> <span class="ph">조선총독부에 들어가</span> <span class="ph">폭탄을 던진 뒤</span> <span class="ph">빠져나갔다.</span></p>
+    <p class="exp cap c-change"><span class="ph">그 뒤 목숨을 건 공격이</span> <span class="ph">잇따라 실패하자,</span> <span class="ph">김원봉과 단원들은</span> <span class="ph">중국의 군사 학교에 들어가</span> <span class="ph">더 큰 싸움을 준비했다.</span></p>
+    <p class="exp cap c-alone"><span class="ph">1931년 일본이</span> <span class="ph">만주를 침략할 무렵,</span> <span class="ph">상하이의 임시정부는</span> <span class="ph">돈도 사람도 모자라</span> <span class="ph">홀로 버티고 있었다.</span></p>
+    <p class="exp cap c-kim"><span class="ph">임시정부의 김구는</span> <span class="ph">비밀 단체</span> <span class="ph">한인애국단을 만들어,</span> <span class="ph">일본의 한가운데를 노렸다.</span></p>
     <p class="exp cap c-lee"><span class="ph">1932년 1월, 이봉창이 도쿄에서</span> <span class="ph">일본 왕의 행렬에</span> <span class="ph">폭탄을 던졌다.</span></p>
-    <p class="exp cap c-miss"><span class="ph">왕이 탄 줄 알았던 마차에는</span> <span class="ph">다른 신하가 타고 있어,</span> <span class="ph">왕은 다치지 않았다.</span></p>
-    <p class="exp cap c-news"><span class="ph">중국 신문이</span> <span class="ph">'불행히도 맞히지 못했다'고 쓰자</span> <span class="ph">일본은 크게 화를 냈다.</span> <span class="ph">그달 말 일본은</span> <span class="ph">이 일도 핑계 삼아</span> <span class="ph">상하이를 공격했다.</span></p>
-    <p class="exp cap c-yoon"><span class="ph">같은 해 4월, 윤봉길은</span> <span class="ph">상하이의 공원에서 열린</span> <span class="ph">일본군의 승리 축하식 단상에</span> <span class="ph">물통 모양 폭탄을 던졌다.</span></p>
-    <p class="exp cap c-hit"><span class="ph">상하이에 와 있던</span> <span class="ph">일본군 사령관 등이</span> <span class="ph">숨지거나 크게 다쳤다.</span></p>
+    <p class="exp cap c-yoon"><span class="ph">같은 해 4월, 윤봉길은</span> <span class="ph">상하이의 공원에서 열린</span> <span class="ph">일본군의 승리 축하식 단상에</span> <span class="ph">물통 모양 폭탄을 던졌다.</span> <span class="ph">상하이에 와 있던</span> <span class="ph">일본군 사령관 등이</span> <span class="ph">숨지거나 크게 다쳤다.</span></p>
     <p class="exp cap c-china"><span class="ph">이 일 뒤 중국 정부는</span> <span class="ph">임시정부를 돕기 시작했고,</span> <span class="ph">한국 청년들이</span> <span class="ph">중국 군사 학교에서 훈련받게 했다.</span></p>
     <p class="exp cap c-end"><span class="ph">두 사람은 붙잡혀</span> <span class="ph">그해 10월과 12월,</span> <span class="ph">일본에서 사형을 당했다.</span></p>
     <aside class="memo"><p class="note-label">숨은 이야기</p><p><span class="ph">윤봉길은 그날 아침</span> <span class="ph">김구와 시계를 바꿔 찼다.</span> <span class="ph">"제 시계는 앞으로</span> <span class="ph">한 시간밖에는</span> <span class="ph">쓸 데가 없으니까요."</span> <span class="ph">(『백범일지』)</span></p></aside>

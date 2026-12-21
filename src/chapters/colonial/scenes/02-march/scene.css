@@ -1,5 +1,8 @@
-/* 장면 2 · 3·1운동: 색이 돌아오는 첫 순간. 세피아 염색지 위 먹판 군중 → 종이가 새 한지로 밝아지며 흰옷이 드러나고 →
-   선언서가 번지고 → 깃대 쥔 손과 태극기가 솟고, 빨강판 萬歲가 찍힌다. 판 어긋남 3px → 1px(아직 다 맞지는 않는다).
+/* 장면 3 · 3·1운동: 색이 돌아오는 첫 순간. 세피아 염색지 위 먹판 군중 → 종이가 새 한지로 밝아지며 흰옷이 드러나고 →
+   선언서가 번지고 → 깃대 쥔 손과 태극기가 솟고, 빨강판 萬歲가 찍힌다. 진압에 판이 탁 어긋난다.
+   뒤 절반(문화통치): 손 물결이 가라앉고 선언서 자리에 신문 한 면이 펼쳐지고, 군중이 내려간 바닥에 논·철길·부두 띠가 깔리고,
+   경찰이 늘어서고 흰옷 마을 사람 조각이 찢기고, 기사에 검은 막대와 삭제 도장이 덮이고, 쌀가마 열차가 부두로 들어오고 배가 나간다.
+   판은 끝까지 2px 어긋나 있다(식민지 장면).
    기본 상태 = 장면이 끝난 모습(쌓아 보기와 움직임 줄이기에서 이 모습이 보인다). */
 .sc-march {
   --bg: #efe6d2;
@@ -10,13 +13,38 @@
   --paper: #efe6d2;
   --plate-ink: #1f1a15;
   --plate-spot: #b9a88a;
-  --mis: 1;
+  /* 도장 인주색(삭제 도장, 산미증식계획 표) */
+  --seal: #b8342a;
+  --mis: 2;
 }
 .sc-march .art {
   container-type: size;
   --ms: min(46cqh, 27cqw); /* 萬歲 한 글자 크기 */
   /* 그림 크기 단위: 보통은 그림 높이의 1%, 세로로 긴 화면에서는 너비로 묶어 선언서·손이 화면을 덮지 않게 한다 */
   --u: min(1cqh, 0.8cqw);
+  /* 아래 띠(판 2048:348 ≈ 5.885:1)는 잘리지 않게 비율 그대로 오른쪽 아래에 붙인다. 높이는 34%까지라 아주 넓은 화면에서는
+     띠가 화면보다 좁아지고 왼쪽 끝이 흐려진다. --bu = 띠 너비의 1%. 띠 위 사물은 모두 --bu로 놓는다
+     (가까운 레일 1.2bu, 논 앞자락 2.6bu, 지평선 14bu) */
+  --bw: min(100cqw, 34cqh * 5.885);
+  --bu: calc(var(--bw) / 100);
+  --bh: calc(var(--bw) / 5.885);
+  /* 사람 줄(경찰 + 흰옷 마을 사람): 열차 지붕(7.4bu) 바로 위 논에 선다 */
+  --ch: min(17cqh, var(--bu) * 13);
+  --cb: calc(var(--bu) * 7.6);
+  --fx: calc(100cqw - var(--bw) + max(2cqw, var(--gutter)));
+  /* 신문(종이 1600:1118): 선언서가 있던 오른쪽. 제목 글 기둥(왼쪽 44vw 남짓) 오른쪽에 들어가게 너비 42%까지,
+     높이는 사람 줄 머리 위까지. 남는 높이는 위 30% : 아래 70%로 나눈다 */
+  --top: calc(env(safe-area-inset-top, 0px) + 64px);
+  --nw: min(42cqw, (100cqh - var(--top) - var(--cb) - var(--ch) * 0.86 - 1cqh) * 1.431);
+  --nh: calc(var(--nw) / 1.431);
+  --nx: calc(97cqw - var(--nw));
+  --ny: max(var(--top), (100cqh - var(--cb) - var(--ch) * 0.86 - 1cqh - var(--nh)) * 0.3);
+}
+/* 쌓아 보기: 그림 상자(높이 62svh)에 신문은 넓게 가운데 */
+.is-flat .sc-march .art {
+  --top: 56px;
+  --nw: min(88cqw, (100cqh - var(--top) - var(--cb) - var(--ch) * 0.86 - 2cqh) * 1.431);
+  --nx: calc(50cqw - var(--nw) / 2);
 }
 .sc-march .defs {
   position: absolute;
@@ -36,6 +64,12 @@
   background: radial-gradient(closest-side, rgba(255, 249, 234, 0.7), rgba(250, 236, 208, 0.24) 55%, transparent);
 }
 
+/* 끝 모습에서 걷혀 있는 앞 절반 그림: 군중 두 겹, 손 물결, 선언서, 날짜 쪽지(문화통치·경찰 박자에 가라앉는다) */
+.sc-march :is(.far, .near, .row, .decl, .date) {
+  visibility: hidden;
+  opacity: 0;
+}
+
 /* 2. 萬歲: 빨강판. 판목 먹 질감으로 찍힌 글자처럼 보이고, 별색판처럼 --mis만큼 어긋난다 */
 .sc-march .manse {
   left: 38%;
@@ -49,6 +83,8 @@
   -webkit-mask: url('../../../../assets/woodblock/ink.webp') center / 60% repeat;
   mask: url('../../../../assets/woodblock/ink.webp') center / 60% repeat;
   translate: calc(var(--mis) * 1px) calc(var(--mis) * -0.5px);
+  /* 끝 모습: 문화통치 박자에 반쯤 바랜다 */
+  opacity: 0.5;
 }
 .sc-march .manse b {
   display: inline-block;
@@ -232,7 +268,269 @@
   overflow: hidden;
 }
 
-/* 6. 진압 박자에 장면을 잠깐 누르는 막. 쌓아 보기에서는 쓰지 않는다 */
+/* 7. 아래 띠(뒤 절반) */
+.sc-march .land {
+  right: 0;
+  bottom: 0;
+  width: var(--bw);
+  height: var(--bh);
+}
+.sc-march .land > * {
+  position: absolute;
+}
+/* 띠 판: 상자 비율이 그림과 같아 잘리지 않는다. 왼쪽 끝은 종이로 흐려진다(띠가 화면보다 좁을 때 끊긴 자리가 안 보이게) */
+.sc-march .band {
+  inset: 0;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 7%);
+  mask-image: linear-gradient(to right, transparent, #000 7%);
+}
+.sc-march .band .plate.ink {
+  -webkit-mask-image: url('./img/band-ink.webp');
+  mask-image: url('./img/band-ink.webp');
+}
+.sc-march .band .plate.spot {
+  -webkit-mask-image: url('./img/band-spot.webp');
+  mask-image: url('./img/band-spot.webp');
+}
+/* 쌀가마 열차: 가까운 레일 위. 끝 모습은 띠 왼쪽 1/3 */
+.sc-march .train {
+  left: calc(var(--bu) * 4);
+  bottom: calc(var(--bu) * 1.2);
+  width: calc(var(--bu) * 34);
+  aspect-ratio: 2048 / 371;
+}
+.sc-march .train .plate.fill {
+  -webkit-mask-image: url('./img/train-body.webp');
+  mask-image: url('./img/train-body.webp');
+}
+.sc-march .train .plate.spot {
+  -webkit-mask-image: url('./img/train-spot.webp');
+  mask-image: url('./img/train-spot.webp');
+}
+.sc-march .train .plate.ink {
+  -webkit-mask-image: url('./img/train-ink.webp');
+  mask-image: url('./img/train-ink.webp');
+}
+/* 산미증식계획 표: 인주로 찍은 띠 글자. 멈춘 열차의 쌀가마 위에 찍힌다 */
+.sc-march .rice {
+  left: calc(var(--bu) * 13);
+  bottom: calc(var(--bu) * 2.4);
+  margin: 0;
+  padding: 0.35em 0.6em 0.3em 0.75em;
+  font: 900 max(10px, var(--bu) * 1.15) / 1 var(--font-hanja);
+  letter-spacing: 0.18em;
+  color: var(--seal);
+  background: rgba(239, 230, 210, 0.86);
+  border: 2px solid currentColor;
+  transform: rotate(-1.5deg);
+}
+/* 쌀 실은 배: 앞바다에서 오른쪽 화면 밖으로 반쯤 나간 자리가 끝 모습 */
+.sc-march .ship {
+  right: calc(var(--bu) * -7);
+  bottom: calc(var(--bu) * 5);
+  width: calc(var(--bu) * 19);
+  aspect-ratio: 2048 / 910;
+}
+.sc-march .bob {
+  position: absolute;
+  inset: 0;
+}
+.sc-march .ship .plate.fill {
+  -webkit-mask-image: url('./img/ship-body.webp');
+  mask-image: url('./img/ship-body.webp');
+}
+.sc-march .ship .plate.spot {
+  -webkit-mask-image: url('./img/ship-spot.webp');
+  mask-image: url('./img/ship-spot.webp');
+}
+.sc-march .ship .plate.ink {
+  -webkit-mask-image: url('./img/ship-ink.webp');
+  mask-image: url('./img/ship-ink.webp');
+}
+
+/* 8. 사람 줄: 경찰 일곱(세 가지를 돌려 쓰고 둘은 그림만 뒤집는다, 뒤로 갈수록 조금 작다) + 흰옷 마을 사람 여덟(한 장 조각) */
+.sc-march .folk {
+  left: var(--fx);
+  bottom: var(--cb);
+  height: var(--ch);
+  display: flex;
+  align-items: flex-end;
+  gap: calc(var(--bu) * 3);
+}
+.sc-march .police {
+  height: 100%;
+  display: flex;
+  align-items: flex-end;
+}
+.sc-march .cop {
+  height: 100%;
+  margin-right: calc(var(--ch) * -0.04);
+  background: center bottom / contain no-repeat;
+  filter: drop-shadow(1px 2px 1px rgba(0, 0, 0, 0.45));
+}
+.sc-march .cop:nth-child(2) { height: 96%; }
+.sc-march .cop:nth-child(3) { height: 93%; }
+.sc-march .cop:nth-child(4) { height: 90%; }
+.sc-march .cop:nth-child(5) { height: 87%; }
+.sc-march .cop:nth-child(6) { height: 84%; }
+.sc-march .cop:nth-child(7) { height: 81%; }
+.sc-march .c1 {
+  aspect-ratio: 469 / 900;
+  background-image: url('./img/police1.webp');
+}
+.sc-march .c2 {
+  aspect-ratio: 329 / 900;
+  background-image: url('./img/police2.webp');
+}
+.sc-march .c3 {
+  aspect-ratio: 306 / 900;
+  background-image: url('./img/police3.webp');
+}
+.sc-march .cop.flip {
+  transform: scaleX(-1);
+}
+/* 마을 사람 조각: 같은 그림 두 벌을 들쭉날쭉한 찢긴 선(둘째·셋째 사이, 조각 너비의 약 27.6%)으로 나눠 잘라 겹쳐 둔다.
+   그림자는 바깥 상자(.half), 자르기는 안쪽(i)에 걸어야 찢긴 가장자리에도 그림자가 진다 */
+.sc-march .crowd {
+  position: relative;
+  height: 100%;
+  aspect-ratio: 1400 / 703;
+}
+.sc-march .half {
+  position: absolute;
+  inset: 0;
+  filter: drop-shadow(1px 2px 1px rgba(0, 0, 0, 0.42));
+}
+.sc-march .half i {
+  position: absolute;
+  inset: 0;
+  background: url('./img/crowd.webp') center / 100% 100% no-repeat;
+}
+.sc-march .half.l i {
+  clip-path: polygon(0 0, 27.6% 0, 26.9% 9%, 28.3% 17%, 27.1% 26%, 28.5% 35%, 27% 44%, 28.2% 53%, 26.8% 62%, 28.1% 71%, 26.9% 80%, 28.4% 89%, 27.3% 95%, 28% 100%, 0 100%);
+}
+.sc-march .half.r i {
+  clip-path: polygon(27.6% 0, 100% 0, 100% 100%, 28% 100%, 27.3% 95%, 28.4% 89%, 26.9% 80%, 28.1% 71%, 26.8% 62%, 28.2% 53%, 27% 44%, 28.5% 35%, 27.1% 26%, 28.3% 17%, 26.9% 9%);
+}
+/* 끝 모습: 찢겨 벌어진 두 조각. 작은 조각(둘)은 경찰 쪽으로 끌려가 기울고, 큰 조각은 조금 물러선다 */
+.sc-march .half.l {
+  transform: translateX(-11%) rotate(-4deg);
+  transform-origin: 14% 100%;
+}
+.sc-march .half.r {
+  transform: translateX(2.5%) rotate(1.2deg);
+  transform-origin: 64% 100%;
+}
+
+/* 9. 신문 한 면(뒤 절반): 선언서 자리. 안쪽은 신문 너비 기준 %와 cqw로 놓는다
+   (cqi는 세로쓰기 글자에서 신문 높이 쪽 축을 찾다가 화면 높이로 잡혀서 쓰지 않는다) */
+.sc-march .news {
+  left: var(--nx);
+  top: var(--ny);
+  width: var(--nw);
+  aspect-ratio: 1600 / 1118;
+  container-type: inline-size;
+  background: url('./img/paper.webp') center / 100% 100% no-repeat;
+  filter: drop-shadow(0 2px 2px rgba(40, 28, 16, 0.35)) drop-shadow(0 14px 22px rgba(40, 28, 16, 0.22));
+}
+.sc-march .news > * {
+  position: absolute;
+}
+/* 제호: 오른쪽 위 세로쓰기 상자 + 날짜 */
+.sc-march .mast {
+  right: 5%;
+  top: 6%;
+  width: 11%;
+  height: 33%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.2cqw 0 1cqw;
+  border: 0.45cqw double var(--fg);
+  box-sizing: border-box;
+  color: var(--fg);
+}
+.sc-march .mast b {
+  font: 900 5.6cqw / 1 var(--font-hanja);
+  writing-mode: vertical-rl;
+  letter-spacing: 0.08em;
+}
+.sc-march .mast span {
+  font: 500 1.5cqw / 1 var(--font-mono);
+  letter-spacing: 0.1em;
+}
+/* 머리기사 자리의 굵은 줄 */
+.sc-march .hl {
+  right: 19%;
+  top: var(--y);
+  width: var(--w);
+  height: 6%;
+  background: repeating-linear-gradient(90deg, rgba(31, 26, 21, 0.78) 0 2.6cqw, transparent 2.6cqw 3.2cqw);
+}
+.sc-march .rule {
+  left: 5%;
+  right: 5%;
+  top: 42.5%;
+  height: 0.5cqw;
+  border-top: 0.2cqw solid var(--fg);
+  border-bottom: 0.2cqw solid var(--fg);
+  box-sizing: border-box;
+}
+/* 기사 단: 세로쓰기 글줄을 가는 회색 세로줄로. 굵은 줄 묶음(b)은 작은 제목 */
+.sc-march .tier {
+  left: 5%;
+  right: 5%;
+  top: var(--y);
+  height: var(--h);
+  background:
+    linear-gradient(transparent 31%, rgba(239, 230, 210, 0.95) 31% 34%, transparent 34% 70%, rgba(239, 230, 210, 0.95) 70% 73%, transparent 73%),
+    repeating-linear-gradient(90deg, rgba(60, 50, 40, 0.6) 0 0.4cqw, transparent 0.4cqw 1.1cqw);
+  /* 글줄을 글자 칸으로 끊는다 */
+  -webkit-mask: repeating-linear-gradient(180deg, #000 0 0.4cqw, transparent 0.4cqw 0.56cqw);
+  mask: repeating-linear-gradient(180deg, #000 0 0.4cqw, transparent 0.4cqw 0.56cqw);
+}
+.sc-march .tier b {
+  position: absolute;
+  left: var(--x);
+  top: 0;
+  width: 4.2%;
+  height: 58%;
+  background: repeating-linear-gradient(90deg, rgba(31, 26, 21, 0.9) 0 1.1cqw, transparent 1.1cqw 1.6cqw);
+}
+/* 검열로 지운 기사: 판목 먹 질감의 검은 막대 */
+.sc-march .ban {
+  left: var(--x);
+  top: var(--y);
+  width: var(--w);
+  height: var(--h);
+  background: #17130f;
+  -webkit-mask: url('../../../../assets/woodblock/ink.webp') center / cover;
+  mask: url('../../../../assets/woodblock/ink.webp') center / cover;
+}
+/* 삭제 도장: 공통 네모 도장 테두리 + 인주 글자 */
+.sc-march .stamp {
+  display: grid;
+  place-items: center;
+  width: 9cqw;
+  height: 9cqw;
+  margin: -4.5cqw 0 0 -4.5cqw;
+  color: var(--seal);
+  font: 900 3.4cqw / 1 var(--font-hanja);
+  writing-mode: vertical-rl;
+  letter-spacing: 0.1em;
+  transform: rotate(var(--r));
+}
+.sc-march .stamp::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: currentColor;
+  -webkit-mask: url('../../../../assets/woodblock/seal-square.webp') center / 100% 100% no-repeat;
+  mask: url('../../../../assets/woodblock/seal-square.webp') center / 100% 100% no-repeat;
+}
+
+/* 10. 진압 박자에 장면을 잠깐 누르는 막. 쌓아 보기에서는 쓰지 않는다 */
 .sc-march .shade {
   inset: 0;
   background: #1a130d;
@@ -245,49 +543,39 @@
 
 /* ───────── 글(문장 쪽지 방식, 공통 규칙은 base.css의 .txt.story) ─────────
    밝은 한지 장면이라 제목은 먹색 글씨에 흐린 종이 번짐을 깐다(첫 박자의 계기 문장만 어두운 세피아 위라 공통 기본값).
-   제목은 왼쪽 위, 숨은 이야기는 선언서 왼쪽, 번진 운동·진압 문장은 제목 아래, 만세 버튼은 왼쪽 아래. */
-.is-pinned .sc-march .head {
+   제목은 왼쪽 위, 쪽지·숨은 이야기·잇는 말은 제목 아래 왼쪽 같은 자리에 하나씩(앞 것이 빠진 뒤) 붙는다.
+   오른쪽은 선언서→신문, 아래는 군중→띠·사람 줄이라 글 기둥과 겹치지 않는다. 만세 버튼은 왼쪽 아래. */
+.is-pinned .sc-march :is(.head, .hook) {
   text-shadow: 0 0 16px rgba(239, 230, 210, 0.95);
 }
-.is-pinned .sc-march .head::before {
+.is-pinned .sc-march :is(.head, .hook)::before {
   background: radial-gradient(closest-side, rgba(239, 230, 210, 0.88), rgba(239, 230, 210, 0.5) 60%, transparent);
 }
 .is-pinned .sc-march .cause {
   color: #efe6d2;
 }
-/* 숨은 이야기: 선언서 바로 왼쪽(선언서 너비 ≈ 31.6 × --u, 그림 상자 = 화면이라 vh/vw로 같다).
-   제목 아래로는 올라오지 않게 바닥값을 둔다(이 박자에는 쪽지 묶음이 아직 없다) */
-.is-pinned .sc-march .memo {
-  right: calc(4% + 31.6 * min(1vh, 0.8vw) + 2vw);
-  top: max(16%, calc(env(safe-area-inset-top, 0px) + 72px + 40px + 0.9 * clamp(56px, 6.4vw, 96px) + 4.1 * clamp(21px, 2.15vw, 31px)));
-  width: min(19rem, 26vw);
-  transform: rotate(-1deg);
-}
-/* 번진 운동 문장, 진압·목소리 문장 묶음: 제목(사건 세 줄까지) 아래 왼쪽 */
-.is-pinned .sc-march .c-spread,
-.is-pinned .sc-march .pair {
+/* 쪽지 자리: 제목(사건 세 줄까지) 아래 왼쪽 */
+.is-pinned .sc-march :is(.cap, .memo, .hook) {
   left: max(6vw, var(--gutter));
   top: max(42%, calc(env(safe-area-inset-top, 0px) + 72px + 40px + 0.9 * clamp(56px, 6.4vw, 96px) + 4.1 * clamp(21px, 2.15vw, 31px)));
   width: min(24rem, 32vw);
 }
-.is-pinned .sc-march .c-spread {
-  transform: rotate(-0.6deg);
-}
-.is-pinned .sc-march .c-suppress {
-  transform: rotate(0.5deg);
-}
-.is-pinned .sc-march .pair .hook {
-  position: static;
+.is-pinned .sc-march .c-spread { transform: rotate(-0.6deg); }
+.is-pinned .sc-march .c-suppress { transform: rotate(0.5deg); }
+.is-pinned .sc-march .c-culture { transform: rotate(-0.5deg); }
+.is-pinned .sc-march .c-police { transform: rotate(0.4deg); }
+.is-pinned .sc-march .c-press { transform: rotate(-0.4deg); }
+.is-pinned .sc-march .c-rice { transform: rotate(0.5deg); }
+.is-pinned .sc-march .memo { transform: rotate(-1deg); }
+/* 잇는 말: 쪽지 자리에 종이 번짐 위 붉은 먹 글씨로(아래 가운데는 띠·사람 줄 자리) */
+.is-pinned .sc-march .hook {
+  right: auto;
+  bottom: auto;
   max-width: none;
   margin: 0;
-  font: 500 clamp(16.5px, 1.35vw, 20px) / 1.62 var(--font-body);
+  font: 500 clamp(18px, 1.7vw, 26px) / 1.45 var(--font-display);
   color: #7e211b;
   text-align: left;
-  text-shadow: none;
-  transform: rotate(-0.4deg);
-}
-.is-pinned .sc-march .pair .hook::before {
-  content: none;
 }
 /* 만세 버튼: 왼쪽 아래, 손 물결 앞. 글 층은 누를 수 없게 막아 두었으니 버튼만 연다 */
 .is-pinned .sc-march .play {
@@ -374,7 +662,7 @@
 }
 
 /* 세로가 낮은 화면(예: 1440x560): 제목이 화면 높이의 반을 차지하므로 손 물결을 낮추고 줄이고,
-   만세 버튼은 쪽지 묶음과 겹치지 않게 그 오른쪽 아래로 옮긴다 */
+   만세 버튼은 쪽지와 겹치지 않게 그 오른쪽 아래로 옮긴다 */
 @media (max-height: 700px) {
   .sc-march .row.mid {
     bottom: 14%;
@@ -384,5 +672,9 @@
   }
   .is-pinned .sc-march .play {
     left: calc(max(6vw, var(--gutter)) + min(24rem, 32vw) + 2vw);
+  }
+  /* 쪽지 기둥이 사람 줄 높이까지 내려오므로 사람 줄을 글 기둥 오른쪽으로 비킨다(고정 무대라 그림 상자 = 화면) */
+  .is-pinned .sc-march .art {
+    --fx: max(100cqw - var(--bw) + max(2cqw, var(--gutter)), max(6vw, var(--gutter)) + min(24rem, 32vw) + 2vw);
   }
 }
