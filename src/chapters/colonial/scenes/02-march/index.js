@@ -13,8 +13,8 @@ export default {
   play(el, gsap) {
     const q = (s) => el.querySelector(s);
     const qa = (s) => el.querySelectorAll(s);
-    const [cause, head, spread, suppress, culture, police, press, rice, memo, hook, card] = [
-      '.cause', '.head', '.c-spread', '.c-suppress', '.c-culture', '.c-police', '.c-press', '.c-rice', '.memo', '.hook', '.play',
+    const [cause, head, spread, suppress, culture, police, rice, memo, hook, card] = [
+      '.cause', '.head', '.c-spread', '.c-suppress', '.c-culture', '.c-police', '.c-rice', '.memo', '.hook', '.play',
     ].map(q);
     // 쾅 찍기: 크게 떠 있다가 기울어진 채 내려앉는다
     const slam = (n, from = 2.4) =>
@@ -63,24 +63,27 @@ export default {
             .fromTo(qa('.row.front .u'), { yPercent: 110 }, { yPercent: 0, duration: 1.2, ease: 'expo.out', stagger: 0.14 }, 0.7)
             .fromTo(qa('.row.front .cl'), { scaleX: 0.12, transformOrigin: '0% 50%' }, { scaleX: 1, duration: 0.6, ease: 'back.out(1.6)', stagger: 0.14 }, 1)
             .add(printIn(gsap, [q('.manse')], { from: 'top', duration: 0.9 }), 0.8)
-            .fromTo(el, { '--mis': 3 }, { '--mis': 1, duration: 0.9, ease: 'power2.inOut' }, 0.8)
-            .fromTo(card, { autoAlpha: 0, y: 14 }, { autoAlpha: 1, y: 0, duration: 0.4, ease: 'power2.out' }, 1.2),
+            .fromTo(el, { '--mis': 3 }, { '--mis': 1, duration: 0.9, ease: 'power2.inOut' }, 0.8),
       },
-      // 4. 총칼로 진압: 판이 탁 어긋나고 장면이 잠깐 어두워진다 · 진압과 통치 방식을 바꾼 문장
+      // 4. 체험 카드(만세 부르기). 번진 쪽지와 함께 떠 있고, 눌러 볼 수 있게 스크롤을 조금 더 머문다
+      { say: card, act: () => gsap.timeline().to({}, { duration: 2.2 }) },
+      // 5. 숨은 이야기(유관순). 그림은 만세가 번진 그대로 두고, 카드는 여기서 빠진다
+      { say: memo, off: [spread, card] },
+      // 6. 총칼로 진압: 판이 탁 어긋나고 장면이 잠깐 어두워진다 · 진압 문장
       {
         say: suppress,
-        off: [spread],
+        off: [memo],
         act: () =>
           gsap
             .timeline()
             .fromTo(el, { '--mis': 1 }, { '--mis': 5, duration: 0.25, ease: 'power4.out', immediateRender: false }, 0)
             .fromTo(q('.shade'), { opacity: 0 }, { opacity: 0.2, duration: 0.4, ease: 'power2.out', immediateRender: false }, 0),
       },
-      // 5. 판이 2px로 돌아오고 막이 조금 걷힌다. 萬歲가 바래고 손 물결이 가라앉고, 선언서·날짜 쪽지가 위로 걷힌 자리에
-      //    신문 한 면이 오른쪽부터 펼쳐져 제호·머리기사·기사 단이 찍힌다 · 문화통치 문장(만세 카드는 여기서 빠진다)
+      // 7. 판이 2px로 돌아오고 막이 조금 걷힌다. 萬歲가 바래고 손 물결이 가라앉고, 선언서·날짜 쪽지가 위로 걷힌 자리에
+      //    신문 한 면이 오른쪽부터 펼쳐져 제호·머리기사·기사 단이 찍힌다 · 문화통치 문장
       {
         say: culture,
-        off: [suppress, card],
+        off: [suppress],
         act: () =>
           gsap
             .timeline()
@@ -96,8 +99,9 @@ export default {
             .fromTo(q('.rule'), { scaleX: 0, transformOrigin: '100% 50%' }, { scaleX: 1, duration: 0.5, ease: 'power2.out' }, 1.2)
             .fromTo(qa('.hl, .tier'), { clipPath: 'inset(0% 0% 0% 100%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 0.6, ease: 'power2.inOut', stagger: 0.2 }, 1.3),
       },
-      // 6. 앞줄 군중이 내려가고 그 자리에 논·철길·부두 띠가 찍히고 앞바다에 배가 뜬다. 흰옷 마을 사람들 옆으로 경찰이 늘어서고,
-      //    마을 사람 조각이 둘째·셋째 사이에서 찢겨 작은 조각이 경찰 쪽으로 기운다 · 경찰을 늘리고 갈라놓은 문장
+      // 8. 앞줄 군중이 내려가고 그 자리에 논·철길·부두 띠가 찍히고 앞바다에 배가 뜬다. 흰옷 마을 사람들 옆으로 경찰이 늘어서고,
+      //    마을 사람 조각이 둘째·셋째 사이에서 찢겨 작은 조각이 경찰 쪽으로 기운다. 이어서 신문 기사 위로 검은 막대가 덮이고
+      //    빨강 삭제 도장이 찍힌다(萬歲의 빨강이 삭제의 빨강으로) · 경찰을 늘리고 갈라놓고 기사를 지운 문장
       //    (찢긴 조각의 끝 모습은 CSS의 transform이라 x는 0으로 못 박고 xPercent·회전만 움직인다)
       {
         say: police,
@@ -113,22 +117,16 @@ export default {
             .fromTo(qa('.cop'), { autoAlpha: 0, yPercent: 14 }, { autoAlpha: 1, yPercent: 0, duration: 0.4, ease: 'back.out(1.6)', stagger: 0.1 }, 0.95)
             .fromTo(qa('.half'), { y: 0 }, { y: -3, duration: 0.08, ease: 'power1.out', yoyo: true, repeat: 3 }, 1.75)
             .fromTo(q('.half.l'), { x: 0, xPercent: 0, rotation: 0 }, { x: 0, xPercent: -11, rotation: -4, duration: 0.8, ease: 'power3.out' }, 2)
-            .fromTo(q('.half.r'), { x: 0, xPercent: 0, rotation: 0 }, { x: 0, xPercent: 2.5, rotation: 1.2, duration: 0.8, ease: 'power3.out' }, 2)),
+            .fromTo(q('.half.r'), { x: 0, xPercent: 0, rotation: 0 }, { x: 0, xPercent: 2.5, rotation: 1.2, duration: 0.8, ease: 'power3.out' }, 2)
+            .fromTo(qa('.ban'), { scaleY: 0, transformOrigin: '50% 0%' }, { scaleY: 1, duration: 0.22, ease: 'power4.in', stagger: 0.25 }, 2.6)
+            .add(slam(qa('.stamp')), 3.2)
+            // 도장까지 다 찍힌 뒤에 쪽지가 빠지게 조금 머문다
+            .to({}, { duration: 1 })),
       },
-      // 7. 기사 단 위로 검은 막대가 덮이고 빨강 삭제 도장이 찍힌다(萬歲의 빨강이 삭제의 빨강으로) · 한글 신문과 검열 문장
-      {
-        say: press,
-        off: [police],
-        act: () =>
-          gsap
-            .timeline()
-            .fromTo(qa('.ban'), { scaleY: 0, transformOrigin: '50% 0%' }, { scaleY: 1, duration: 0.22, ease: 'power4.in', stagger: 0.25 }, 0)
-            .add(slam(qa('.stamp')), 0.6),
-      },
-      // 8. 쌀가마 열차가 왼쪽에서 부두로 들어오고, 산미증식계획 표가 찍히고, 배가 바다로 나간다 · 쌀이 빠져나간 문장
+      // 9. 쌀가마 열차가 왼쪽에서 부두로 들어오고, 산미증식계획 표가 찍히고, 배가 바다로 나간다 · 쌀이 빠져나간 문장
       {
         say: rice,
-        off: [press],
+        off: [police],
         act: () =>
           gsap
             .timeline()
@@ -136,18 +134,20 @@ export default {
             .fromTo(q('.rice'), { autoAlpha: 0, scale: 1.6 }, { autoAlpha: 1, scale: 1, duration: 0.3, ease: 'power4.in' }, 0.9)
             .fromTo(q('.ship'), { xPercent: -45 }, { xPercent: 0, duration: 1.1, ease: 'power2.in' }, 1.2),
       },
-      // 9. 숨은 이야기(유관순)
-      { say: memo, off: [rice] },
-      // 10. 막이 걷혀 종이가 다시 밝아지고, 萬歲의 울림이 신문 위로 번져 나간다 · 독립운동의 중심을 만들자는 목소리(다음 장면 임시정부로)
+      // 10. 다시 1919년 봄: 막과 신문·열차·배·사람 줄이 걷히고 논과 바다는 옅게 물러난다. 바랬던 萬歲가 다시 진해지며 울림이 번져 나간다
+      //     · 독립운동의 중심을 만들자는 목소리(다음 장면 임시정부로)
       {
         say: hook,
-        off: [memo],
+        off: [rice],
         act: () =>
           gsap
             .timeline()
             .fromTo(q('.shade'), { opacity: 0.15 }, { opacity: 0, duration: 0.6, ease: 'none', immediateRender: false }, 0)
-            .fromTo(qa('.ring'), { autoAlpha: 0, scale: 0.25 }, { autoAlpha: 1, scale: 1.7, duration: 1, ease: 'power2.out', stagger: 0.4 }, 0.1)
-            .fromTo(qa('.ring i'), { opacity: 1 }, { opacity: 0, duration: 1, ease: 'power2.in', stagger: 0.4 }, 0.1),
+            .fromTo(qa('.news, .train, .rice, .ship, .folk'), { autoAlpha: 1 }, { autoAlpha: 0, duration: 0.6, ease: 'none', immediateRender: false }, 0)
+            .fromTo(q('.band'), { opacity: 1 }, { opacity: 0.3, duration: 0.9, ease: 'none', immediateRender: false }, 0)
+            .fromTo(q('.manse'), { opacity: 0.5 }, { opacity: 1, duration: 0.9, ease: 'power1.inOut', immediateRender: false }, 0.4)
+            .fromTo(qa('.ring'), { autoAlpha: 0, scale: 0.25 }, { autoAlpha: 1, scale: 1.7, duration: 1, ease: 'power2.out', stagger: 0.4 }, 0.6)
+            .fromTo(qa('.ring i'), { opacity: 1 }, { opacity: 0, duration: 1, ease: 'power2.in', stagger: 0.4 }, 0.6),
       },
     ]);
 

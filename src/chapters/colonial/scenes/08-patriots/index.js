@@ -13,8 +13,8 @@ export default {
   play(el, gsap) {
     const q = (s) => el.querySelector(s);
     const qa = (s) => el.querySelectorAll(s);
-    const [cause, head, name, gov, change, alone, kim, lee, yoon, china, end, memo, hook] = [
-      '.cause', '.head', '.c-name', '.c-gov', '.c-change', '.c-alone', '.c-kim', '.c-lee', '.c-yoon', '.c-china', '.c-end', '.memo', '.hook',
+    const [cause, head, name, gov, alone, kim, head2, lee, memo, yoon, china, end, hook] = [
+      '.cause', '.head', '.c-name', '.c-gov', '.c-alone', '.c-kim', '.head2', '.c-lee', '.memo', '.c-yoon', '.c-china', '.c-end', '.hook',
     ].map(q);
     const win = q('.window');
     const street = q('.street');
@@ -64,20 +64,10 @@ export default {
             .fromTo(qa('.smoke path'), { strokeDashoffset: 1, autoAlpha: 0 }, { strokeDashoffset: 0, autoAlpha: 1, duration: 1.1, ease: 'sine.out', stagger: 0.2 }, 1.1)
             .fromTo(q('.stag small'), { autoAlpha: 0, scale: 1.8 }, { autoAlpha: 1, scale: 1, duration: 0.3, ease: 'power4.in' }, 1.1),
       },
-      // 5. 거리가 조금 흐려지고, 창 아래로 군사 학교로 가는 젊은이들이 줄지어 지나간다 · 실패와 새 준비
-      {
-        say: change,
-        off: [gov],
-        act: () =>
-          gsap
-            .timeline()
-            .fromTo(qa('.street > .plate'), { opacity: 1 }, { opacity: 0.55, duration: 0.6, ease: 'none', ...later }, 0)
-            .fromTo(q('.cadets'), { autoAlpha: 0, xPercent: 45 }, { autoAlpha: 1, xPercent: 0, duration: 1.3, ease: 'power2.out' }, 0.1),
-      },
-      // 6. 거리 판이 걷히고 빈 판화만 남는다. 시계 위 등불이 처음 켜지고 시계가 또렷해진다 · 홀로 버틴 임시정부
+      // 5. 첫 제목과 거리 판이 걷히고 빈 판화만 남는다. 시계 위 등불이 처음 켜지고 시계가 또렷해진다 · 홀로 버틴 임시정부
       {
         say: alone,
-        off: [change],
+        off: [gov, head],
         act: () =>
           gsap
             .timeline()
@@ -85,7 +75,7 @@ export default {
             .fromTo(q('.lamp'), { autoAlpha: 0 }, { autoAlpha: 0.7, duration: 1, ease: 'power1.inOut' }, 0.3)
             .fromTo(q('.watches'), { autoAlpha: 0.25 }, { autoAlpha: 1, duration: 1, ease: 'power1.inOut', ...later }, 0.3),
       },
-      // 7. 義烈團 도장이 흐려지며 왼쪽으로 비켜 서고, 그 자리에 韓人愛國團 도장이 찍힌다(두 도장이 나란히 = 한 줄기) · 한인애국단
+      // 6. 義烈團 도장이 흐려지며 왼쪽으로 비켜 서고, 그 자리에 韓人愛國團 도장이 찍힌다(두 도장이 나란히 = 한 줄기) · 한인애국단
       {
         say: kim,
         off: [alone],
@@ -95,6 +85,8 @@ export default {
             .fromTo(q('.s-uiyeol'), { autoAlpha: 1, xPercent: 115 }, { autoAlpha: 0.65, xPercent: 0, duration: 0.6, ease: 'power3.inOut', ...later }, 0)
             .fromTo(q('.s-han'), { autoAlpha: 0, scale: 1.8, transformOrigin: '50% 50%' }, { autoAlpha: 1, scale: 1, duration: 0.35, ease: 'power4.in' }, 0.55),
       },
+      // 7. 둘째 제목(연도와 사건)이 첫 제목 자리에 뜬다 · 1932년
+      { say: head2 },
       // 8. 도쿄 판이 찍히고, 행렬 위에서 빛 고리가 퍼진다 · 이봉창
       {
         say: lee,
@@ -107,35 +99,36 @@ export default {
             .fromTo(q('.t-tokyo'), { autoAlpha: 0, y: -6 }, { autoAlpha: 1, y: 0, duration: 0.4, ease: 'power2.out', ...later }, 0.7)
             .add(flash(q('.b-tokyo')), 1.1),
       },
-      // 9. 도쿄 판이 걷히고 상하이 판이 찍힌다. 단상 위에서 빛 고리가 퍼지고 판화가 흔들린다 · 윤봉길
+      // 9. 도쿄 판이 걷혀 빈 판화만 남고, 시계 둘이 한 번 부풀며 등불이 가장 밝아진다 · 바꿔 찬 시계
       {
-        say: yoon,
+        say: memo,
         off: [lee],
         act: () =>
           gsap
             .timeline()
             .fromTo(qa('.tokyo, .t-tokyo'), { autoAlpha: 1 }, { autoAlpha: 0, duration: 0.5, ease: 'none', ...later }, 0)
-            .fromTo(q('.shanghai'), { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.01, ...later }, 0.4)
-            .add(printIn(gsap, qa('.shanghai > .plate'), { from: 'right', duration: 1, gap: 0.1 }), 0.4)
-            .fromTo(q('.t-shanghai'), { autoAlpha: 0, y: -6 }, { autoAlpha: 1, y: 0, duration: 0.4, ease: 'power2.out', ...later }, 1.1)
-            .add(flash(q('.b-shanghai')), 1.5)
-            .fromTo(win, { x: 0 }, { keyframes: { x: [0, -8, 7, -5, 3, 0] }, duration: 0.5, ease: 'none' }, 2.1),
-      },
-      // 10. 韓人愛國團 도장이 한 번 부푼다 · 중국 정부의 도움
-      { say: china, off: [yoon], act: () => puff(q('.s-han')) },
-      // 11. 판화가 흐려진다 · 두 사람의 죽음
-      { say: end, off: [china], act: () => gsap.fromTo(win, { autoAlpha: 1 }, { autoAlpha: 0.38, duration: 0.8, ease: 'power1.inOut', ...later }) },
-      // 12. 시계 둘이 한 번 부풀고 등불이 가장 밝아진다 · 바꿔 찬 시계
-      {
-        say: memo,
-        off: [end],
-        act: () =>
-          gsap
-            .timeline()
             .fromTo(q('.lamp'), { autoAlpha: 0.7 }, { autoAlpha: 1, duration: 0.8, ease: 'sine.inOut', ...later }, 0)
             .fromTo(q('.watches'), { scale: 1, transformOrigin: '50% 60%' }, { scale: 1.05, duration: 0.6, ease: 'sine.inOut', yoyo: true, repeat: 1 }, 0),
       },
-      { say: hook, off: [memo] },
+      // 10. 상하이 판이 찍힌다. 단상 위에서 빛 고리가 퍼지고 판화가 흔들린다 · 윤봉길
+      {
+        say: yoon,
+        off: [memo],
+        act: () =>
+          gsap
+            .timeline()
+            .fromTo(q('.shanghai'), { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.01, ...later }, 0)
+            .add(printIn(gsap, qa('.shanghai > .plate'), { from: 'right', duration: 1, gap: 0.1 }), 0)
+            .fromTo(q('.t-shanghai'), { autoAlpha: 0, y: -6 }, { autoAlpha: 1, y: 0, duration: 0.4, ease: 'power2.out', ...later }, 0.7)
+            .add(flash(q('.b-shanghai')), 1.1)
+            .fromTo(win, { x: 0 }, { keyframes: { x: [0, -8, 7, -5, 3, 0] }, duration: 0.5, ease: 'none' }, 1.7),
+      },
+      // 11. 韓人愛國團 도장이 한 번 부푼다 · 중국 정부의 도움
+      { say: china, off: [yoon], act: () => puff(q('.s-han')) },
+      // 12. 판화가 흐려진다 · 두 사람의 죽음
+      { say: end, off: [china], act: () => gsap.fromTo(win, { autoAlpha: 1 }, { autoAlpha: 0.38, duration: 0.8, ease: 'power1.inOut', ...later }) },
+      // 13. 잇는 말
+      { say: hook, off: [end] },
     ]);
     // 시차: 거리 판은 걸려 있는 동안 아주 느리게 오른쪽으로 흘러 총독부 옆 거리를 조금 더 보여 준다
     t.fromTo(street, { xPercent: 0 }, { xPercent: -6, duration: t.duration() * 0.45, ease: 'sine.inOut' }, 0);

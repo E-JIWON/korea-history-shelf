@@ -1,7 +1,8 @@
 /* 장면 6 · 봉오동·청산리 전투: 해질녘 만주의 겹겹 능선 판화가 찍히고, 독립군 행렬이 앞 숲 능선을 따라 행군하고,
-   일본군 행렬이 골짜기로 들어오면 숲 곳곳에서 총구 불빛이 번쩍인다. 청산리 박자에 밤이 되고, 간도참변 박자에
-   골짜기 어귀 마을이 조용히 어두워진다. 판은 3px 어긋나 있다(식민지 장면).
-   기본 상태 = 장면이 끝난 모습(밤, 어두워진 마을, 먼 곳으로 떠나는 행렬). */
+   독립군이 숲에 숨은 뒤 일본군 행렬이 골짜기로 들어오면 숲 곳곳에서 총구 불빛이 번쩍이고 일본군이 물러난다.
+   청산리 박자에 밤이 되고, 간도참변 박자에 군인이 모두 사라진 채 골짜기 어귀 마을이 조용히 어두워진다. 판은 3px 어긋나 있다(식민지 장면).
+   기본 상태 = 장면이 끝난 모습(밤, 어두워진 마을, 먼 곳으로 떠나는 행렬, 일본군 없음).
+   지도만 다르다: 고정 무대에서는 간도참변 박자에 사라지지만, 쌓아 보기에서는 지명을 읽게 남겨 둔다. */
 .sc-army {
   --bg: #2a352c;
   --fg: #ece9de;
@@ -61,7 +62,7 @@
   width: 20%;
   aspect-ratio: 1400 / 665;
   transform-origin: 0% 100%;
-  transform: translateX(-20%) scale(0.8);
+  transform: translateX(-8%) scale(0.6);
   opacity: 0.6;
 }
 .sc-army .column i {
@@ -72,11 +73,13 @@
   transform-origin: 0% 100%;
   transform: rotate(-2deg);
 }
-/* 일본군 행렬: 가운데 회색 골짜기 길(e1), 훈춘 사건 뒤 더 먼 능선에 둘째 행렬(e2) */
+/* 일본군 행렬: 가운데 회색 골짜기 길(e1), 훈춘 사건 뒤 더 먼 능선에 둘째 행렬(e2). 끝 모습에서는 둘 다 없다 */
 .sc-army .enemy {
   aspect-ratio: 1400 / 462;
   background: url('./img/enemy.webp') center / contain no-repeat;
   filter: drop-shadow(1px 2px 1px rgba(0, 0, 0, 0.5));
+  opacity: 0;
+  visibility: hidden;
 }
 .sc-army .e1 {
   left: 53%;
@@ -87,7 +90,6 @@
   left: 64%;
   bottom: 52%;
   width: 11%;
-  opacity: 0.85;
 }
 /* 간도 마을: 오른쪽 아래 골짜기 어귀. 끝 모습은 불빛이 꺼진 듯 어두운 마을과 가는 연기 */
 .sc-army .village {
@@ -95,8 +97,8 @@
   bottom: 0;
   width: 42%;
   aspect-ratio: 2048 / 416;
-  --paper: #3c443d;
-  --plate-spot: #2c332d;
+  --paper: #869384;
+  --plate-spot: #5b675a;
 }
 .sc-army .village .plate {
   -webkit-mask-size: 100% 100%;
@@ -125,11 +127,11 @@
 .sc-army .smoke path {
   fill: none;
   stroke: rgba(205, 210, 198, 0.42);
-  stroke-width: 2px;
+  /* viewBox 단위(가로로 약 5배 늘어남). non-scaling-stroke를 쓰면 pathLength가 듣지 않아 선이 토막 난다 */
+  stroke-width: 0.45;
   stroke-linecap: round;
   stroke-dasharray: 1;
   stroke-dashoffset: 0;
-  vector-effect: non-scaling-stroke;
 }
 /* 낮게 깔린 안개 띠(ambient로 천천히 흐른다) */
 .sc-army .fog {

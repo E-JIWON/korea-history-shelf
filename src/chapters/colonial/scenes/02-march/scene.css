@@ -2,8 +2,9 @@
    선언서가 번지고 → 깃대 쥔 손과 태극기가 솟고, 빨강판 萬歲가 찍힌다. 진압에 판이 탁 어긋난다.
    뒤 절반(문화통치): 손 물결이 가라앉고 선언서 자리에 신문 한 면이 펼쳐지고, 군중이 내려간 바닥에 논·철길·부두 띠가 깔리고,
    경찰이 늘어서고 흰옷 마을 사람 조각이 찢기고, 기사에 검은 막대와 삭제 도장이 덮이고, 쌀가마 열차가 부두로 들어오고 배가 나간다.
-   판은 끝까지 2px 어긋나 있다(식민지 장면).
-   기본 상태 = 장면이 끝난 모습(쌓아 보기와 움직임 줄이기에서 이 모습이 보인다). */
+   끝말에서 신문·열차·배·사람 줄이 걷히고 바랬던 萬歲가 다시 진해진다. 판은 끝까지 2px 어긋나 있다(식민지 장면).
+   기본 상태 = 쌓아 보기와 움직임 줄이기에서 보이는 한 장면. 글을 한꺼번에 읽는 화면이라, 끝말에서 걷히는
+   신문·띠·사람 줄을 여기서는 남겨 둔다(고정 무대의 끝 모습은 index.js의 마지막 박자가 만든다). */
 .sc-march {
   --bg: #efe6d2;
   --fg: #221a14;
@@ -83,8 +84,6 @@
   -webkit-mask: url('../../../../assets/woodblock/ink.webp') center / 60% repeat;
   mask: url('../../../../assets/woodblock/ink.webp') center / 60% repeat;
   translate: calc(var(--mis) * 1px) calc(var(--mis) * -0.5px);
-  /* 끝 모습: 문화통치 박자에 반쯤 바랜다 */
-  opacity: 0.5;
 }
 .sc-march .manse b {
   display: inline-block;
@@ -564,7 +563,6 @@
 .is-pinned .sc-march .c-suppress { transform: rotate(0.5deg); }
 .is-pinned .sc-march .c-culture { transform: rotate(-0.5deg); }
 .is-pinned .sc-march .c-police { transform: rotate(0.4deg); }
-.is-pinned .sc-march .c-press { transform: rotate(-0.4deg); }
 .is-pinned .sc-march .c-rice { transform: rotate(0.5deg); }
 .is-pinned .sc-march .memo { transform: rotate(-1deg); }
 /* 잇는 말: 쪽지 자리에 종이 번짐 위 붉은 먹 글씨로(아래 가운데는 띠·사람 줄 자리) */

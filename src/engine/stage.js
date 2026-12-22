@@ -4,6 +4,8 @@ import { prepWords } from './beats.js';
 import { fade } from './transitions.js';
 
 gsap.registerPlugin(ScrollTrigger);
+// GSAP은 px 값을 정수로 반올림한다. pathLength="1"인 선은 0과 1 두 값만 남아 그려지지 않고 툭 나타나므로 끈다
+gsap.defaults({ autoRound: false });
 
 /**
  * 한 권(장)을 고정 무대로 올린다.

@@ -52,12 +52,16 @@ export default {
               0.9,
             ),
       },
-      // 5. 그림은 멈추고 회사령 문장(토지 문장과 한 문장이라 앞 쪽지를 그대로 둔다)
-      { say: co },
+      // 5. '토지 조사' 글씨가 지워지고, 땅 쪽지가 빠진 같은 자리에 회사 쪽지가 뜬다 · 회사령 문장
+      {
+        say: co,
+        off: [land],
+        act: () => gsap.fromTo(q('.caption'), { autoAlpha: 1 }, { autoAlpha: 0, duration: 0.3, ease: 'none', immediateRender: false }),
+      },
       // 6. 장면이 조금 어두워지며 다음 장면(3·1운동)으로 잇는 말
       {
         say: hook,
-        off: [land, co],
+        off: [co],
         act: () => gsap.fromTo(q('.shade'), { opacity: 0 }, { opacity: 0.32, duration: 0.8, ease: 'none' }),
       },
     ]);

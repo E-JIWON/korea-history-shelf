@@ -134,6 +134,7 @@
   -webkit-mask-image: url('./img/near-spot.webp');
   mask-image: url('./img/near-spot.webp');
 }
+/* 고정 무대에서는 회사령 박자에 지워진다. 쌓아 보기에서는 측량선 그림의 설명이라 남겨 둔다 */
 .sc-rule .caption {
   top: calc(env(safe-area-inset-top, 0px) + 54px);
   right: var(--gutter-r);
@@ -172,12 +173,12 @@
   width: min(16rem, 22vw);
   transform: rotate(1.4deg);
 }
-/* 토지·회사령 문장(한 문장): 도장 줄(가운데) 바로 왼쪽 논 위. 위치는 45%이되 제목(위 72px + 장면 이름 + 연도 + 사건 두 줄)
+/* 토지 문장과 회사령 문장: 같은 자리에 차례로 온다. 도장 줄(가운데) 바로 왼쪽 논 위. 위치는 45%이되 제목(위 72px + 장면 이름 + 연도 + 사건 두 줄)
    아래로는 내려가지 않게 바닥값을 둔다 */
-.is-pinned .sc-rule .pair {
+.is-pinned .sc-rule :is(.c-land, .c-co) {
   right: 53%;
   top: max(45%, calc(env(safe-area-inset-top, 0px) + 72px + 40px + 0.9 * clamp(56px, 6.4vw, 96px) + 2.72 * clamp(21px, 2.15vw, 31px)));
-  /* 넓게 둬서 회사령 쪽지는 한 줄, 토지 쪽지는 뜻 덩어리대로 두 줄에 들어간다(왼쪽으로만 넓어진다) */
+  /* 넓게 둬서 줄 수를 줄인다(왼쪽으로만 넓어진다) */
   width: min(34rem, 42vw);
 }
 .is-pinned .sc-rule .c-land {
@@ -193,7 +194,17 @@
   .is-pinned .sc-rule .gendarme {
     height: 62%;
   }
-  .is-pinned .sc-rule .pair {
+  .is-pinned .sc-rule :is(.c-land, .c-co) {
     right: 55%;
+  }
+}
+
+/* 낮은 창: 제목 끝과 헌병 문장이 겹치지 않게 두 쪽지를 조금 내린다 */
+@media (max-height: 560px) {
+  .is-pinned .sc-rule .c-mp {
+    top: 39%;
+  }
+  .is-pinned .sc-rule .memo {
+    top: 62%;
   }
 }

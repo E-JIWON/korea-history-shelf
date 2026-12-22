@@ -17,6 +17,8 @@ export default {
     ].map(q);
     const later = { immediateRender: false };
     const slow = { duration: 1.4, ease: 'power1.inOut', ...later };
+    // 다음 박자가 같은 그림을 다시 움직이기 전에 이번 움직임이 끝나게 두는 틈(거꾸로 올려도 똑같이 되감긴다)
+    const rest = { duration: 0.6 };
     // 판화 한 장이 다른 장으로 천천히 바뀐다
     const swap = (from, to, toAlpha = 1) =>
       gsap
@@ -52,7 +54,8 @@ export default {
             .timeline()
             .fromTo(q('.p-sea'), { autoAlpha: 1 }, { autoAlpha: 0.35, ...slow }, 0)
             .fromTo(q('.lights .ship'), { autoAlpha: 1 }, { autoAlpha: 0, duration: 0.8, ease: 'none', ...later }, 0.4)
-            .fromTo(qa('.lights .far circle'), { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.6, ease: 'power1.inOut', stagger: 0.14, ...later }, 0.5),
+            .fromTo(qa('.lights .far circle'), { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.6, ease: 'power1.inOut', stagger: 0.14, ...later }, 0.5)
+            .to({}, rest),
       },
       // 4. 빛이 새는 닫힌 창 · 갇힌 채 짓밟힘
       {
@@ -69,7 +72,8 @@ export default {
             .timeline()
             .fromTo(q('.p-window'), { autoAlpha: 1 }, { autoAlpha: 0.3, ...slow }, 0)
             .fromTo(qa('.lights .far circle'), { autoAlpha: 0 }, { autoAlpha: 0.55, duration: 0.8, ease: 'power1.inOut', ...later }, 0.3)
-            .fromTo(qa('.lights .near circle'), { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.6, ease: 'power1.inOut', stagger: 0.16, ...later }, 0.8),
+            .fromTo(qa('.lights .near circle'), { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.6, ease: 'power1.inOut', stagger: 0.16, ...later }, 0.8)
+            .to({}, rest),
       },
       // 6. 불빛이 하나씩 꺼지고, 빈 들에 들꽃 한 송이가 희미하게 · 버려짐
       {
@@ -80,7 +84,8 @@ export default {
             .timeline()
             .fromTo(qa('.lights .far circle, .lights .near circle'), { autoAlpha: (i, n) => (n.closest('.near') ? 1 : 0.55) }, { autoAlpha: 0, duration: 0.5, ease: 'none', stagger: { each: 0.07, from: 'random' }, ...later }, 0)
             .fromTo(q('.p-window'), { autoAlpha: 0.3 }, { autoAlpha: 0, ...slow }, 0.4)
-            .fromTo(q('.p-flower'), { autoAlpha: 0 }, { autoAlpha: 0.45, ...slow }, 0.9),
+            .fromTo(q('.p-flower'), { autoAlpha: 0 }, { autoAlpha: 0.45, ...slow }, 0.9)
+            .to({}, rest),
       },
       // 7. 들꽃이 또렷해진다 · 김학순 할머니의 용기
       { say: memo, off: [left], act: () => gsap.fromTo(q('.p-flower'), { autoAlpha: 0.45 }, { autoAlpha: 1, duration: 1.6, ease: 'power1.inOut', ...later }) },

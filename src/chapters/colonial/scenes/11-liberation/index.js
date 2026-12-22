@@ -174,22 +174,22 @@ export default {
             .fromTo(q('.crowd'), { yPercent: 100 }, { yPercent: 0, duration: 1.1, ease: 'power3.out' }, 0)
             .fromTo(qa('.hf:not(.mine)'), { scale: 0, autoAlpha: 0 }, { scale: 1, autoAlpha: 1, duration: 0.5, ease: 'back.out(1.5)', stagger: { each: 0.06, from: 'center' } }, 0.6),
       },
+      //    체험 카드(태극기 만들기). 눌러 볼 수 있게 스크롤을 조금 더 머문다
+      { say: q('.play'), off: [joy], act: () => gsap.timeline().to({}, { duration: 1.8 }) },
       //    감옥 문이 열리고 흰옷 입은 사람들이 걸어 나온다
       {
         say: free,
-        off: [joy],
+        off: [q('.play')],
         act: () =>
           gsap
             .timeline()
             .fromTo(q('.door'), { '--open': 1 }, { '--open': 0.2, duration: 0.6, ease: 'power2.inOut' }, 0.6)
             .fromTo(qa('.who'), { x: (i) => [187, 137, 91][i], autoAlpha: 0 }, { x: 0, autoAlpha: 1, duration: 0.8, ease: 'power1.out', stagger: 0.15 }, 0.95),
       },
-      //    체험 카드(태극기 만들기). 눌러 볼 수 있게 스크롤을 조금 더 머문다
-      { say: q('.play'), off: [free], act: () => gsap.timeline().to({}, { duration: 1.8 }) },
       // 9. 표지의 마을이 이번에는 어긋남 없이 제 색으로 떠오른다 · 광복의 뜻
       {
         say: fruit,
-        off: [q('.play')],
+        off: [free],
         act: () =>
           gsap
             .timeline()

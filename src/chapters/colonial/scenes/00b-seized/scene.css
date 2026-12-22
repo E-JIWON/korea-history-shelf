@@ -1,5 +1,5 @@
 /* 장면 1 · 경술국치: 비 오는 저녁, 궁궐 정문 판화가 찍히고, 열린 문 기둥에 빼앗긴 권리의 봉인 띠가 하나씩 붙고,
-   태극기가 내려가고, 공포문이 붙어 '大韓帝國'이 지워지고, 헌병이 서고, 문짝이 닫히고, 빗속으로 의병이 떠난다.
+   태극기가 내려가고, 헌병이 서고, 공포문이 붙어 '大韓帝國'이 지워지고, 문짝이 닫히고, 빗속으로 의병이 떠난다.
    판은 3px 어긋나 있다(식민지 장면). 기본 상태 = 장면이 끝난 모습(쌓아 보기와 움직임 줄이기에서 이 모습이 보인다). */
 .sc-seized {
   --bg: #2a2e34;
@@ -275,6 +275,10 @@
   max-width: min(38rem, 84vw);
   margin: 0 auto;
   text-align: center;
+}
+/* 낮은 창에서는 긴 조약 쪽지를 넓혀 두 줄로 만든다(헌병 발과 '재판권' 띠를 가리지 않게) */
+@media (max-height: 680px) {
+  .is-pinned .sc-seized .c-treaty { max-width: min(52rem, 84vw); }
 }
 .is-pinned .sc-seized .c-treaty { transform: rotate(-0.5deg); }
 .is-pinned .sc-seized .memo { transform: rotate(0.8deg); }

@@ -18,13 +18,16 @@ export default {
       gsap
         .timeline()
         .fromTo(qa(sel), { autoAlpha: 0, scale: 0.3 }, { autoAlpha: 1, scale: 1.4, duration: 0.12, ease: 'power2.out', stagger: each }, 0)
-        .fromTo(qa(sel), { autoAlpha: 1, scale: 1.4 }, { autoAlpha: 0, scale: 0.8, duration: 0.35, ease: 'power1.in', stagger: each, immediateRender: false }, 0.12);
+        .fromTo(qa(sel), { autoAlpha: 1, scale: 1.4 }, { autoAlpha: 0, scale: 0.3, duration: 0.35, ease: 'power1.in', stagger: each, immediateRender: false }, 0.12);
     // 지도 표시가 찍히고 고리가 한 번 울린다
     const mark = (sel) =>
       gsap
         .timeline()
         .fromTo(q(`${sel}`), { autoAlpha: 0, scale: 1.8, transformOrigin: '50% 50%' }, { autoAlpha: 1, scale: 1, duration: 0.3, ease: 'power4.in' }, 0)
         .fromTo(q(`${sel} .ring`), { scale: 1, transformOrigin: '50% 50%' }, { scale: 2.2, duration: 0.6, ease: 'power2.out', yoyo: true, repeat: 1 }, 0.3);
+
+    // 앞 박자가 남긴 자리에서 이어 움직인다(되감아도 정확하게 시작값을 적고, 미리 그리지 않는다)
+    const later = { immediateRender: false };
 
     const t = story(gsap, [
       // 1. 겹겹 능선과 마을 판화가 왼쪽부터 찍히고, 안개가 깔리고, 독립군 행렬이 오른쪽에서 들어와 숲 능선을 따라 행군한다 · 계기
@@ -35,7 +38,7 @@ export default {
             .timeline()
             .add(printIn(gsap, qa('.ridge > .plate, .village .plate'), { from: 'left', duration: 1.1, gap: 0.06 }), 0)
             .fromTo(q('.fog'), { opacity: 0 }, { opacity: 1, duration: 1, ease: 'none' }, 0.4)
-            .fromTo(q('.column'), { x: 0, xPercent: 40, scale: 1, autoAlpha: 0 }, { x: 0, xPercent: 0, scale: 1, autoAlpha: 1, duration: 1.2, ease: 'power2.out' }, 0.4),
+            .fromTo(q('.column'), { x: 0, xPercent: 40, yPercent: 0, scale: 1, autoAlpha: 0 }, { x: 0, xPercent: 0, yPercent: 0, scale: 1, autoAlpha: 1, duration: 1.2, ease: 'power2.out' }, 0.4),
       },
       // 2. 지도 카드가 놓이고 두만강이 그어진다(계기 문장이 빠진 뒤에) · 연도와 사건
       {
@@ -47,32 +50,35 @@ export default {
             .fromTo(q('.map'), { autoAlpha: 0, y: -24, rotate: -6 }, { autoAlpha: 1, y: 0, rotate: -1.5, duration: 0.5, ease: 'back.out(1.4)' }, 0.3)
             .fromTo(q('.river'), { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 0.8, ease: 'power2.inOut' }, 0.6),
       },
-      // 3. 그림은 멈추고 신흥강습소 쪽지
+      // 3. 그림은 멈추고 신흥무관학교 쪽지
       { say: school },
-      // 4. 일본군 행렬이 골짜기로 들어오고 숲 곳곳에서 총구 불빛이 번쩍인다. 지도에 鳳梧洞 · 봉오동 쪽지
+      // 4. 독립군이 숲으로 내려가 숨고, 일본군 행렬이 골짜기로 들어온다. 숲 곳곳에서 총구 불빛이 번쩍이면 일본군이 온 길로 물러난다. 지도에 봉오동 · 봉오동 쪽지
       {
         say: bong,
         off: [school],
         act: () =>
           gsap
             .timeline()
-            .fromTo(q('.e1'), { autoAlpha: 0, xPercent: -30 }, { autoAlpha: 1, xPercent: 0, duration: 1, ease: 'power2.out' }, 0.25)
-            .add(flash('.fire.a'), 0.8)
-            .add(mark('.mk.bong'), 0.9),
+            .fromTo(q('.column'), { yPercent: 0, autoAlpha: 1 }, { yPercent: 45, autoAlpha: 0, duration: 0.6, ease: 'power2.in', ...later }, 0)
+            .fromTo(q('.e1'), { autoAlpha: 0, xPercent: -30 }, { autoAlpha: 1, xPercent: 0, duration: 0.8, ease: 'power2.out' }, 0.5)
+            .add(flash('.fire.a'), 1.3)
+            .add(mark('.mk.bong'), 1.3)
+            .fromTo(q('.e1'), { autoAlpha: 1, xPercent: 0 }, { autoAlpha: 0, xPercent: -30, duration: 0.8, ease: 'power1.in', ...later }, 1.8),
       },
-      // 4-2. 숨은 이야기(의병장 홍범도)
+      // 5. 숨은 이야기(의병장 홍범도)
       { say: memo, off: [bong] },
-      // 5. 더 먼 능선에 둘째 일본군 행렬, 지도에 琿春 · 훈춘 사건
+      // 6. 골짜기와 더 먼 능선으로 일본군 행렬 두 줄이 함께 들어온다(큰 군대). 지도에 훈춘 · 훈춘 사건
       {
         say: hunchun,
         off: [memo],
         act: () =>
           gsap
             .timeline()
-            .fromTo(q('.e2'), { autoAlpha: 0, xPercent: 40 }, { autoAlpha: 0.85, xPercent: 0, duration: 1, ease: 'power2.out' }, 0)
+            .fromTo(q('.e1'), { autoAlpha: 0, xPercent: -30 }, { autoAlpha: 1, xPercent: 0, duration: 1, ease: 'power2.out', ...later }, 0)
+            .fromTo(q('.e2'), { autoAlpha: 0, xPercent: -30 }, { autoAlpha: 0.85, xPercent: 0, duration: 1, ease: 'power2.out' }, 0)
             .add(mark('.mk.hun'), 0.4),
       },
-      // 6. 밤이 되고 여러 곳에서 불빛이 두 번 번쩍인다. 지도에 靑山里 · 청산리 전투
+      // 7. 밤이 되고 독립군이 능선에 다시 올라선다. 여러 곳에서 불빛이 두 번 번쩍인다. 지도에 청산리 · 청산리 전투
       {
         say: chung,
         off: [hunchun],
@@ -80,30 +86,34 @@ export default {
           gsap
             .timeline()
             .fromTo(q('.night'), { opacity: 0 }, { opacity: 0.6, duration: 1, ease: 'none' }, 0)
+            .fromTo(q('.column'), { yPercent: 45, autoAlpha: 0 }, { yPercent: 0, autoAlpha: 1, duration: 0.6, ease: 'power2.out', ...later }, 0.3)
             .add(flash('.fire.b', 0.08), 0.5)
             .add(flash('.fire.b', 0.06), 1.2)
             .add(mark('.mk.chung'), 0.7),
       },
-      // 7. 골짜기 어귀 마을이 불빛이 꺼지듯 조용히 어두워지고 가는 연기가 오른다 · 간도참변(조용히)
+      // 8. 군인과 지도가 모두 사라지고 마을만 남는다. 마을이 불빛이 꺼지듯 조용히 어두워지고 가는 연기가 오른다 · 간도참변(조용히)
       {
         say: gando,
         off: [chung],
         act: () =>
           gsap
             .timeline()
-            .fromTo(q('.village'), { '--paper': '#c9cdbf', '--plate-spot': '#8a957f' }, { '--paper': '#3c443d', '--plate-spot': '#2c332d', duration: 1.3, ease: 'none' }, 0)
+            .fromTo(qa('.column, .e1, .map'), { autoAlpha: 1 }, { autoAlpha: 0, duration: 0.5, ease: 'power1.inOut', ...later }, 0)
+            .fromTo(q('.e2'), { autoAlpha: 0.85 }, { autoAlpha: 0, duration: 0.5, ease: 'power1.inOut', ...later }, 0)
+            // 안 보이는 동안 독립군을 먼 자리의 크기로 줄여 둔다(다음 박자에서 작게 나온다)
+            .fromTo(q('.column'), { xPercent: 0, scale: 1 }, { xPercent: 40, scale: 0.7, duration: 0.1, ease: 'none', ...later }, 0.6)
+            .fromTo(q('.village'), { '--paper': '#c9cdbf', '--plate-spot': '#8a957f' }, { '--paper': '#869384', '--plate-spot': '#5b675a', duration: 1.3, ease: 'none' }, 0)
             .fromTo(qa('.smoke path'), { strokeDashoffset: 1, autoAlpha: 0 }, { strokeDashoffset: 0, autoAlpha: 1, duration: 1.4, ease: 'sine.out', stagger: 0.25 }, 0.4),
       },
-      // 8. 독립군 행렬이 왼쪽 먼 곳으로 물러나며 작아진다 · 더 먼 곳으로(잇는 말). 기울기는 안쪽 그림(CSS, 화면 비율별)에만 있다
+      // 9. 독립군 행렬만 작고 흐리게 다시 나와 왼쪽 먼 곳으로 멀어진다 · 더 먼 곳으로(잇는 말). 기울기는 안쪽 그림(CSS, 화면 비율별)에만 있다
       {
         say: hook,
         off: [gando],
         act: () =>
-          gsap.fromTo(
-            q('.column'),
-            { x: 0, xPercent: 0, scale: 1, opacity: 1 },
-            { x: 0, xPercent: -20, scale: 0.8, opacity: 0.6, duration: 1.2, ease: 'power1.inOut', immediateRender: false },
-          ),
+          gsap
+            .timeline()
+            .fromTo(q('.column'), { autoAlpha: 0 }, { autoAlpha: 0.6, duration: 0.5, ease: 'none', ...later }, 0)
+            .fromTo(q('.column'), { xPercent: 40, scale: 0.7 }, { xPercent: -8, scale: 0.6, duration: 1.4, ease: 'power1.inOut', ...later }, 0),
       },
     ]);
 

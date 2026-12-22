@@ -13,9 +13,9 @@ export default {
   play(el, gsap) {
     const q = (s) => el.querySelector(s);
     const qa = (s) => el.querySelectorAll(s);
-    const [cause, child, split2, two, june, head, grow, naju, police, rise, singan, spread, memo, hook] = [
-      '.cause', '.c-child', '.c-split', '.c-two', '.c-june', '.head', '.c-grow',
-      '.c-naju', '.c-police', '.c-rise', '.c-singan', '.c-spread', '.memo', '.hook',
+    const [cause, child, split2, two, june, head, memo, grow, naju, rise, singan, spread, hook] = [
+      '.cause', '.c-child', '.c-split', '.c-two', '.c-june', '.head', '.memo', '.c-grow',
+      '.c-naju', '.c-rise', '.c-singan', '.c-spread', '.hook',
     ].map(q);
     const tree = q('.tree');
     const roll = q('.roll');
@@ -43,8 +43,8 @@ export default {
         off: [child],
         act: () => gsap.fromTo(qa('.blue, .red'), { strokeDashoffset: 1, autoAlpha: 0 }, { strokeDashoffset: 0.65, autoAlpha: 1, duration: 0.9, ease: 'power2.out', stagger: 0.15 }),
       },
-      // 4. 두 물줄기가 각자 줄기 쪽으로 올라오다가 만나기 전에 멈춘다 · 한쪽은… 다른 쪽은…
-      { say: two, off: [split2], act: () => streams(0.65, 0.14, { stagger: 0.2 }) },
+      // 4. 쪽빛이 먼저, 이어서 주홍이 줄기 쪽으로 올라오다가 만나기 전에 멈춘다 · 한쪽은… 다른 쪽은…
+      { say: two, off: [split2], act: () => streams(0.65, 0.14, { stagger: 0.5 }) },
       // 5. 장례 행렬이 둔덕을 지나가고 그 앞에서 전단이 흩날린다 · 순종의 장례날
       {
         say: june,
@@ -69,18 +69,19 @@ export default {
             .fromTo(q('.seal .ring'), { scale: 1, svgOrigin: '712 470' }, { scale: 1.5, svgOrigin: '712 470', duration: 0.6, ease: 'power2.out', yoyo: true, repeat: 1 }, 1.1)
             .add(draw('.gold', { duration: 1 }), 1.2),
       },
-      // 7. 꼭대기에 새 가지가 돋고 새잎이 돋은 뒤 숫자 표가 붙는다 · 가장 큰 단체, 지회 140곳
+      // 7. 꼭대기에 새 가지가 돋고 새잎이 돋는다 · '신간'의 뜻(늙은 나무의 새 줄기)
       {
-        say: grow,
+        say: memo,
         act: () =>
           gsap
             .timeline()
             .add(draw('.shoot path', { duration: 0.8, stagger: 0.18 }), 0)
-            .fromTo(qa('.leaves ellipse'), { autoAlpha: 0, scale: 0, transformOrigin: '50% 50%' }, { autoAlpha: 1, scale: 1, duration: 0.3, ease: 'back.out(2)', stagger: { each: 0.008, from: 'random' } }, 0.9)
-            .fromTo(q('.count'), { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.4, ease: 'none' }, 1.9),
+            .fromTo(qa('.leaves ellipse'), { autoAlpha: 0, scale: 0, transformOrigin: '50% 50%' }, { autoAlpha: 1, scale: 1, duration: 0.3, ease: 'back.out(2)', stagger: { each: 0.008, from: 'random' } }, 0.9),
       },
+      // 8. 새 가지 옆에 숫자 표가 붙는다 · 가장 큰 단체, 지회 140곳
+      { say: grow, off: [memo], act: () => gsap.fromTo(q('.count'), { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.4, ease: 'none' }) },
       // ───── 뒤쪽: 두루마리(장면 안의 넘김) ─────
-      // 8. (글 없는 넘김) 제목과 쪽지가 빠지고, 고목이 가라앉으며 따뜻한 종이가 덮인 뒤 두루마리 왼쪽 칸(나주역)이 찍힌다
+      // 9. (글 없는 넘김) 제목과 쪽지가 빠지고, 고목이 가라앉으며 따뜻한 종이가 덮인 뒤 두루마리 왼쪽 칸(나주역)이 찍힌다
       {
         off: [grow, head],
         act: () =>
@@ -92,14 +93,19 @@ export default {
             .add(printIn(gsap, qa('.naju > .plate'), { from: 'left', duration: 1.1, gap: 0.1 }), 0.7)
             .fromTo(q('.t-naju'), { autoAlpha: 0, y: -8 }, { autoAlpha: 1, y: 0, duration: 0.4, ease: 'power2.out' }, 1.5),
       },
-      // 9. 승강장에 여학생 셋이 선다(댕기만 빨강) · 나주역
-      { say: naju, act: () => gsap.fromTo(q('.girls'), { autoAlpha: 0, y: 14 }, { autoAlpha: 1, y: 0, duration: 0.8, ease: 'power2.out' }) },
-      // 10. 두루마리가 흔들린다 · 싸움과 경찰
-      { say: police, off: [naju], act: () => gsap.fromTo(q('.naju'), { x: 0 }, { keyframes: { x: [0, -7, 6, -4, 3, 0] }, duration: 0.5, ease: 'none' }) },
+      // 10. 승강장에 여학생 셋이 선다(댕기만 빨강) · 나주역. 다 선 뒤 두루마리가 흔들린다 · 싸움과 경찰
+      {
+        say: naju,
+        act: () =>
+          gsap
+            .timeline()
+            .fromTo(q('.girls'), { autoAlpha: 0, y: 14 }, { autoAlpha: 1, y: 0, duration: 0.8, ease: 'power2.out' }, 0)
+            .fromTo(q('.naju'), { x: 0 }, { keyframes: { x: [0, -7, 6, -4, 3, 0] }, duration: 0.5, ease: 'none' }, 1.1),
+      },
       // 11. 두루마리가 광주 거리로 밀리고 행렬이 찍히며 '11. 3'이 크게 부푼다 · 장면의 절정
       {
         say: rise,
-        off: [police],
+        off: [naju],
         act: () =>
           gsap
             .timeline()
@@ -133,8 +139,8 @@ export default {
             .fromTo(qa('.dots circle'), { autoAlpha: 0, scale: 0, transformOrigin: '50% 50%' }, { autoAlpha: 1, scale: 1, duration: 0.3, ease: 'back.out(2)', stagger: { each: 0.05, from: 1 } }, 1)
             .fromTo(qa('.dots circle'), { scale: 1 }, { scale: 1.6, duration: 0.3, ease: 'power2.out', yoyo: true, repeat: 1, stagger: { each: 0.01, from: 'random' }, ...later }, 3.2),
       },
-      { say: memo, off: [spread] },
-      { say: hook, off: [memo] },
+      // 14. 잇는 말
+      { say: hook, off: [spread] },
     ]);
   },
   ambient(el, gsap) {

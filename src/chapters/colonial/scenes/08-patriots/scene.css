@@ -144,15 +144,6 @@
   opacity: 0;
   visibility: hidden;
 }
-/* 떠나는 젊은이들: 창 아래 가장자리 앞층으로 지나간다 */
-.sc-patriots .cadets {
-  left: 9%;
-  bottom: -2%;
-  height: 54%;
-  aspect-ratio: 1400 / 503;
-  background: url('./img/cadets.webp') center / contain no-repeat;
-  filter: drop-shadow(1px 2px 1px rgba(0, 0, 0, 0.45));
-}
 .sc-patriots .tokyo > .plate.ink { -webkit-mask-image: url('./img/tokyo-ink.webp'); mask-image: url('./img/tokyo-ink.webp'); }
 .sc-patriots .tokyo > .plate.spot { -webkit-mask-image: url('./img/tokyo-spot.webp'); mask-image: url('./img/tokyo-spot.webp'); }
 .sc-patriots .shanghai > .plate.ink { -webkit-mask-image: url('./img/shanghai-ink.webp'); mask-image: url('./img/shanghai-ink.webp'); }

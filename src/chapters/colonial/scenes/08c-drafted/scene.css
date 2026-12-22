@@ -1,5 +1,5 @@
 /* 장면 13 · 전쟁 동원과 수탈: 어두운 책상 위 화면 가득 관청 공문 한 장. 맨 위 머리기사 `國家總動員法`, 그 아래 계기·제목,
-   왼쪽에 판화 사진이 박자마다 한 장씩 꽂히고(공출 → 소나무 → 탄광 → 학도병), 쪽지는 오른쪽 여백에 하나씩.
+   왼쪽에 판화 사진이 박자마다 한 장씩 꽂히고(공출 → 탄광 → 학도병), 쪽지는 오른쪽 여백에 하나씩.
    강조색은 관인의 빨강 하나. 판은 3px 어긋나 있다(식민지 장면). 기본 상태 = 장면이 끝난 모습(흐려진 학도병 사진과 징용 영장). */
 .sc-drafted {
   --bg: #2a2119;
@@ -28,7 +28,6 @@
   --ph: var(--bh);
   --ww: min(var(--pwr), var(--ph) * 1493 / 640);
   --wh: calc(var(--ww) * 640 / 1493);
-  --th: min(var(--ph), var(--pwr) * 1152 / 864);
   /* 쪽지 칸 */
   --nx: calc(var(--dl) + var(--dw) * 0.62);
   --nw: calc(var(--dw) * 0.38 - 2.5vw);
@@ -98,30 +97,22 @@
   left: calc(var(--px) + (var(--pwr) - var(--w)) / 2);
   top: calc(var(--bt) + (var(--ph) - var(--w) * 640 / 1493) / 2);
 }
-.sc-drafted .photo.tall {
-  --h: calc(var(--th) - 1vw);
-  height: var(--h);
-  aspect-ratio: 864 / 1152;
-  left: calc(var(--px) + (var(--pwr) - var(--h) * 864 / 1152) / 2);
-  top: calc(var(--bt) + (var(--ph) - var(--h)) / 2);
-}
 .sc-drafted .photo > * { position: absolute; margin: 0; }
 .sc-drafted .photo > .plate { -webkit-mask-size: 100% 100%; mask-size: 100% 100%; }
 .sc-drafted .p-goods > .plate.ink { -webkit-mask-image: url('./img/goods-ink.webp'); mask-image: url('./img/goods-ink.webp'); }
 .sc-drafted .p-goods > .plate.spot { -webkit-mask-image: url('./img/goods-spot.webp'); mask-image: url('./img/goods-spot.webp'); }
-.sc-drafted .p-pine > .plate.ink { -webkit-mask-image: url('./img/pine-ink.webp'); mask-image: url('./img/pine-ink.webp'); }
-.sc-drafted .p-pine > .plate.spot { -webkit-mask-image: url('./img/pine-spot.webp'); mask-image: url('./img/pine-spot.webp'); }
 .sc-drafted .p-mine > .plate.ink { -webkit-mask-image: url('./img/mine-ink.webp'); mask-image: url('./img/mine-ink.webp'); }
 .sc-drafted .p-mine > .plate.spot { -webkit-mask-image: url('./img/mine-spot.webp'); mask-image: url('./img/mine-spot.webp'); }
 .sc-drafted .p-students > .plate.ink { -webkit-mask-image: url('./img/students-ink.webp'); mask-image: url('./img/students-ink.webp'); }
 .sc-drafted .p-students > .plate.spot { -webkit-mask-image: url('./img/students-spot.webp'); mask-image: url('./img/students-spot.webp'); }
 /* 끝 모습: 학도병 사진과 영장만 흐리게 남는다 */
-.sc-drafted :is(.p-goods, .p-pine, .p-mine) {
+.sc-drafted :is(.p-goods, .p-mine) {
   visibility: hidden;
 }
 .sc-drafted :is(.p-students, .order) {
   opacity: 0.4;
 }
+.sc-drafted .p-students { transform: rotate(1.5deg); }
 .sc-drafted .tag {
   left: 3%;
   top: 3%;
@@ -241,14 +232,19 @@
     --nt: calc(var(--bt) + var(--ph) + 3vh);
   }
 }
-/* 쌓아 보기: 그림 칸(62svh)에 공문·머리기사·사진만 */
+/* 쌓아 보기: 그림 칸(62svh)에 공문·머리기사·사진만. 글은 공문 밖으로 내려오므로 바탕을 종이색으로 바꿔 먹 글씨가 읽히게 한다 */
 .is-flat .sc-drafted {
+  --bg: #efe7d4;
   --H: 62svh;
   --top0: 1svh;
   --bot: 1svh;
   --hd: 7svh;
   --lead: 0px;
   --pwr: calc(var(--dw) - 5vw);
+}
+/* 공문 그림자가 아래 글 바탕으로 번지지 않게 */
+.is-flat .sc-drafted .art {
+  overflow: hidden;
 }
 .is-flat .sc-drafted .order {
   width: calc(var(--ph) * 0.26);

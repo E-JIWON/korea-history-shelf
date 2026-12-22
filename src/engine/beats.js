@@ -40,8 +40,8 @@ export function printIn(gsap, plates, { from = 'left', duration = 0.7, gap = 0.1
   return gsap.fromTo(plates, { clipPath: start }, { clipPath: 'inset(0% 0% 0% 0%)', duration, ease, stagger: gap });
 }
 
-/** 글 조각을 읽는 데 줄 스크롤 길이(단위). 한글 약 45자 ≈ 1단위, 짧아도 0.6단위는 머문다. */
-export const readTime = (node) => Math.min(1.6, Math.max(0.6, 0.35 + node.textContent.replace(/\s+/g, '').length / 45));
+/** 글 조각을 읽는 데 줄 스크롤 길이(단위). 한글 약 45자 ≈ 1단위, 짧아도 0.6단위, 길어도 2단위 머문다. */
+export const readTime = (node) => Math.min(2, Math.max(0.6, 0.35 + node.textContent.replace(/\s+/g, '').length / 45));
 
 /**
  * 문장 하나 = 그림 동작 하나. 박자마다 그림 동작과 그 동작을 설명하는 글 조각을 같은 시점에 띄운다.

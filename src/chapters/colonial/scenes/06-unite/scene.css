@@ -275,7 +275,7 @@
   font-size: clamp(48px, min(6.4vw, 12vh), 96px);
 }
 /* 앞쪽(고목): 계기와 쪽지는 왼쪽 아래에 한 장씩 */
-.is-pinned .sc-unite :is(.cause, .c-child, .c-split, .c-two, .c-june, .c-grow) {
+.is-pinned .sc-unite :is(.cause, .c-child, .c-split, .c-two, .c-june, .memo, .c-grow) {
   left: max(6vw, var(--gutter));
   right: auto;
   top: auto;
@@ -291,9 +291,16 @@
   font-size: clamp(20px, 2vw, 30px);
 }
 .is-pinned .sc-unite :is(.c-child, .c-two, .c-grow) { transform: rotate(-0.5deg); }
-.is-pinned .sc-unite :is(.c-split, .c-june) { transform: rotate(0.5deg); }
-/* 뒤쪽(두루마리·지도): 제목이 빠지고, 쪽지·숨은 이야기·잇는 말은 아래 가운데 자막 띠에서 하나씩 바뀐다 */
-.is-pinned .sc-unite :is(.c-naju, .c-police, .c-rise, .c-singan, .c-spread, .memo, .hook) {
+.is-pinned .sc-unite :is(.c-split, .c-june, .memo) { transform: rotate(0.5deg); }
+/* 두 갈래를 고목의 두 물줄기와 같은 색으로 잇는다: 한쪽(민족의 힘) = 쪽빛, 다른 쪽(농민·노동자) = 주홍.
+   쪽지 종이 위에서 또렷하게(3:1) 먹을 조금 섞는다 */
+.sc-unite :is(.u-blue, .u-red) {
+  text-decoration: underline 0.18em color-mix(in srgb, var(--blue) 75%, #000);
+  text-underline-offset: 0.22em;
+}
+.sc-unite .u-red { text-decoration-color: color-mix(in srgb, var(--red) 75%, #000); }
+/* 뒤쪽(두루마리·지도): 제목이 빠지고, 쪽지·잇는 말은 아래 가운데 자막 띠에서 하나씩 바뀐다 */
+.is-pinned .sc-unite :is(.c-naju, .c-rise, .c-singan, .c-spread, .hook) {
   left: 0;
   right: 0;
   top: auto;
@@ -303,9 +310,6 @@
   margin: 0 auto;
   box-sizing: border-box;
   text-align: center;
-}
-.is-pinned .sc-unite .memo {
-  text-align: left;
 }
 .is-pinned .sc-unite .hook {
   font-size: clamp(19px, min(1.9vw, 3.4vh), 28px);
@@ -322,7 +326,7 @@
   .is-pinned .sc-unite .head {
     width: min(34rem, 86vw);
   }
-  .is-pinned .sc-unite :is(.cause, .c-child, .c-split, .c-two, .c-june, .c-grow) {
+  .is-pinned .sc-unite :is(.cause, .c-child, .c-split, .c-two, .c-june, .memo, .c-grow) {
     width: min(34rem, 86vw);
     bottom: auto;
     top: calc(env(safe-area-inset-top, 0px) + 300px);

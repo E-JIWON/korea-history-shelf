@@ -37,14 +37,15 @@ export default {
             .fromTo(q('.flag'), { yPercent: 0 }, { yPercent: 560, duration: 2, ease: 'sine.inOut' }, 0.1)
             .fromTo(q('.flag'), { autoAlpha: 1 }, { autoAlpha: 0, duration: 0.4, ease: 'none', immediateRender: false }, 1.8),
       },
-      // 3. 공포문이 문짝에 붙고 제목·글줄·날짜가 찍힌다 · 병합 조약
+      // 3. 문 양옆에 헌병이 늘어서고, 공포문이 문짝에 붙어 제목·글줄·날짜가 찍힌다 · 병합 조약
       {
         say: treaty,
         act: () =>
           gsap
             .timeline()
-            .fromTo(q('.notice'), { autoAlpha: 0, y: -30, rotate: -8, scale: 1.1 }, { autoAlpha: 1, y: 0, rotate: 1.2, scale: 1, duration: 0.5, ease: 'back.out(1.4)' }, 0)
-            .fromTo(qa('.n-title, .n-name .old, .notice .bar, .n-date'), { clipPath: 'inset(0% 100% 0% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 0.3, ease: 'power2.out', stagger: 0.12 }, 0.35),
+            .fromTo(qa('.guard'), { autoAlpha: 0, yPercent: 8 }, { autoAlpha: 1, yPercent: 0, duration: 0.7, ease: 'power3.out', stagger: 0.25 }, 0)
+            .fromTo(q('.notice'), { autoAlpha: 0, y: -30, rotate: -8, scale: 1.1 }, { autoAlpha: 1, y: 0, rotate: 1.2, scale: 1, duration: 0.5, ease: 'back.out(1.4)' }, 0.7)
+            .fromTo(qa('.n-title, .n-name .old, .notice .bar, .n-date'), { clipPath: 'inset(0% 100% 0% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 0.3, ease: 'power2.out', stagger: 0.12 }, 1.05),
       },
       // 3-2. 숨은 이야기(순종의 서명 없는 칙유)
       { say: memo, off: [treaty] },
@@ -58,12 +59,8 @@ export default {
             .fromTo(q('.strike'), { scaleX: 0, transformOrigin: '0% 50%' }, { scaleX: 1, duration: 0.35, ease: 'power2.inOut' }, 0)
             .fromTo(q('.n-name .new'), { autoAlpha: 0, scale: 2.2, rotate: -24 }, { autoAlpha: 1, scale: 1, rotate: -6, duration: 0.3, ease: 'power4.in' }, 0.45),
       },
-      // 5. 문 양옆 계단에 헌병이 선다 · 조선총독부와 총독의 권한
-      {
-        say: gov,
-        off: [name],
-        act: () => gsap.fromTo(qa('.guard'), { autoAlpha: 0, yPercent: 8 }, { autoAlpha: 1, yPercent: 0, duration: 0.7, ease: 'power3.out', stagger: 0.25 }),
-      },
+      // 5. 그림은 멈추고 조선총독부와 총독의 권한
+      { say: gov, off: [name] },
       // 6. 문짝 두 짝이 천천히 닫힌다 · 집회 금지·단체 해산·신문
       {
         say: ban,
