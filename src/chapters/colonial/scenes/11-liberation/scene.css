@@ -1,205 +1,651 @@
-/* 장면 11 · 광복: 감옥 창살이 벌어지며 빛이 쏟아지고, 세피아 어둠이 한여름 하늘로 바뀐다.
-   태극기를 든 사람들이 물결처럼 솟고, 마지막에 오른쪽 위 한반도에 38° 점선이 그어진다.
-   기본 상태 = 장면이 끝난 모습(창살·어둠·섬광은 숨김, 저녁빛이 살짝 내려앉은 하늘). */
+/* 장면 11 · 광복: 주인공은 화면 가운데 깃대의 태극기. 계기·제목은 왼쪽, 쪽지는 오른쪽.
+   앞 절반(1940~1945.8)은 어두운 종이 위 중국 지도(깃대는 충칭에 선다), 뒤 절반은 태극기에서 번진 색이 덮은 하늘.
+   이 권에서 어긋나 찍히던 색판이 여기서 처음으로 맞는다(--mis 0). 기본 상태 = 장면이 끝난 모습. */
 .sc-liberation {
-  --bg: #8cc4e8;
+  --bg: #c3dfe6;
   --fg: #1c2731;
   --muted: #56616b;
-  --accent: #a2261f; /* 숨은 이야기 라벨(메모 바탕 위)도 4.5:1을 넘게 */
-  --box: rgba(244, 239, 226, 0.93);
+  --accent: #9b241d;
+  --plate-ink: #1a1613;
+  --mis: 0;
+  /* 가운데 그림 칸: 너비 --sw, 높이 --sh. 위에 태극기, 아래에 지도 */
+  --top0: calc(env(safe-area-inset-top, 0px) + 60px);
+  --sw: min(46vw, 100vh - var(--top0) - 48px);
+  --sh: min(100vh - var(--top0) - 48px, var(--sw) * 1.36);
+  --edge: max(3.4vw, var(--gutter));
+  --side: calc((100vw - var(--sw)) / 2 - var(--edge) - max(1.2vw, 20px));
+  /* 군중·마을 띠 높이 */
+  --ch: min(46vh, max(33vh, 100vw * 454 / 1493));
 }
-.sc-liberation .txt {
-  left: max(4vw, var(--gutter));
-  top: calc(100% - 4.5vh);
-  transform: translateY(-100%);
-  width: min(34rem, 38vw);
-}
-
-/* 하늘, 해, 햇살 */
-.sc-liberation .sky {
+.sc-liberation :is(.album, .page) {
   inset: 0;
-  background: linear-gradient(180deg, #78b4e0 0%, #8cc4e8 24%, #c3dfee 56%, #f4efe2 86%);
 }
-.sc-liberation .sun {
-  left: calc(50% - 36vmax);
-  top: calc(-7% - 36vmax);
-  width: 72vmax;
-  height: 72vmax;
-  border-radius: 50%;
-  background: radial-gradient(
-    circle closest-side,
-    #fffbeb 0 9%,
-    rgba(255, 238, 186, 0.85) 24%,
-    rgba(255, 226, 158, 0.32) 58%,
-    rgba(255, 226, 158, 0) 100%
-  );
+.sc-liberation .album {
+  background: #4a3526 url('../00-opener/img/cover.webp') center / cover;
 }
-.sc-liberation .rays {
-  left: calc(50% - 100vmax);
-  top: calc(-7% - 100vmax);
-  width: 200vmax;
-  height: 200vmax;
-}
-
-/* 큰 날짜 */
-.sc-liberation .date {
-  left: 44.5%;
-  top: 15%;
-  margin: 0;
-  font: 300 min(11vh, 6.2vw) / 1 var(--font-display);
-  letter-spacing: -0.03em;
-  color: #1d3654;
-  white-space: nowrap;
-  font-variant-numeric: tabular-nums;
-}
-.sc-liberation .d-ch {
-  display: inline-block;
-}
-.sc-liberation .date-rule {
-  left: 44.8%;
-  top: calc(15% + min(11vh, 6.2vw) * 1.12);
-  width: min(50vh, 29vw);
-  height: 3px;
-  background: linear-gradient(90deg, #d6a23e, rgba(214, 162, 62, 0));
-  transform-origin: 0 50%;
-}
-
-/* 처음의 어둠과 창살 틈 빛 */
-.sc-liberation .dark {
-  inset: 0;
-  background: radial-gradient(ellipse 75% 70% at 50% 46%, #3b2e21 0%, #1d1610 70%, #120d09 100%);
-  opacity: 0;
-}
-.sc-liberation .leak {
-  inset: 0;
-  background: radial-gradient(ellipse 34% 60% at 50% 48%, rgba(255, 232, 178, 0.55), rgba(255, 232, 178, 0) 72%);
-  opacity: 0;
-}
-
-/* 새 */
-.sc-liberation .birds {
-  inset: 0;
-  width: 100%;
-  height: 100%;
-}
-.sc-liberation .wing {
-  fill: #24394f;
-}
-
-/* 군중 */
-.sc-liberation .crowd {
-  left: 0;
-  bottom: 0;
-  width: 100%;
-  height: 44%;
+.sc-liberation .page {
   overflow: hidden;
+  clip-path: inset(40px 22px 46px 22px);
 }
-.sc-liberation .far {
-  fill: #8ea3b6;
-}
-.sc-liberation .row-b > .pp > path {
-  fill: #50667c;
-}
-.sc-liberation .row-f > .pp > path,
-.sc-liberation .banner > path {
-  fill: #1e2a37;
-}
-.sc-liberation .cloth-p {
-  fill: #f8f4ea;
-  stroke: #d6cdb9;
-  stroke-width: 1;
-}
-.sc-liberation .cloth-b text {
-  font: 900 54px/1 var(--font-hanja);
-  letter-spacing: 18px;
-  fill: #1b1b1b;
-}
-
-/* 섬광, 빛 먼지, 저녁빛 */
-.sc-liberation .burst {
-  inset: 0;
-  background: radial-gradient(ellipse 65% 75% at 50% 48%, #fffdf4 0%, rgba(255, 244, 210, 0.75) 42%, rgba(255, 236, 190, 0) 82%);
-  opacity: 0;
-}
-.sc-liberation .motes {
-  inset: 0;
-  pointer-events: none;
-}
-.sc-liberation .motes i {
+.sc-liberation :is(.page, .mid, .in, .cloth, .korea) > * {
   position: absolute;
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: radial-gradient(circle, #fff3c8, rgba(255, 243, 200, 0) 70%);
-  opacity: 0.7;
-}
-.sc-liberation .dusk {
-  inset: 0;
-  background: linear-gradient(180deg, rgba(92, 84, 78, 0.24), rgba(110, 96, 82, 0.14));
 }
 
-/* 다음 권 예고: 한반도와 38° */
-.sc-liberation .korea {
-  right: 4.5%;
-  top: 9%;
-  height: 27%;
-  width: auto;
-  aspect-ratio: 170 / 300;
-}
-.sc-liberation .k-land,
-.sc-liberation .k-isle {
-  fill: #f6f1e4;
-  fill-opacity: 0.6;
-  stroke: #1f3a58;
-  stroke-width: 2;
-  stroke-linejoin: round;
-}
-.sc-liberation .k-land {
-  stroke-dasharray: 1;
-  stroke-dashoffset: 0;
-}
-.sc-liberation .k38 {
-  stroke: #3a2f34;
-  stroke-width: 2;
-  stroke-dasharray: 3 5;
-}
-.sc-liberation .k38-lbl {
-  font: 500 20px/1 var(--font-mono);
-  fill: #2b2430;
+/* 사진첩 모서리 끼우개 */
+.sc-liberation .corners {
+  inset: 34px 16px 40px 16px;
+  --c: #17130f 50%, transparent 50.5%;
+  background:
+    linear-gradient(135deg, var(--c)) 0 0,
+    linear-gradient(225deg, var(--c)) 100% 0,
+    linear-gradient(45deg, var(--c)) 0 100%,
+    linear-gradient(315deg, var(--c)) 100% 100%;
+  background-size: 46px 46px;
+  background-repeat: no-repeat;
 }
 
-/* 감옥 창살: 글 상자보다 앞에서 화면을 가로막는다(기본은 숨김) */
-.sc-liberation .bars {
+/* ── 앞 절반: 어두운 종이, 먼 산 ── */
+.sc-liberation :is(.dim, .sky, .night, .dusk) {
   inset: 0;
-  z-index: 11;
-  display: flex;
-  justify-content: space-evenly;
-  opacity: 0;
-  visibility: hidden;
-  pointer-events: none;
 }
-.sc-liberation .bar {
-  display: flex;
-  flex-direction: column;
-  width: max(18px, 2.7vw);
-  height: 100%;
+.sc-liberation .dim {
+  --paper: #4d4537;
 }
-.sc-liberation .bar i {
-  flex: 1;
-  background: linear-gradient(90deg, #0b0806 0%, #3a2e23 30%, #75634e 48%, #3a2e23 66%, #0b0806 100%);
-  box-shadow: 0 0 28px 6px rgba(0, 0, 0, 0.55);
-}
-.sc-liberation .beam {
-  position: absolute;
+.sc-liberation .hills {
   left: 0;
   right: 0;
-  height: 5.5%;
-  background: linear-gradient(180deg, #1a130d, #4d3f30 45%, #140f0a);
-  box-shadow: 0 0 30px rgba(0, 0, 0, 0.6);
-}
-.sc-liberation .beam-u {
-  top: 0;
-}
-.sc-liberation .beam-d {
   bottom: 0;
+  height: max(34vh, 100vw * 607 / 2048);
+  --plate-spot: #3b352a;
+  --plate-ink: #211d17;
+  --mis: 3;
+}
+.sc-liberation .hills .plate {
+  -webkit-mask-position: center top;
+  mask-position: center top;
+}
+.sc-liberation .hills .plate.spot { -webkit-mask-image: url('../05-army/img/far-spot.webp'); mask-image: url('../05-army/img/far-spot.webp'); }
+.sc-liberation .hills .plate.ink { -webkit-mask-image: url('../05-army/img/far-ink.webp'); mask-image: url('../05-army/img/far-ink.webp'); }
+.sc-liberation .night {
+  background: rgba(10, 9, 9, 0.7);
+  visibility: hidden;
+}
+
+/* ── 뒤 절반: 돌아온 색 ── */
+.sc-liberation .sky {
+  /* 한지 결은 위에 옅게만 얹는다. 곱하기로 깔면 하늘이 누렇게 죽는다 */
+  background: url('../../../../assets/woodblock/hanji.webp') center / cover, linear-gradient(180deg, #9ed2f0 0%, #c6e6f2 50%, #fdeec4 92%);
+  background-blend-mode: soft-light;
+}
+.sc-liberation .dusk {
+  background: linear-gradient(180deg, rgba(120, 88, 96, 0.1), rgba(196, 130, 84, 0.22));
+  pointer-events: none;
+}
+
+/* ── 가운데 칸 ── */
+.sc-liberation .mid {
+  left: calc(50vw - var(--sw) / 2);
+  top: var(--top0);
+  width: var(--sw);
+  height: var(--sh);
+}
+/* 지도: 970×540. 충칭(222.7, 612.5)이 깃대 자리(왼쪽 16.8%)와 맞는다 */
+.sc-liberation .map {
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  aspect-ratio: 970 / 540;
+  overflow: hidden;
+  --paper: #a3b4b3;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.45), 0 14px 30px rgba(0, 0, 0, 0.45);
+  visibility: hidden;
+}
+.sc-liberation .map-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.sc-liberation .map-svg text {
+  font: 800 28px / 1 var(--font-body);
+  fill: #1e1914;
+  paint-order: stroke;
+  stroke: #e2d5b0;
+  stroke-width: 7;
+  stroke-linejoin: round;
+}
+.sc-liberation .land {
+  fill: #d3c39a;
+  transform: translate(4px, -2px);
+}
+.sc-liberation .coast {
+  fill: none;
+  stroke: #2a241c;
+  stroke-width: 3.4;
+  stroke-linejoin: round;
+}
+.sc-liberation .river {
+  fill: none;
+  stroke: #8fa19f;
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+.sc-liberation .wipe {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 26;
+  stroke-dasharray: 1;
+}
+.sc-liberation .dots {
+  fill: none;
+  stroke: #1e1914;
+  stroke-width: 6;
+  stroke-linecap: round;
+  stroke-dasharray: 0.1 14;
+}
+.sc-liberation .t-plan {
+  stroke: #9b241d;
+  stroke-width: 8;
+  stroke-dasharray: 16 14;
+  stroke-linecap: butt;
+}
+.sc-liberation .pt circle {
+  fill: #9b241d;
+  stroke: #f1e6cb;
+  stroke-width: 3;
+}
+.sc-liberation .men {
+  fill: #1a1613;
+}
+.sc-liberation .in-box {
+  fill: #e9dec2;
+  stroke: #2a241c;
+  stroke-width: 3;
+}
+.sc-liberation .india text {
+  font-size: 25px;
+  stroke: none;
+}
+.sc-liberation .horn > :is(path, rect) {
+  fill: #1e1914;
+}
+.sc-liberation .docs rect {
+  fill: #f7efda;
+  stroke: #1e1914;
+  stroke-width: 3;
+}
+/* 인도는 지도 왼쪽 밖이라 화살표로만 가리킨다 */
+.sc-liberation .india .in-t {
+  font-size: 28px;
+  stroke: #e2d5b0;
+}
+.sc-liberation .to-in {
+  fill: none;
+  stroke: #1e1914;
+  stroke-width: 6;
+  stroke-linecap: round;
+  stroke-dasharray: 0.1 13;
+}
+.sc-liberation .head-in {
+  stroke-dasharray: none;
+  stroke-linejoin: round;
+}
+.sc-liberation .decl .paper {
+  fill: #f7efda;
+  stroke: #1e1914;
+  stroke-width: 3;
+}
+.sc-liberation .stamp rect {
+  fill: #a62720;
+}
+.sc-liberation .stamp path {
+  fill: none;
+  stroke: #f7efda;
+  stroke-width: 2.4;
+}
+.sc-liberation .decl > .ln {
+  fill: none;
+  stroke: #4a3f33;
+  stroke-width: 5;
+  stroke-dasharray: 11 4 16 4;
+}
+.sc-liberation .india .ln {
+  fill: none;
+  stroke: #1e1914;
+  stroke-width: 5;
+  stroke-linecap: round;
+}
+
+/* 깃대: 지도의 충칭 점에 선다. 색이 돌아온 뒤에는 화면 아래까지 이어진다(.pole-b) */
+.sc-liberation :is(.pole, .pole-b) {
+  width: max(6px, var(--sw) * 0.014);
+  background: linear-gradient(90deg, #17130f 0 34%, #c9b58c 34% 46%, #17130f 46%);
+}
+.sc-liberation .pole {
+  left: calc(16.8% - max(6px, var(--sw) * 0.014) / 2);
+  top: 0;
+  bottom: calc(var(--sw) * 0.08);
+}
+.sc-liberation .pole::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: -0.9em;
+  width: 1em;
+  height: 1em;
+  margin-left: -0.5em;
+  border-radius: 50%;
+  background: #17130f;
+}
+.sc-liberation .pole-b {
+  left: calc(50vw - var(--sw) / 2 + var(--sw) * 0.168 - max(6px, var(--sw) * 0.014) / 2);
+  top: calc(var(--top0) + var(--sh) * 0.5);
+  bottom: 0;
+}
+/* 태극기 */
+.sc-liberation .flag {
+  left: calc(16.8% + var(--sw) * 0.007);
+  top: 1.2%;
+  width: 62%;
+  aspect-ratio: 3 / 2;
+  transform-origin: 0 0;
+}
+.sc-liberation .droop {
+  width: 100%;
+  height: 100%;
+  transform-origin: 0 0;
+}
+.sc-liberation .cloth {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  --paper: #fdfaf1;
+  background-blend-mode: soft-light;
+  box-shadow: 0 0 0 2px #1a1613, 0 10px 22px rgba(30, 30, 40, 0.28);
+}
+.sc-liberation .tg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.sc-liberation .cloth .tg {
+  mix-blend-mode: multiply;
+}
+.sc-liberation .tg .red { fill: #c8322b; }
+.sc-liberation .tg .blue { fill: #1f4e9c; }
+.sc-liberation .tg .gua {
+  fill: none;
+  stroke: #17130f;
+}
+.sc-liberation .tg .line {
+  fill: none;
+  stroke: #17130f;
+  stroke-width: 0.7;
+}
+.sc-liberation .fold {
+  inset: 0 -40%;
+  background: repeating-linear-gradient(98deg, rgba(40, 40, 60, 0) 0 9%, rgba(40, 40, 60, 0.13) 13%, rgba(40, 40, 60, 0) 18%);
+}
+
+/* 한반도와 38도 선 */
+.sc-liberation .korea {
+  --kh: min(var(--sh) - var(--sw) * 0.45 - 8px, 62vh);
+  left: calc(50% - var(--kh) * 0.375);
+  bottom: 8px;
+  height: var(--kh);
+  aspect-ratio: 864 / 1152;
+  --plate-spot: #7fa56c;
+}
+.sc-liberation .korea > .plate {
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+}
+.sc-liberation .korea > .plate.spot { -webkit-mask-image: url('../07-students/img/map-spot.webp'); mask-image: url('../07-students/img/map-spot.webp'); }
+.sc-liberation .korea > .plate.ink { -webkit-mask-image: url('../07-students/img/map-ink.webp'); mask-image: url('../07-students/img/map-ink.webp'); }
+.sc-liberation .korea svg {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.sc-liberation .k38 {
+  fill: none;
+  stroke: #9b241d;
+  stroke-width: 11;
+  stroke-dasharray: 1;
+}
+.sc-liberation .korea text {
+  font: 800 48px / 1 var(--font-body);
+  fill: #1c1712;
+}
+.sc-liberation .korea .k38-t {
+  fill: #8c1f19;
+}
+.sc-liberation .korea rect {
+  fill: #f4ead2;
+  stroke: #1c1712;
+  stroke-width: 5;
+}
+
+/* 낮은 창: 지도가 작아지는 만큼 이름표를 키운다 */
+@media (max-height: 640px) {
+  .is-pinned .sc-liberation {
+    --ch: 40vh;
+  }
+  .sc-liberation :is(.kn, .ks) {
+    transform-box: fill-box;
+    transform-origin: 100% 50%;
+    transform: scale(1.35);
+  }
+  .sc-liberation .ks {
+    transform-origin: 0 50%;
+  }
+  .sc-liberation .korea .k38-t {
+    font-size: 64px;
+  }
+  .sc-liberation .india text {
+    font-size: 28px;
+  }
+}
+
+/* 광복군: 왼쪽 아래, 깃대를 바라보는 뒷모습 */
+.sc-liberation .army {
+  left: var(--edge);
+  bottom: 3vh;
+  width: min(var(--side), 38vh * 900 / 538);
+  aspect-ratio: 900 / 538;
+  --paper: #dccfae;
+  --plate-spot: #8a7a55;
+  --mis: 3;
+  visibility: hidden;
+}
+.sc-liberation .army > .plate {
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+}
+.sc-liberation .army > .plate.fill { -webkit-mask-image: url('./img/army-body.webp'); mask-image: url('./img/army-body.webp'); }
+.sc-liberation .army > .plate.spot { -webkit-mask-image: url('./img/army-spot.webp'); mask-image: url('./img/army-spot.webp'); }
+.sc-liberation .army > .plate.ink { -webkit-mask-image: url('./img/army-ink.webp'); mask-image: url('./img/army-ink.webp'); }
+
+/* 군중·마을: 화면 아래 띠. 안쪽 상자(.in)는 늘 그림 비율 그대로라 손 자리에 태극기가 맞는다 */
+.sc-liberation :is(.crowd, .village) {
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: var(--ch);
+  visibility: hidden;
+}
+.sc-liberation .in {
+  position: absolute;
+  top: 0;
+  --iw: max(100vw, var(--ch) * 1493 / 454);
+  left: calc(50% - var(--iw) / 2);
+  width: var(--iw);
+  aspect-ratio: 1493 / 454;
+}
+.sc-liberation .village .in {
+  /* 하늘(그림 위 25.5%)은 띠 위로 넘긴다: 전봇대 꼭대기가 잘리지 않는다 */
+  --iw: max(100vw, var(--ch) * 1493 / 709);
+  top: calc(var(--iw) * 951 / 1493 * -0.255);
+  aspect-ratio: 1493 / 951;
+}
+.sc-liberation .in > .plate {
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+}
+/* 흰옷은 누런 종이색이 아니라 흰색으로 남긴다 */
+.sc-liberation .crowd .plate.fill {
+  background: #fbf6ea;
+}
+.sc-liberation .crowd .plate.spot {
+  background: linear-gradient(90deg, #3f5f8c 0 15%, #5d7f9b 27%, #7d8f63 33%, #3f5f8c 42% 60%, #8a7650 66%, #466a93 78%, #6f8a6b 90%, #3f5f8c);
+}
+.sc-liberation .village .plate {
+  --paper: #faf2dc;
+}
+.sc-liberation .village .plate.spot {
+  background: linear-gradient(180deg, #6f9e62 0 30%, #8da65c 46%, #c39a58 62%, #b98d52);
+}
+.sc-liberation .crowd .plate.fill { -webkit-mask-image: url('./img/crowd-body.webp'); mask-image: url('./img/crowd-body.webp'); }
+.sc-liberation .crowd .plate.spot { -webkit-mask-image: url('./img/crowd-spot.webp'); mask-image: url('./img/crowd-spot.webp'); }
+.sc-liberation .crowd .plate.ink { -webkit-mask-image: url('./img/crowd-ink.webp'); mask-image: url('./img/crowd-ink.webp'); }
+.sc-liberation .village .plate.fill { -webkit-mask-image: url('./img/village-body.webp'); mask-image: url('./img/village-body.webp'); }
+.sc-liberation .village .plate.spot { -webkit-mask-image: url('./img/village-spot.webp'); mask-image: url('./img/village-spot.webp'); }
+.sc-liberation .village .plate.ink { -webkit-mask-image: url('./img/village-ink.webp'); mask-image: url('./img/village-ink.webp'); }
+
+/* 진행 표시(HUD) 밑받침: 촘촘한 그림 위에서도 읽히게 종이 한 조각을 깐다 */
+.is-pinned .sc-liberation :is(.crowd, .village)::after {
+  content: '';
+  position: absolute;
+  right: calc(var(--gutter-r) - 12px);
+  bottom: calc(env(safe-area-inset-bottom, 0px) + 13px);
+  width: 282px;
+  height: 30px;
+  background: #fbf5e6;
+}
+
+/* 손에 든 태극기: 기준점은 손바닥. 막대는 위로, 천은 막대 오른쪽으로 */
+.sc-liberation .hf {
+  --u: calc(var(--iw) * 0.047 * var(--k));
+  width: 0;
+  height: 0;
+}
+.sc-liberation .hf-in {
+  position: absolute;
+  left: 0;
+  bottom: calc(var(--u) * -0.35);
+  width: var(--u);
+  height: calc(var(--u) * 1.75);
+}
+.sc-liberation .hf-in b {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: max(2px, var(--u) * 0.045);
+  background: #17130f;
+}
+.sc-liberation .hf-c {
+  position: absolute;
+  left: max(2px, var(--u) * 0.045);
+  top: 0;
+  width: calc(var(--u) * 0.6 + var(--u) * 0.4 * var(--ar) / 1.5);
+  aspect-ratio: var(--ar);
+  background: #fdfaf1;
+  box-shadow: 0 0 0 1.5px #17130f;
+}
+
+/* 백범일지 */
+.sc-liberation .book {
+  left: calc(50vw - var(--sw) * 0.27);
+  bottom: 7vh;
+  width: calc(var(--sw) * 0.54);
+  overflow: visible;
+  filter: drop-shadow(0 8px 10px rgba(30, 20, 10, 0.45));
+  visibility: hidden;
+}
+.sc-liberation .bk-b { fill: #2c4a6b; stroke: #17130f; stroke-width: 4; }
+.sc-liberation .bk-p { fill: #f8f0db; stroke: #17130f; stroke-width: 3; }
+.sc-liberation .bk-l { fill: none; stroke: #6a5f50; stroke-width: 5; stroke-dasharray: 9 4 14 5; }
+.sc-liberation .bk-t { fill: #fffaf0; stroke: #17130f; stroke-width: 2.5; }
+.sc-liberation .bk-h { fill: #b98a4c; stroke: #17130f; stroke-width: 3; }
+.sc-liberation .bk-i { fill: #17130f; }
+.sc-liberation .book text { font: 700 21px / 1 var(--font-display); fill: #17130f; }
+
+/* 다음 권 책등 */
+.sc-liberation .next {
+  right: 0;
+  bottom: 17vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5em;
+  margin: 0;
+  padding: 1.1em 0.55em;
+  writing-mode: vertical-rl;
+  color: #f3e7cd;
+  background: #2c4a6b;
+  box-shadow: inset 3px 0 0 rgba(255, 255, 255, 0.14), -4px 6px 14px rgba(20, 20, 30, 0.35);
+}
+.sc-liberation .next b { font: 700 19px / 1 var(--font-hanja); }
+.sc-liberation .next span { font: 600 16px / 1 var(--font-display); letter-spacing: 0.1em; }
+
+/* 덮인 사진첩: 표지 장면의 겉장과 같은 천·금박·이름판 */
+.sc-liberation .shut {
+  inset: 0;
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: 2.4vh;
+  color: #e5d3b3;
+  background: #3b2d22 url('../00-opener/img/cover.webp') center / cover;
+  box-shadow: inset 0 0 0 14px rgba(0, 0, 0, 0.14), inset 0 0 0 15px rgba(229, 211, 179, 0.2);
+  visibility: hidden;
+}
+.sc-liberation .shut-window {
+  position: relative;
+  width: min(40vw, 66vh);
+  aspect-ratio: 1200 / 764;
+  --paper: #f6ecd2;
+  --plate-spot: #7da367;
+  border: 3px solid #d6c6a3;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.5), 0 2px 3px rgba(0, 0, 0, 0.5);
+}
+.sc-liberation .shut-window .plate.spot { -webkit-mask-image: url('../00-opener/img/village-spot.webp'); mask-image: url('../00-opener/img/village-spot.webp'); }
+.sc-liberation .shut-window .plate.ink { -webkit-mask-image: url('../00-opener/img/village-ink.webp'); mask-image: url('../00-opener/img/village-ink.webp'); }
+.sc-liberation .shut b {
+  margin-right: -0.4em;
+  font: 700 clamp(24px, 3.6vw, 44px) / 1 var(--font-hanja);
+  letter-spacing: 0.4em;
+  color: #c9a75e;
+  text-shadow: 0 -1px 0 rgba(0, 0, 0, 0.6), 0 1px 0 rgba(255, 226, 160, 0.18);
+}
+.sc-liberation .shut small {
+  font: 500 13px/1 var(--font-mono);
+  letter-spacing: 0.24em;
+}
+
+/* 감옥 문(쪽지 안의 작은 그림). 끝 모습 = 문이 열리고 사람들이 나온 뒤 */
+.sc-liberation .c-free p {
+  margin: 0;
+}
+.sc-liberation .gate {
+  display: block;
+  width: min(100%, 20rem);
+  margin: 10px auto 0;
+}
+.sc-liberation .gate .wall { fill: #3a3029; }
+.sc-liberation .gate .brick { fill: none; stroke: #8d7a62; stroke-width: 1.6; }
+.sc-liberation .gate .ground { stroke: #1a1613; stroke-width: 4; }
+.sc-liberation .gate .who path { fill: #fffaf0; stroke: #1a1613; stroke-width: 2.6; }
+.sc-liberation .gate .who circle { fill: #1a1613; }
+.sc-liberation .gate .door {
+  --open: 0.2;
+  transform-origin: 252px 70px;
+  transform: scaleX(var(--open));
+}
+.sc-liberation .gate .door rect { fill: #6b5a48; stroke: #14100d; stroke-width: 3; }
+.sc-liberation .gate .door path { fill: none; stroke: #14100d; stroke-width: 4; }
+
+/* ───────── 글 ───────── */
+.is-pinned .sc-liberation :is(.cause, .head) {
+  left: var(--edge);
+  right: auto;
+  top: calc(var(--top0) + 2.5vh);
+  width: var(--side);
+  max-width: none;
+  margin: 0;
+  text-align: left;
+}
+.is-pinned .sc-liberation .cause {
+  color: #f1e6d0;
+  font-size: clamp(17px, min(1.7vw, 3vh), 26px);
+}
+.is-pinned .sc-liberation .cause::before {
+  content: none;
+}
+/* 색이 돌아온 하늘 위라 어두운 글씨 */
+.is-pinned .sc-liberation :is(.head, .hook) {
+  color: #16202a;
+  text-shadow: none;
+}
+.is-pinned .sc-liberation :is(.head, .hook)::before {
+  content: none;
+}
+.is-pinned .sc-liberation .head .sc-label {
+  color: #7f1c16;
+}
+.is-pinned .sc-liberation .head .yr {
+  font-size: clamp(44px, min(5.6vw, 10vh), 92px);
+}
+.is-pinned .sc-liberation .head .event {
+  margin-top: 1.4vh;
+  font-size: clamp(18px, min(1.85vw, 3.3vh), 29px);
+}
+.is-pinned .sc-liberation :is(.cap, .memo, .hook, .play) {
+  left: auto;
+  right: max(3.4vw, var(--gutter-r));
+  top: calc(var(--top0) + 2.5vh);
+  bottom: auto;
+  width: var(--side);
+  max-width: 25rem;
+  margin: 0;
+  box-sizing: border-box;
+  text-align: left;
+}
+.is-pinned .sc-liberation .hook {
+  font-size: clamp(17.5px, min(1.75vw, 3.1vh), 27px);
+}
+
+/* 쌓아 보기: 그림 칸(62svh) 안에 태극기와 군중. 지도·책은 글이 대신한다 */
+.is-flat .sc-liberation {
+  --top0: 52px;
+  --sw: min(86vw, 52svh);
+  --sh: 56svh;
+  --ch: 24svh;
+}
+.is-flat .sc-liberation .crowd {
+  visibility: visible;
+}
+.is-flat .sc-liberation .page {
+  clip-path: none;
+}
+.is-flat .sc-liberation :is(.korea, .next, .corners, .dusk, .shut) {
+  display: none;
+}
+
+/* ───────── 체험: 태극기 만들기 ───────── 카드 틀은 base.css의 공통 체험 카드 */
+.is-pinned .sc-liberation .play {
+  gap: 8px;
+}
+.sc-liberation .flag-btn {
+  align-self: stretch;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px 12px;
+  padding: 10px;
+}
+.sc-liberation .mini {
+  flex: none;
+  width: min(9.4rem, 100%);
+  aspect-ratio: 3 / 2;
+  --paper: #fffdf6;
+  background-blend-mode: soft-light;
+  box-shadow: 0 0 0 1.5px #3a3028, 0 3px 6px rgba(40, 30, 20, 0.3);
+}
+.sc-liberation .flag-label {
+  font: 600 15.5px / 1.3 var(--font-display);
+}
+.sc-liberation .flag-n {
+  font-size: 15px;
+}
+.is-pinned .sc-liberation .flag-n {
+  min-height: 6.4em;
+}
+@media (hover: hover) {
+  .sc-liberation .flag-btn:hover .flag-label {
+    color: #a62720;
+  }
 }

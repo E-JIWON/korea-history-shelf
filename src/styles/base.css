@@ -462,10 +462,6 @@ svg {
   text-align: center;
   background: var(--ink);
 }
-.chapter-end-text {
-  margin: 0;
-  font: 300 clamp(28px, 4vw, 52px) / 1.3 var(--font-display);
-}
 
 /* 필름 질감: 장 전체에 깔리고, 장면이 --grain을 바꿔 세기를 조절한다 */
 .grain {
