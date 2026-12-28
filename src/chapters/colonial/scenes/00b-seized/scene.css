@@ -267,7 +267,7 @@
 .is-pinned .sc-seized .head .yr {
   font-size: clamp(48px, min(6.4vw, 12vh), 96px);
 }
-.is-pinned .sc-seized :is(.c-treaty, .memo, .c-name, .c-gov, .c-ban, .c-shame, .hook) {
+.is-pinned .sc-seized :is(.c-treaty, .memo, .c-name, .c-gov, .c-shame, .hook) {
   left: 0;
   right: 0;
   bottom: calc(env(safe-area-inset-bottom, 0px) + 68px);
@@ -284,5 +284,4 @@
 .is-pinned .sc-seized .memo { transform: rotate(0.8deg); }
 .is-pinned .sc-seized .c-name { transform: rotate(0.4deg); }
 .is-pinned .sc-seized .c-gov { transform: rotate(-0.4deg); }
-.is-pinned .sc-seized .c-ban { transform: rotate(0.5deg); }
 .is-pinned .sc-seized .c-shame { transform: rotate(-0.6deg); }

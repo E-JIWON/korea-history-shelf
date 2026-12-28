@@ -69,10 +69,10 @@ export default {
       { say: war, off: [labor] },
       // 8. 탄광 사진이 어두워진다 · 가혹한 노동
       { say: hard, off: [war], act: () => gsap.fromTo(q('.p-mine'), { filter: 'brightness(1)' }, { filter: 'brightness(0.7)', duration: 0.8, ease: 'power1.inOut', ...later }) },
-      // 9. 탄광 사진이 빠지고 빈 공문만 남는다 · 정신대
-      { say: girls, off: [hard], act: () => drop('.p-mine') },
-      // 10. 학도병 사진이 꽂힌다 · 학도병과 징병
-      { say: draft, off: [girls], act: () => pin('.p-students', 1.5) },
+      // 9. 탄광 사진이 빠지고 공장 사진이 꽂힌다 · 정신대
+      { say: girls, off: [hard], act: () => gsap.timeline().add(drop('.p-mine'), 0).add(pin('.p-girls', 1), 0.2) },
+      // 10. 공장 사진이 빠지고 학도병 사진이 꽂힌다 · 학도병과 징병
+      { say: draft, off: [girls], act: () => gsap.timeline().add(drop('.p-girls'), 0).add(pin('.p-students', 1.5), 0.2) },
       // 11. 징용 영장 한 장이 날아와 걸린다 · 숨은 이야기
       { say: memo, off: [draft], act: () => gsap.fromTo(q('.order'), { autoAlpha: 0, y: -50, rotation: 20 }, { autoAlpha: 1, y: 0, rotation: 6, duration: 0.8, ease: 'power3.out', ...later }) },
       // 12. 사진과 영장이 흐려진다 · 잇는 말

@@ -160,7 +160,7 @@
 /* ───────── 글(문장 쪽지 방식, 공통 규칙은 base.css의 .txt.story) ─────────
    제목은 왼쪽 위 하늘, 헌병 문장은 헌병 옆, 토지·회사령 문장은 도장 줄 왼쪽, 잇는 말은 아래 가운데. */
 /* 헌병 문장: 헌병(오른쪽 6vw, 높이 84%, 너비 --gw) 바로 왼쪽 */
-.is-pinned .sc-rule .c-mp {
+.is-pinned .sc-rule :is(.c-mp, .c-ban) {
   right: calc(6vw + var(--gw) + 2vw);
   top: 31%;
   width: min(20rem, 28vw);
@@ -201,7 +201,7 @@
 
 /* 낮은 창: 제목 끝과 헌병 문장이 겹치지 않게 두 쪽지를 조금 내린다 */
 @media (max-height: 560px) {
-  .is-pinned .sc-rule .c-mp {
+  .is-pinned .sc-rule :is(.c-mp, .c-ban) {
     top: 39%;
   }
   .is-pinned .sc-rule .memo {

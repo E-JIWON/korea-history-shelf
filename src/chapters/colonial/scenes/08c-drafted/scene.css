@@ -1,5 +1,5 @@
 /* 장면 13 · 전쟁 동원과 수탈: 어두운 책상 위 화면 가득 관청 공문 한 장. 맨 위 머리기사 `國家總動員法`, 그 아래 계기·제목,
-   왼쪽에 판화 사진이 박자마다 한 장씩 꽂히고(공출 → 탄광 → 학도병), 쪽지는 오른쪽 여백에 하나씩.
+   왼쪽에 판화 사진이 박자마다 한 장씩 꽂히고(공출 → 탄광 → 공장 → 학도병), 쪽지는 오른쪽 여백에 하나씩.
    강조색은 관인의 빨강 하나. 판은 3px 어긋나 있다(식민지 장면). 기본 상태 = 장면이 끝난 모습(흐려진 학도병 사진과 징용 영장). */
 .sc-drafted {
   --bg: #2a2119;
@@ -103,10 +103,12 @@
 .sc-drafted .p-goods > .plate.spot { -webkit-mask-image: url('./img/goods-spot.webp'); mask-image: url('./img/goods-spot.webp'); }
 .sc-drafted .p-mine > .plate.ink { -webkit-mask-image: url('./img/mine-ink.webp'); mask-image: url('./img/mine-ink.webp'); }
 .sc-drafted .p-mine > .plate.spot { -webkit-mask-image: url('./img/mine-spot.webp'); mask-image: url('./img/mine-spot.webp'); }
+.sc-drafted .p-girls > .plate.ink { -webkit-mask-image: url('./img/girls-ink.webp'); mask-image: url('./img/girls-ink.webp'); }
+.sc-drafted .p-girls > .plate.spot { -webkit-mask-image: url('./img/girls-spot.webp'); mask-image: url('./img/girls-spot.webp'); }
 .sc-drafted .p-students > .plate.ink { -webkit-mask-image: url('./img/students-ink.webp'); mask-image: url('./img/students-ink.webp'); }
 .sc-drafted .p-students > .plate.spot { -webkit-mask-image: url('./img/students-spot.webp'); mask-image: url('./img/students-spot.webp'); }
 /* 끝 모습: 학도병 사진과 영장만 흐리게 남는다 */
-.sc-drafted :is(.p-goods, .p-mine) {
+.sc-drafted :is(.p-goods, .p-mine, .p-girls) {
   visibility: hidden;
 }
 .sc-drafted :is(.p-students, .order) {

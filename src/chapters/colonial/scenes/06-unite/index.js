@@ -35,13 +35,25 @@ export default {
             .fromTo(tree, { autoAlpha: 1, y: 0 }, { autoAlpha: 1, y: 0, duration: 0.01 }, 0)
             .add(printIn(gsap, qa('.tree > .plate'), { from: 'top', duration: 1.1, gap: 0.1 }), 0),
       },
-      // 2. 어린이날 쪽지(글만 옮겨 왔다)
-      { say: child, off: [cause] },
-      // 3. 쪽빛·주홍 물줄기가 양쪽 뿌리 끝에 따로 조금씩 비친다 · 두 갈래로 나뉨
+      // 2. 쪽지 위에 작은 판화 한 장이 걸린다(손잡고 걷는 아이들) · 어린이날
+      {
+        say: child,
+        off: [cause],
+        act: () =>
+          gsap
+            .timeline()
+            .fromTo(q('.kids'), { autoAlpha: 0, y: -16 }, { autoAlpha: 1, y: 0, duration: 0.5, ease: 'power2.out' }, 0)
+            .add(printIn(gsap, qa('.kids > .plate'), { from: 'left', duration: 0.9, gap: 0.1 }), 0.2),
+      },
+      // 3. 아이들 그림이 걷히고, 쪽빛·주홍 물줄기가 양쪽 뿌리 끝에 따로 조금씩 비친다 · 두 갈래로 나뉨
       {
         say: split2,
         off: [child],
-        act: () => gsap.fromTo(qa('.blue, .red'), { strokeDashoffset: 1, autoAlpha: 0 }, { strokeDashoffset: 0.65, autoAlpha: 1, duration: 0.9, ease: 'power2.out', stagger: 0.15 }),
+        act: () =>
+          gsap
+            .timeline()
+            .fromTo(q('.kids'), { autoAlpha: 1 }, { autoAlpha: 0, duration: 0.4, ease: 'none', ...later }, 0)
+            .fromTo(qa('.blue, .red'), { strokeDashoffset: 1, autoAlpha: 0 }, { strokeDashoffset: 0.65, autoAlpha: 1, duration: 0.9, ease: 'power2.out', stagger: 0.15 }, 0),
       },
       // 4. 쪽빛이 먼저, 이어서 주홍이 줄기 쪽으로 올라오다가 만나기 전에 멈춘다 · 한쪽은… 다른 쪽은…
       { say: two, off: [split2], act: () => streams(0.65, 0.14, { stagger: 0.5 }) },
@@ -102,7 +114,7 @@ export default {
             .fromTo(q('.girls'), { autoAlpha: 0, y: 14 }, { autoAlpha: 1, y: 0, duration: 0.8, ease: 'power2.out' }, 0)
             .fromTo(q('.naju'), { x: 0 }, { keyframes: { x: [0, -7, 6, -4, 3, 0] }, duration: 0.5, ease: 'none' }, 1.1),
       },
-      // 11. 두루마리가 광주 거리로 밀리고 행렬이 찍히며 '11. 3'이 크게 부푼다 · 장면의 절정
+      // 11. 두루마리가 광주 거리로 밀리고 행렬이 찍히며 '1929. 11. 3'이 크게 부푼다 · 장면의 절정
       {
         say: rise,
         off: [naju],

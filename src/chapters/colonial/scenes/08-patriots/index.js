@@ -3,7 +3,7 @@ import './scene.css';
 import { printIn, story } from '@/engine/beats.js';
 import { iris } from '@/engine/transitions.js';
 
-/** 장면 7 · 의열 투쟁 (1919~1932). 위에 걸린 판화에 경성 밤거리(의열단) → 도쿄 → 상하이가 차례로 찍히고,
+/** 장면 7 · 의열 투쟁 (1919~1932). 위에 걸린 판화에 경성 밤거리(의열단) → 상하이 골목(임시정부) → 도쿄 → 상하이가 차례로 찍히고,
  *  아래 회중시계 둘은 임시정부 박자에 등불이 켜지며 주인공이 된다. 문장 하나 = 그림 동작 하나. */
 export default {
   id: 'patriots',
@@ -64,7 +64,7 @@ export default {
             .fromTo(qa('.smoke path'), { strokeDashoffset: 1, autoAlpha: 0 }, { strokeDashoffset: 0, autoAlpha: 1, duration: 1.1, ease: 'sine.out', stagger: 0.2 }, 1.1)
             .fromTo(q('.stag small'), { autoAlpha: 0, scale: 1.8 }, { autoAlpha: 1, scale: 1, duration: 0.3, ease: 'power4.in' }, 1.1),
       },
-      // 5. 첫 제목과 거리 판이 걷히고 빈 판화만 남는다. 시계 위 등불이 처음 켜지고 시계가 또렷해진다 · 홀로 버틴 임시정부
+      // 5. 첫 제목과 거리 판이 걷히고 그 자리에 상하이 밤 골목이 찍힌다. 시계 위 등불이 처음 켜지고 시계가 또렷해진다 · 홀로 버틴 임시정부
       {
         say: alone,
         off: [gov, head],
@@ -72,6 +72,9 @@ export default {
           gsap
             .timeline()
             .fromTo(street, { autoAlpha: 1 }, { autoAlpha: 0, duration: 0.6, ease: 'none', ...later }, 0)
+            .fromTo(q('.alley'), { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.01 }, 0.5)
+            .add(printIn(gsap, [q('.alley'), ...qa('.alley > .plate')], { from: 'left', duration: 1, gap: 0.08 }), 0.5)
+            .fromTo(q('.t-alley'), { autoAlpha: 0, y: -6 }, { autoAlpha: 1, y: 0, duration: 0.4, ease: 'power2.out' }, 1.2)
             .fromTo(q('.lamp'), { autoAlpha: 0 }, { autoAlpha: 0.7, duration: 1, ease: 'power1.inOut' }, 0.3)
             .fromTo(q('.watches'), { autoAlpha: 0.25 }, { autoAlpha: 1, duration: 1, ease: 'power1.inOut', ...later }, 0.3),
       },
@@ -87,17 +90,18 @@ export default {
       },
       // 7. 둘째 제목(연도와 사건)이 첫 제목 자리에 뜬다 · 1932년
       { say: head2 },
-      // 8. 도쿄 판이 찍히고, 행렬 위에서 빛 고리가 퍼진다 · 이봉창
+      // 8. 상하이 골목이 걷히고 도쿄 판이 찍히고, 행렬 위에서 빛 고리가 퍼진다 · 이봉창
       {
         say: lee,
         off: [kim],
         act: () =>
           gsap
             .timeline()
-            .fromTo(q('.tokyo'), { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.01, ...later }, 0)
-            .add(printIn(gsap, qa('.tokyo > .plate'), { from: 'left', duration: 1, gap: 0.1 }), 0)
-            .fromTo(q('.t-tokyo'), { autoAlpha: 0, y: -6 }, { autoAlpha: 1, y: 0, duration: 0.4, ease: 'power2.out', ...later }, 0.7)
-            .add(flash(q('.b-tokyo')), 1.1),
+            .fromTo(qa('.alley, .t-alley'), { autoAlpha: 1 }, { autoAlpha: 0, duration: 0.35, ease: 'none', ...later }, 0)
+            .fromTo(q('.tokyo'), { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.01, ...later }, 0.35)
+            .add(printIn(gsap, qa('.tokyo > .plate'), { from: 'left', duration: 1, gap: 0.1 }), 0.35)
+            .fromTo(q('.t-tokyo'), { autoAlpha: 0, y: -6 }, { autoAlpha: 1, y: 0, duration: 0.4, ease: 'power2.out', ...later }, 1.05)
+            .add(flash(q('.b-tokyo')), 1.45),
       },
       // 9. 도쿄 판이 걷혀 빈 판화만 남고, 시계 둘이 한 번 부풀며 등불이 가장 밝아진다 · 바꿔 찬 시계
       {

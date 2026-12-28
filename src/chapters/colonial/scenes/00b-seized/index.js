@@ -12,7 +12,7 @@ export default {
   play(el, gsap) {
     const q = (s) => el.querySelector(s);
     const qa = (s) => el.querySelectorAll(s);
-    const [cause, head, treaty, memo, name, gov, ban, shame, hook] = ['.cause', '.head', '.c-treaty', '.memo', '.c-name', '.c-gov', '.c-ban', '.c-shame', '.hook'].map(q);
+    const [cause, head, treaty, memo, name, gov, shame, hook] = ['.cause', '.head', '.c-treaty', '.memo', '.c-name', '.c-gov', '.c-shame', '.hook'].map(q);
 
     const t = story(gsap, [
       // 1. 비 오는 정문 판화가 위에서부터 찍히고, 깃대에 태극기가 걸려 있고, 열린 문 기둥에 빼앗긴 권리의 봉인 띠가 하나씩 붙는다 · 계기
@@ -59,25 +59,23 @@ export default {
             .fromTo(q('.strike'), { scaleX: 0, transformOrigin: '0% 50%' }, { scaleX: 1, duration: 0.35, ease: 'power2.inOut' }, 0)
             .fromTo(q('.n-name .new'), { autoAlpha: 0, scale: 2.2, rotate: -24 }, { autoAlpha: 1, scale: 1, rotate: -6, duration: 0.3, ease: 'power4.in' }, 0.45),
       },
-      // 5. 그림은 멈추고 조선총독부와 총독의 권한
-      { say: gov, off: [name] },
-      // 6. 문짝 두 짝이 천천히 닫힌다 · 집회 금지·단체 해산·신문
+      // 5. 문짝 두 짝이 천천히 닫힌다 · 조선총독부와 총독의 권한
       {
-        say: ban,
-        off: [gov],
+        say: gov,
+        off: [name],
         act: () =>
           gsap
             .timeline()
             .fromTo(q('.leaf.l'), { rotationY: 72 }, { rotationY: 0, duration: 1.6, ease: 'power2.inOut' }, 0)
             .fromTo(q('.leaf.r'), { rotationY: -72 }, { rotationY: 0, duration: 1.6, ease: 'power2.inOut' }, 0.08),
       },
-      // 7. 장면이 조금 더 어두워진다 · 경술국치라는 이름
+      // 6. 장면이 조금 더 어두워진다 · 경술국치라는 이름
       {
         say: shame,
-        off: [ban],
+        off: [gov],
         act: () => gsap.fromTo(q('.shade'), { opacity: 0 }, { opacity: 0.38, duration: 1, ease: 'none' }),
       },
-      // 8. 빗속 오른쪽으로 의병 몇이 걸어 나간다 · 만주와 연해주로(다음 장면으로 잇는 말)
+      // 7. 빗속 오른쪽으로 의병 몇이 걸어 나간다 · 만주와 연해주로(다음 장면으로 잇는 말)
       {
         say: hook,
         off: [shame],

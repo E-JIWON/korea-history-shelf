@@ -13,8 +13,8 @@ export default {
   play(el, gsap) {
     const q = (s) => el.querySelector(s);
     const qa = (s) => el.querySelectorAll(s);
-    const [cause, head, spread, suppress, culture, police, rice, memo, hook, card] = [
-      '.cause', '.head', '.c-spread', '.c-suppress', '.c-culture', '.c-police', '.c-rice', '.memo', '.hook', '.play',
+    const [cause, head, spread, suppress, head2, culture, police, rice, memo, hook, card] = [
+      '.cause', '.head', '.c-spread', '.c-suppress', '.head2', '.c-culture', '.c-police', '.c-rice', '.memo', '.hook', '.play',
     ].map(q);
     // 쾅 찍기: 크게 떠 있다가 기울어진 채 내려앉는다
     const slam = (n, from = 2.4) =>
@@ -69,7 +69,7 @@ export default {
       { say: card, act: () => gsap.timeline().to({}, { duration: 2.2 }) },
       // 5. 숨은 이야기(유관순). 그림은 만세가 번진 그대로 두고, 카드는 여기서 빠진다
       { say: memo, off: [spread, card] },
-      // 6. 총칼로 진압: 판이 탁 어긋나고 장면이 잠깐 어두워진다 · 진압 문장
+      // 6. 총칼로 진압: 판이 탁 어긋나고 장면이 어두워지며, 높이 들었던 앞줄 태극기가 천천히 내려간다(가운데 줄은 남는다) · 진압 문장
       {
         say: suppress,
         off: [memo],
@@ -77,27 +77,35 @@ export default {
           gsap
             .timeline()
             .fromTo(el, { '--mis': 1 }, { '--mis': 5, duration: 0.25, ease: 'power4.out', immediateRender: false }, 0)
-            .fromTo(q('.shade'), { opacity: 0 }, { opacity: 0.2, duration: 0.4, ease: 'power2.out', immediateRender: false }, 0),
+            .fromTo(q('.shade'), { opacity: 0 }, { opacity: 0.35, duration: 0.8, ease: 'power1.inOut', immediateRender: false }, 0)
+            .fromTo(qa('.row.front .u'), { yPercent: 0 }, { yPercent: 110, duration: 1.8, ease: 'sine.inOut', stagger: 0.2, immediateRender: false }, 0.2),
       },
-      // 7. 판이 2px로 돌아오고 막이 조금 걷힌다. 萬歲가 바래고 손 물결이 가라앉고, 선언서·날짜 쪽지가 위로 걷힌 자리에
-      //    신문 한 면이 오른쪽부터 펼쳐져 제호·머리기사·기사 단이 찍힌다 · 문화통치 문장
+      // 7. 첫 제목(1919)이 빠지고 같은 자리에 둘째 제목이 뜬다. 판이 2px로 돌아오고 막이 조금 걷히고, 萬歲가 바래고
+      //    손 물결이 가라앉고, 선언서·날짜 쪽지가 위로 걷힌다 · 1920년대 문화통치
       {
-        say: culture,
-        off: [suppress],
+        say: head2,
+        off: [suppress, head],
         act: () =>
           gsap
             .timeline()
             .fromTo(el, { '--mis': 5 }, { '--mis': 2, duration: 0.5, ease: 'power2.inOut', immediateRender: false }, 0)
-            .fromTo(q('.shade'), { opacity: 0.2 }, { opacity: 0.15, duration: 0.5, ease: 'none', immediateRender: false }, 0)
+            .fromTo(q('.shade'), { opacity: 0.35 }, { opacity: 0.15, duration: 0.5, ease: 'none', immediateRender: false }, 0)
             .fromTo(q('.manse'), { opacity: 1 }, { opacity: 0.5, duration: 0.7, ease: 'none' }, 0)
             .fromTo(qa('.row'), { yPercent: 0, autoAlpha: 1 }, { yPercent: 40, autoAlpha: 0, duration: 0.7, ease: 'power2.in', stagger: 0.1 }, 0)
             .fromTo(q('.decl'), { yPercent: 0, autoAlpha: 1 }, { yPercent: -10, autoAlpha: 0, duration: 0.5, ease: 'power2.in' }, 0.1)
-            .fromTo(q('.date'), { autoAlpha: 1 }, { autoAlpha: 0, duration: 0.3, ease: 'power1.in', immediateRender: false }, 0.1)
+            .fromTo(q('.date'), { autoAlpha: 1 }, { autoAlpha: 0, duration: 0.3, ease: 'power1.in', immediateRender: false }, 0.1),
+      },
+      // 7-2. 선언서가 있던 자리에 신문 한 면이 오른쪽부터 펼쳐져 제호·머리기사·기사 단이 찍힌다 · 보통 경찰과 한글 신문
+      {
+        say: culture,
+        act: () =>
+          gsap
+            .timeline()
             // 그림자(filter)가 잘리지 않게 바깥으로 넉넉히 연 inset까지 편다
-            .fromTo(q('.news'), { clipPath: 'inset(-10% -10% -10% 110%)' }, { clipPath: 'inset(-10% -10% -10% -10%)', duration: 0.8, ease: 'power3.inOut' }, 0.45)
-            .fromTo(q('.mast'), { autoAlpha: 0, scale: 1.25 }, { autoAlpha: 1, scale: 1, duration: 0.3, ease: 'power4.in' }, 1)
-            .fromTo(q('.rule'), { scaleX: 0, transformOrigin: '100% 50%' }, { scaleX: 1, duration: 0.5, ease: 'power2.out' }, 1.2)
-            .fromTo(qa('.hl, .tier'), { clipPath: 'inset(0% 0% 0% 100%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 0.6, ease: 'power2.inOut', stagger: 0.2 }, 1.3),
+            .fromTo(q('.news'), { clipPath: 'inset(-10% -10% -10% 110%)' }, { clipPath: 'inset(-10% -10% -10% -10%)', duration: 0.8, ease: 'power3.inOut' }, 0)
+            .fromTo(q('.mast'), { autoAlpha: 0, scale: 1.25 }, { autoAlpha: 1, scale: 1, duration: 0.3, ease: 'power4.in' }, 0.55)
+            .fromTo(q('.rule'), { scaleX: 0, transformOrigin: '100% 50%' }, { scaleX: 1, duration: 0.5, ease: 'power2.out' }, 0.75)
+            .fromTo(qa('.hl, .tier'), { clipPath: 'inset(0% 0% 0% 100%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 0.6, ease: 'power2.inOut', stagger: 0.2 }, 0.85),
       },
       // 8. 앞줄 군중이 내려가고 그 자리에 논·철길·부두 띠가 찍히고 앞바다에 배가 뜬다. 흰옷 마을 사람들 옆으로 경찰이 늘어서고,
       //    마을 사람 조각이 둘째·셋째 사이에서 찢겨 작은 조각이 경찰 쪽으로 기운다. 이어서 신문 기사 위로 검은 막대가 덮이고
@@ -138,7 +146,7 @@ export default {
       //     · 독립운동의 중심을 만들자는 목소리(다음 장면 임시정부로)
       {
         say: hook,
-        off: [rice],
+        off: [rice, head2],
         act: () =>
           gsap
             .timeline()

@@ -13,7 +13,7 @@ export default {
   play(el, gsap) {
     const q = (s) => el.querySelector(s);
     const qa = (s) => el.querySelectorAll(s);
-    const [cause, head, mp, memo, land, co, hook] = ['.cause', '.head', '.c-mp', '.memo', '.c-land', '.c-co', '.hook'].map(q);
+    const [cause, head, mp, memo, ban, land, co, hook] = ['.cause', '.head', '.c-mp', '.memo', '.c-ban', '.c-land', '.c-co', '.hook'].map(q);
 
     const t = story(gsap, [
       // 1. 겨울 논 판화가 위에서부터 찍히고(별색판 → 먹판), 가까운 풀이 올라온다 · 계기 문장
@@ -35,10 +35,12 @@ export default {
       },
       // 3-2. 칼 옆에 숨은 이야기 쪽지
       { say: memo },
+      // 3-3. 헌병은 그대로 서 있고, 헌병경찰 쪽지가 있던 자리에 · 정치 모임과 신문을 막은 문장(장면 1에서 옮김)
+      { say: ban, off: [mp, memo] },
       // 4. 측량선이 논을 가르고 지번이 매겨지고, 총독부 도장이 쾅 찍힌다 · 토지조사사업 문장
       {
         say: land,
-        off: [mp, memo],
+        off: [ban],
         act: () =>
           gsap
             .timeline()

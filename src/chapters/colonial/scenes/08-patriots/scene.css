@@ -1,5 +1,5 @@
 /* 장면 7 · 의열 투쟁(의열단 + 한인애국단): 먹남색 밤, 아래 가운데에 회중시계 둘(주인공)이 놓이고, 위에 걸린 판화 한 장에
-   경성 밤거리(1921, 의열단) → 도쿄(1932. 1) → 상하이(1932. 4)가 차례로 찍힌다. 의거 순간은 흰 빛 고리로만.
+   경성 밤거리(1921, 의열단) → 상하이 골목(1931, 임시정부) → 도쿄(1932. 1) → 상하이(1932. 4)가 차례로 찍힌다. 의거 순간은 흰 빛 고리로만.
    의열단 박자에는 시계가 등불 없이 흐릿하다가 임시정부 박자에 등불이 켜진다. 도장 둘(義烈團 → 韓人愛國團)이 나란히 선다.
    제목은 시계 왼쪽, 쪽지는 시계 오른쪽. 강조색은 놋쇠 금빛 하나. 판은 3px 어긋나 있다(식민지 장면).
    기본 상태 = 장면이 끝난 모습(흐려진 상하이 판, 켜진 등불, 나란한 도장 둘). */
@@ -144,6 +144,22 @@
   opacity: 0;
   visibility: hidden;
 }
+/* 상하이 밤 골목(2048:1118): 창보다 세로로 길어 너비에 맞추고 골목길이 보이게 아래쪽을 남긴다. 색은 경성 거리와 같은 남색. 끝 모습은 걷힌 상태 */
+.sc-patriots .alley {
+  --paper: #939bab;
+  --plate-spot: #4a5468;
+  --plate-ink: #0d1119;
+  background: var(--paper);
+  visibility: hidden;
+}
+.sc-patriots .alley > .plate {
+  -webkit-mask-size: cover;
+  mask-size: cover;
+  -webkit-mask-position: 50% 62%;
+  mask-position: 50% 62%;
+}
+.sc-patriots .alley > .plate.ink { -webkit-mask-image: url('../03-gov/img/alley-ink.webp'); mask-image: url('../03-gov/img/alley-ink.webp'); }
+.sc-patriots .alley > .plate.spot { -webkit-mask-image: url('../03-gov/img/alley-spot.webp'); mask-image: url('../03-gov/img/alley-spot.webp'); }
 .sc-patriots .tokyo > .plate.ink { -webkit-mask-image: url('./img/tokyo-ink.webp'); mask-image: url('./img/tokyo-ink.webp'); }
 .sc-patriots .tokyo > .plate.spot { -webkit-mask-image: url('./img/tokyo-spot.webp'); mask-image: url('./img/tokyo-spot.webp'); }
 .sc-patriots .shanghai > .plate.ink { -webkit-mask-image: url('./img/shanghai-ink.webp'); mask-image: url('./img/shanghai-ink.webp'); }
@@ -164,7 +180,7 @@
   left: 2.5%;
   top: 5%;
 }
-.sc-patriots .t-tokyo { visibility: hidden; }
+.sc-patriots :is(.t-alley, .t-tokyo) { visibility: hidden; }
 
 /* 흰 빛 고리: 도쿄는 행렬(왼쪽), 상하이는 단상(오른쪽) 위. 끝 모습에서는 보이지 않는다 */
 .sc-patriots .burst {
@@ -213,10 +229,11 @@
   bottom: var(--bot);
   height: var(--wt);
   aspect-ratio: 900 / 495;
-  --plate-spot: var(--gold);
   --paper: #f4ead2;
   --mis: 2;
 }
+/* 왼쪽 큰 시계 = 새로 산 좋은 시계(금빛), 오른쪽 작은 시계 = 김구의 싼 시계(흐린 놋쇠빛). 줄이 얽힌 가운데에서 색이 바뀐다 */
+.sc-patriots .watches .plate.spot { background: linear-gradient(90deg, var(--gold) 54%, #8f8772 60%); }
 .sc-patriots .watches .plate.fill { -webkit-mask-image: url('./img/watches-body.webp'); mask-image: url('./img/watches-body.webp'); }
 .sc-patriots .watches .plate.ink { -webkit-mask-image: url('./img/watches-ink.webp'); mask-image: url('./img/watches-ink.webp'); }
 .sc-patriots .watches .plate.spot { -webkit-mask-image: url('./img/watches-spot.webp'); mask-image: url('./img/watches-spot.webp'); }

@@ -122,6 +122,20 @@
   visibility: hidden;
 }
 
+/* 어린이날 판화: 왼쪽 위 빈자리(제목은 나중에 뜬다), 쪽지 위. 끝 모습은 걷힌 상태.
+   높이는 머리 여백부터 쪽지(아래 9vh + 다섯 줄쯤) 위까지 */
+.sc-unite .kids {
+  --kh: min(52vh, 100vh - 9vh - 64px - 12rem);
+  left: max(6vw, var(--gutter));
+  top: calc(env(safe-area-inset-top, 0px) + 64px);
+  width: calc(var(--kh) * 832 / 1248);
+  height: var(--kh);
+  box-shadow: 0 0 0 1px rgba(30, 30, 20, 0.35), 0 10px 24px rgba(30, 30, 20, 0.28);
+  opacity: 0;
+  visibility: hidden;
+}
+.sc-unite .kids > .plate.ink { -webkit-mask-image: url('../05c-voices/img/child-ink.webp'); mask-image: url('../05c-voices/img/child-ink.webp'); }
+.sc-unite .kids > .plate.spot { -webkit-mask-image: url('../05c-voices/img/child-spot.webp'); mask-image: url('../05c-voices/img/child-spot.webp'); }
 
 /* ───────── 뒤쪽: 두루마리와 지도(07-students에서 옮김) ───────── */
 .sc-unite .warm {
@@ -192,8 +206,8 @@
 .sc-unite .t-gwangju { right: 6%; top: 6%; }
 .sc-unite .date {
   left: 4%;
-  top: 1%;
-  font: 300 2.6em / 1 var(--font-display);
+  top: -4%;
+  font: 300 2.2em / 1 var(--font-display);
   letter-spacing: -0.04em;
   color: var(--dang);
   transform-origin: 0 50%;
@@ -322,6 +336,10 @@
   }
   .sc-unite .tree {
     right: 3vw;
+  }
+  /* 쪽지가 위 300px에 걸리므로 그 위 빈자리에 들어가게 줄인다 */
+  .sc-unite .kids {
+    --kh: 224px;
   }
   .is-pinned .sc-unite .head {
     width: min(34rem, 86vw);

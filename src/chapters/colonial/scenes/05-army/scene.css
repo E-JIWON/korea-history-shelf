@@ -199,6 +199,13 @@
   opacity: 0.42;
   letter-spacing: 0.08em;
 }
+.sc-army .m-low {
+  font-size: 34px;
+}
+.sc-army .m-river {
+  font: 800 19px / 1 var(--font-body);
+  fill: #3f5a6e;
+}
 .sc-army .river {
   fill: none;
   stroke: #3f5a6e;

@@ -262,6 +262,11 @@
 .is-flat .sc-march .row.front .u {
   --k: 0.72;
 }
+/* 가운데 줄 조각의 잘린 밑선: 앞줄이 내려간 뒤에도 군중 속으로 스며들게 아래를 흐린다 */
+.sc-march .row.mid .arm {
+  -webkit-mask-image: linear-gradient(#000 72%, transparent 97%);
+  mask-image: linear-gradient(#000 72%, transparent 97%);
+}
 /* 쌓아 보기: 가까운 군중판이 그림 상자 아래로 내려가 있어서, 넘친 부분이 아래 글을 덮지 않게 자른다 */
 .is-flat .sc-march .art {
   overflow: hidden;
@@ -674,5 +679,15 @@
   /* 쪽지 기둥이 사람 줄 높이까지 내려오므로 사람 줄을 글 기둥 오른쪽으로 비킨다(고정 무대라 그림 상자 = 화면) */
   .is-pinned .sc-march .art {
     --fx: max(100cqw - var(--bw) + max(2cqw, var(--gutter)), max(6vw, var(--gutter)) + min(24rem, 32vw) + 2vw);
+  }
+}
+/* 세로로 긴 화면: 군중판이 낮으므로 가운데 줄도 내려 손이 군중 위에 떠 보이지 않게 한다 */
+@media (max-aspect-ratio: 6 / 5) {
+  .is-pinned .sc-march .row.mid {
+    bottom: 12%;
+  }
+  /* 날짜 쪽지가 내려온 태극기를 가리지 않게 선언서 바로 아래에 붙인다 */
+  .is-pinned .sc-march .date {
+    top: calc(8% + 57 * var(--u));
   }
 }
